@@ -89,6 +89,8 @@ function formulaires_choisir_classes_ent_traiter_dist() {
 	// Réécrit le fichier de session : rôle (prof, rattaché à une classe) et avatar
 	// (emoji de la classe) recalculés par thematique_preparer_fichier_session().
 	session_set('classes_ent_choisies', (string) thematique_annee_scolaire());
+	// Nom recalculé avec les classes retenues
+	session_set('nom', sql_getfetsel('nom', 'spip_auteurs', 'id_auteur=' . $id_auteur));
 
 	return ['redirect' => self()];
 }

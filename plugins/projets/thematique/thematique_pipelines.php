@@ -387,7 +387,14 @@ function thematique_cioidc_userinfo($flux) {
 	// ENS sans classe réelle (intervenant ou enseignant hors groupe) : identifié par
 	// son nom, faute de classe à afficher.
 	$sans_classe = $is_enseignant && !$is_webmestre && !$classes_reelles;
-	$nom = thematique_cioidc_nom_affiche($classes_reelles, $role_ent, $uai_liste, $sans_classe ? $nom_complet : '');
+	$is_prof = $is_enseignant && !$is_webmestre;
+	$classes_nom = thematique_cioidc_classes_du_nom(intval($auteur['id_auteur']), $classes_reelles, $is_prof);
+	$nom = thematique_cioidc_nom_affiche(
+		$classes_nom,
+		$role_ent,
+		$is_prof ? thematique_cioidc_uai_du_nom($classes_nom, $uai_liste) : $uai_liste,
+		$sans_classe ? $nom_complet : ''
+	);
 	$auteur = thematique_cioidc_maj_champ($auteur, 'nom', $nom, 'du nom');
 	$auteur = thematique_cioidc_maj_champ(
 		$auteur,

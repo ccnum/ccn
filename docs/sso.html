@@ -237,7 +237,7 @@
 				<tbody>
 					<tr><td><code>cioidc</code> (plugin tiers)</td><td>Connexion</td><td>Rien sur le compte quand <code>thematique</code> l’a déjà créé : ouvre la session du compte dont le <code>login</code> est l’uid ENT.</td></tr>
 					<tr><td><code>thematique_cioidc_userinfo()</code></td><td>Chaque connexion ENT</td><td><code>spip_auteurs</code> : <code>login</code> (création), <code>email</code>, <code>avatar</code>, <code>nom_complet</code>, <code>nom</code>, <code>ent_statut</code>, <code>statut</code>, <code>webmestre</code>, <code>classes_ent</code>. Liens vers les rubriques de projet, blog, agenda, classe (élève) ou école ; création du projet sous « Consignes » et de la rubrique école ; renommage d’une ancienne classe. Pour un intervenant nouvellement lié : structure de l’année, jalons, fiche intervenant.</td></tr>
-					<tr><td>Pop-up <code>formulaires/choisir_classes_ent.php</code></td><td>Prof, une fois par an (ou « Modifier mes classes »)</td><td><code>classes_ent_choisies</code>, rubriques de classe créées et liées au prof.</td></tr>
+					<tr><td>Pop-up <code>formulaires/choisir_classes_ent.php</code></td><td>Prof, une fois par an (ou « Modifier mes classes »)</td><td><code>classes_ent_choisies</code>, <code>nom</code> (classes retenues), rubriques de classe créées et liées au prof.</td></tr>
 					<tr><td><code>thematique_preparer_fichier_session()</code></td><td>Écriture de la session</td><td>Rien en base : <code>#SESSION{role}</code> par <code>thematique_donner_role()</code>.</td></tr>
 					<tr><td><code>fictions_cioidc_userinfo()</code></td><td>Connexion ENT, sites <code>fictions</code></td><td>Prof inscrit au projet seulement : <code>login</code> (création), <code>nom</code> (= <code>name</code>), <code>email</code>, <code>statut</code> <code>1comite</code> ; inscription notée dans la configuration de l’année (comptes proposés en premier pour les participants). Pas de rubrique liée.</td></tr>
 				</tbody>
@@ -328,7 +328,7 @@
 		</div>
 
 		<h3 id="nom-affiche">Nom affiché</h3>
-		<p>Le champ <code>nom</code> de l’auteur décrit sa fonction plutôt que la personne : rôle ENT, première classe, établissement (ex. « Enseignant 4ème 2 - Collège … »). Un compte <code>ENS</code> sans classe (intervenant, ou enseignant dont la classe n’est pas dans l’ENT) est affiché avec son prénom et son nom devant. Le prénom et nom réels sont aussi gardés dans <code>nom_complet</code> (<code>#SESSION{nom_complet}</code>, menu du haut). Quel nom s’affiche où : voir <a href="thematique.html#noms">Noms des comptes et des classes</a>.</p>
+		<p>Le champ <code>nom</code> de l’auteur décrit sa fonction plutôt que la personne : rôle ENT, classe (pour un prof, celles retenues dans la pop-up de choix, dès sa validation ; sinon la première de l’ENT), établissement (ex. « Enseignant 4ème 2 - Collège … »). Un compte <code>ENS</code> sans classe (intervenant, ou enseignant dont la classe n’est pas dans l’ENT) est affiché avec son prénom et son nom devant. Le prénom et nom réels sont aussi gardés dans <code>nom_complet</code> (<code>#SESSION{nom_complet}</code>, menu du haut). Quel nom s’affiche où : voir <a href="thematique.html#noms">Noms des comptes et des classes</a>.</p>
 
 		<h2 id="choix-classes">Choix des classes par le prof</h2>
 		<p><code>ENTClassesGroupes</code> n’a pas d’année : il contient aussi les classes des années passées. Les classes d’un prof ne sont donc pas créées automatiquement :</p>

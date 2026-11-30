@@ -54,7 +54,7 @@
 			<table>
 				<thead><tr><th>Champ</th><th>Contenu</th><th>Exemple</th></tr></thead>
 				<tbody>
-					<tr><td><code>nom</code></td><td>La fonction : rôle, première classe réelle, établissement (<code>thematique_cioidc_nom_affiche()</code>). Un intervenant, qui n’a ni classe ni établissement, a son prénom et son nom en tête.</td><td>« Enseignant - 4ème 2 - Collège Jean Jaurès », « Élève - 4ème 2 - Collège Jean Jaurès », « Claire Martin - Intervenant », « Admin »</td></tr>
+					<tr><td><code>nom</code></td><td>La fonction : rôle, classe, établissement (<code>thematique_cioidc_nom_affiche()</code>). Pour un prof, les classes retenues dans « Modifier mes classes » (mis à jour à la validation et à chaque connexion ENT, séparées par une virgule s’il y en a plusieurs), la première classe de l’ENT tant qu’il n’a pas choisi ; la classe active n’y change rien. Un intervenant, qui n’a ni classe ni établissement, a son prénom et son nom en tête.</td><td>« Enseignant - 4ème 2 - Collège Jean Jaurès », « Élève - 4ème 2 - Collège Jean Jaurès », « Claire Martin - Intervenant », « Admin »</td></tr>
 					<tr><td><code>nom_complet</code></td><td>La personne : prénom et nom envoyés par l’ENT (<code>thematique_cioidc_nom_complet()</code>).</td><td>« Claire Martin »</td></tr>
 				</tbody>
 			</table>
@@ -113,7 +113,7 @@
 				<tbody>
 					<tr><td>Modifier</td><td>L’auteur de l’article, même publié ; un admin. Pour une réponse à une mission, tout prof lié à la classe où elle est publiée, quel qu’en soit l’auteur (un admin qui l’a écrite à sa place, un collègue de la même classe). Les jalons (« Cap sur l’année », « La Rencontre ») sont modifiables par tout intervenant du projet, pas seulement celui à qui ils ont été attribués.</td></tr>
 					<tr><td>Changer la date</td><td>Un admin sur tout contenu ; un intervenant sur un événement ou un billet de salle des profs seulement.</td></tr>
-					<tr><td>Publier / Dépublier</td><td>Quiconque peut modifier l’article (action <code>thematique_statut_article</code>, boutons des jalons), intervenant compris. Dépublié, l’article repasse « proposé » ; le rééditer le republie. Un jalon vide n’a qu’un bouton « Rédiger » : l’enregistrer avec un texte le publie, ce qu’annonce une info au survol d’« Enregistrer ».</td></tr>
+					<tr><td>Publier / Dépublier</td><td>Quiconque peut modifier l’article (action <code>thematique_statut_article</code>, boutons des jalons), intervenant compris. Dépublié, l’article repasse « proposé » ; le rééditer le republie. Un article à la poubelle ou refusé n’est pas republié : l’enregistrer affiche une erreur. Une réponse à la poubelle est ignorée, « Répondre à la mission » en crée une nouvelle. Un jalon vide n’a qu’un bouton « Rédiger » : l’enregistrer avec un texte le publie, ce qu’annonce une info au survol d’« Enregistrer ».</td></tr>
 					<tr><td>Supprimer</td><td>Un admin ; sinon l’auteur, pour ses propres articles. Bouton « Supprimer » sur les billets, les événements et les ressources (l’article passe à la poubelle).</td></tr>
 				</tbody>
 			</table>

@@ -283,7 +283,8 @@ function thematique_cioidc_nom_complet(array $data) {
 	return trim(($data['LaclassePrenom'] ?? '') . ' ' . ($data['LaclasseNom'] ?? ''));
 }
 
-// Nom affiché : rôle ENT, suivi de la classe (première classe réelle du prof) pour
+// Nom affiché : rôle ENT, suivi des classes de $classes (pour un prof, celles qu'il a
+// retenues, cf thematique_cioidc_classes_du_nom()) pour
 // distinguer dans la liste des auteurs un même prof intervenant sur plusieurs CCN,
 // et enfin du nom de son établissement (résolu depuis le premier
 // UAI de $uai_liste — cf thematique_cioidc_nom_etablissement()). Plus de
@@ -294,7 +295,7 @@ function thematique_cioidc_nom_complet(array $data) {
 // et ressortait "Intervenant" tout court, indistinguable d'un autre : $nom_personne
 // (prénom+nom, cf thematique_cioidc_nom_complet()) est alors placé en tête.
 function thematique_cioidc_nom_affiche(
-	array $classes_reelles,
+	array $classes,
 	?string $role_ent,
 	array $uai_liste = [],
 	string $nom_personne = ''
@@ -306,17 +307,63 @@ function thematique_cioidc_nom_affiche(
 	if ($role_ent) {
 		$parties[] = $role_ent;
 	}
-	if ($groupe_classe = $classes_reelles[0]->group_name ?? null) {
+	$noms_classes = [];
+	foreach ($classes as $classe) {
+		$groupe_classe = (string) ($classe->group_name ?? '');
 		if (stripos($groupe_classe, 'CCN - ') === 0) {
 			$groupe_classe = substr($groupe_classe, strlen('CCN - '));
 		}
-		$parties[] = thematique_cioidc_nom_classe($groupe_classe);
+		if ($groupe_classe !== '') {
+			$noms_classes[] = thematique_cioidc_nom_classe($groupe_classe);
+		}
+	}
+	if ($noms_classes) {
+		$parties[] = implode(', ', array_unique($noms_classes));
 	}
 	if (($uai = (string) ($uai_liste[0] ?? ''))
 		&& ($nom_etablissement = thematique_cioidc_nom_etablissement($uai))) {
 		$parties[] = $nom_etablissement;
 	}
 	return implode(' - ', $parties);
+}
+
+/**
+ * Classes ENT à citer dans le nom d'un compte : pour un prof, celles auxquelles il est
+ * lié pour l'année en cours (retenues dans la pop-up « Modifier mes classes »),
+ * reconnues par le titre de leur rubrique. Sinon (élève, prof qui n'a pas encore
+ * choisi), la première classe renvoyée par l'ENT.
+ *
+ * @param int $id_auteur
+ * @param array $classes_reelles Classes ENT (groupes CLS)
+ * @param bool $is_enseignant
+ * @return array
+ */
+function thematique_cioidc_classes_du_nom(int $id_auteur, array $classes_reelles, bool $is_enseignant): array {
+	// Pas thematique_classes_auteur() : appelée avant le rattachement aux classes, elle
+	// garderait en cache pour toute la connexion (rôle, emoji) les liens d'avant.
+	[, $id_travail_classes] = $is_enseignant ? thematique_cioidc_rubriques_annee((string) thematique_annee_scolaire()) : [0, 0];
+	$titres = $id_travail_classes ? array_column(sql_allfetsel(
+		'R.titre',
+		'spip_rubriques AS R JOIN spip_auteurs_liens AS L ON L.id_objet=R.id_rubrique',
+		["L.objet='rubrique'", 'L.id_auteur=' . $id_auteur, 'R.id_parent=' . intval($id_travail_classes)]
+	), 'titre') : [];
+	if ($titres) {
+		// Anciens titres compris : la rubrique n'est renommée que plus loin dans la connexion.
+		$retenues = array_filter($classes_reelles, fn ($groupe) => array_intersect(
+			array_merge([thematique_cioidc_titre_rubrique_classe($groupe)], thematique_cioidc_anciens_titres_classe($groupe)),
+			$titres
+		));
+		if ($retenues) {
+			return array_values($retenues);
+		}
+	}
+	return array_slice($classes_reelles, 0, 1);
+}
+
+// Établissements à citer dans le nom : celui de la première classe citée d'abord (un
+// prof peut enseigner dans plusieurs), ceux du compte à défaut.
+function thematique_cioidc_uai_du_nom(array $classes, array $uai_liste = []): array {
+	return array_values(array_filter(array_merge([(string) ($classes[0]->group_structure_id ?? '')], $uai_liste)));
 }
 
 // Résout le secteur de l'année scolaire en cours (ex: "2025"), et sous ce secteur les
@@ -642,7 +689,13 @@ function thematique_cioidc_valider_classes_ent(int $id_auteur, array $classes, s
 		objet_associer(['id_auteur' => $id_auteur], ['rubrique' => $id_classe]);
 	}
 	thematique_cioidc_supprimer_classes_non_choisies($id_auteur, $id_travail_classes, $choisies);
-	sql_updateq('spip_auteurs', ['classes_ent_choisies' => $annee], 'id_auteur=' . $id_auteur);
+	// Nom du compte : classes retenues, sans attendre la prochaine connexion. La pop-up
+	// n'est proposée qu'à un enseignant non webmestre, d'où le rôle.
+	$groupes = array_map(fn ($classe) => (object) $classe, array_values($classes));
+	$nom = thematique_cioidc_nom_affiche($groupes, 'Enseignant', thematique_cioidc_uai_du_nom($groupes));
+	sql_updateq('spip_auteurs', ['classes_ent_choisies' => $annee, 'nom' => $nom], 'id_auteur=' . $id_auteur);
+	include_spip('inc/invalideur');
+	suivre_invalideur("id='auteur/$id_auteur'");
 	spip_log("choix des classes auteur #$id_auteur année $annee : " . implode(',', $choisies), 'cioidc');
 
 	return $choisies;
