@@ -316,6 +316,17 @@ function formulaires_public_publier_article_verifier_dist(
 		return ['message_erreur' => _T('thematique:publier_erreur_modifier_interdit')];
 	}
 
+	// Article supprimé ou refusé (ex. pendant que la fenêtre était ouverte) :
+	// _traiter_dist ne le republie pas, on le dit plutôt que d'enregistrer un
+	// texte que personne ne verra.
+	if ($id_article_poste && in_array(
+		sql_getfetsel('statut', 'spip_articles', 'id_article=' . $id_article_poste),
+		['poubelle', 'refuse'],
+		true
+	)) {
+		return ['message_erreur' => _T('thematique:publier_erreur_article_supprime')];
+	}
+
 	// id_consigne posté sans référencer une mission publiée existante (cf
 	// thematique_consigne_valide) : on ne laisse pas passer une
 	// valeur qui serait de toute façon ignorée en traitement, plutôt que de
@@ -609,11 +620,17 @@ function formulaires_public_publier_article_traiter_dist(
 		// 'editer_article X refus ...') : vérifier le statut final pour que
 		// un refus ne laisse pas un article en 'prepa' sans explication.
 		$statut_final = sql_getfetsel('statut', 'spip_articles', 'id_article=' . intval($id_article));
-		if ($publier && $statut_final !== 'publie') {
+		if ($statut_final !== 'publie') {
 			spip_log(
 				"publication de l'article $id_article refusée (statut restant : " . var_export($statut_final, true) . ')',
 				'thematique' . _LOG_ERREUR
 			);
+			return [
+				'id_article' => $id_article,
+				'message_erreur' => _T($publier
+					? 'thematique:publier_erreur_non_publie'
+					: 'thematique:publier_erreur_article_supprime'),
+			];
 		}
 
 		$res['message_ok'] = $edition

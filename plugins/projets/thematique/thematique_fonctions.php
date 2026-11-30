@@ -3552,7 +3552,11 @@ function filtre_auteur_vers_classe($id_auteur) {
 }
 
 /**
- * Réponse d'une classe à une mission.
+ * Réponse d'une classe à une mission, la publiée d'abord s'il y en a plusieurs.
+ *
+ * Réponses à la poubelle ignorées : la timeline ne les montre pas et propose
+ * de répondre, le formulaire s'ouvrait alors sur l'article supprimé, que
+ * l'enregistrement ne republie pas.
  *
  * @param int|string $id_consigne Mission
  * @param int|string $id_rubrique_classe Rubrique de la classe
@@ -3565,7 +3569,14 @@ function thematique_trouver_reponse_a_une_consigne($id_consigne, $id_rubrique_cl
 	$article = sql_fetsel(
 		'*',
 		'spip_articles',
-		['id_consigne = ' . intval($id_consigne), 'id_rubrique = ' . intval($id_rubrique_classe)]
+		[
+			'id_consigne = ' . intval($id_consigne),
+			'id_rubrique = ' . intval($id_rubrique_classe),
+			'statut <> ' . sql_quote('poubelle'),
+		],
+		'',
+		"statut = 'publie' DESC, id_article",
+		'0,1'
 	);
 	return $article;
 }
