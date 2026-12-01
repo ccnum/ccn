@@ -38,6 +38,7 @@ $(document).ready(function() {
 	$('#nav-top').click(function(event) {
 		event.preventDefault();
 		scrollToEl($scrollTarget, 0, 300, 0);
+		$('#contenu-principal')[0].focus({preventScroll: true});
 	});
 
 	// Script écrivain (un bloc par chapitre visible) et script collège :
@@ -100,14 +101,22 @@ $(document).ready(function() {
 		$('.crayon-html:not(.crayon-en-place) .formulaire_crayon').css({position:'absolute', width:'520px', height:'500px', top:'50%', left:'50%', 'margin-left':'-250px', 'margin-top':'-150px'});
 	}, 200);
 
-	// Rollover flèche script écrivain : dérivé du nom de fichier _hover
-	$('.script-ecrivain-edit').on('mouseenter', function() {
+	// Rollover flèche script écrivain : dérivé du nom de fichier _hover.
+	// Actif tant que le bloc est survolé ou contient le focus clavier.
+	$('.script-ecrivain-edit').each(function() {
 		var img = $(this).prev('.script-forum-fleche').find('img');
-		img.data('src-normal', img.attr('src'));
-		img.attr('src', img.attr('src').replace(/\.png$/, '_hover.png'));
-	}).on('mouseleave', function() {
-		var img = $(this).prev('.script-forum-fleche').find('img');
-		var normal = img.data('src-normal');
-		if (normal) img.attr('src', normal);
+		var normal = img.attr('src');
+		if (!normal) {
+			return;
+		}
+		var survol = false, focus = false;
+		function maj() {
+			img.attr('src', survol || focus ? normal.replace(/\.png$/, '_hover.png') : normal);
+		}
+		$(this)
+			.on('mouseenter', function() { survol = true; maj(); })
+			.on('mouseleave', function() { survol = false; maj(); })
+			.on('focusin', function() { focus = true; maj(); })
+			.on('focusout', function() { focus = false; maj(); });
 	});
 });
