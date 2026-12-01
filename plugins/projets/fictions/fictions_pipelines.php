@@ -25,7 +25,27 @@ function fictions_post_edition($flux) {
 	$descriptif = $flux['data']['descriptif'] ?? ($flux['args']['champs_anciens']['descriptif'] ?? '');
 	$id_rubrique = intval($flux['args']['champs_anciens']['id_rubrique'] ?? 0);
 
+	// Motif de non-publication loggé pour les chapitres et le blog auteur seulement
+	// (pas pour les articles de structure : agora, présentation, pied de page...).
+	include_spip('inc/fictions_autorisation');
+	$est_blog_auteur = $id_rubrique && $id_rubrique === (int) _FICTIONS_ID_BLOG_AUTEUR;
+	$suivi = $est_blog_auteur || fictions_article_est_chapitre($id_objet);
+	$champs_log = implode(',', array_keys((array) $flux['data']));
+
 	if (!$id_objet || !$statut || $descriptif === '' || !$id_rubrique) {
+		if ($suivi) {
+			$motif = $descriptif === '' ? 'texte du chapitre (descriptif) vide' : "statut ou rubrique manquant (statut=$statut, rubrique=$id_rubrique)";
+			fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
+		}
+		return $flux;
+	}
+
+	$statut_attendu = $est_blog_auteur ? ['prop', 'prepa'] : ['prop'];
+	if (!in_array($statut, $statut_attendu)) {
+		if ($suivi) {
+			$motif = $statut === 'publie' ? 'déjà publié' : "statut $statut, attendu " . implode(' ou ', $statut_attendu);
+			fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
+		}
 		return $flux;
 	}
 
@@ -45,24 +65,51 @@ function fictions_post_edition($flux) {
 	autoriser_exception('publierdans', 'rubrique', $id_rubrique);
 
 	if ($statut === 'prop') {
-		objet_modifier('article', $id_objet, ['statut' => 'publie']);
-		// Passer de prépa à prop le suivant
-		$id_article = sql_getfetsel('id_article', 'spip_articles', ['id_rubrique=' . $id_rubrique, 'statut=' . sql_quote('prepa')], '', 'id_article', '0,1');
-		if ($id_article) {
-			objet_modifier('article', intval($id_article), ['statut' => 'prop']);
-			fictions_notifier_chapitre_a_ecrire($id_objet, intval($id_article));
+		// Passer de prépa à prop le suivant, seulement si le chapitre est bien publié :
+		// sinon le collège suivant serait prévenu pour rien.
+		if (fictions_changer_statut($id_objet, 'publie')) {
+			$id_article = sql_getfetsel('id_article', 'spip_articles', ['id_rubrique=' . $id_rubrique, 'statut=' . sql_quote('prepa')], '', 'id_article', '0,1');
+			if (!$id_article) {
+				fictions_log_publication($id_objet, "aucun chapitre en attente (prepa) dans la rubrique #$id_rubrique");
+			} elseif (fictions_changer_statut(intval($id_article), 'prop')) {
+				fictions_notifier_chapitre_a_ecrire($id_objet, intval($id_article));
+			}
 		}
 	}
 
 	// Rubrique blog auteur (une fois créée et la constante surchargée) :
 	// publication automatique de l'article.
-	if ($id_rubrique === (int) _FICTIONS_ID_BLOG_AUTEUR && $statut === 'prepa') {
-		objet_modifier('article', $id_objet, ['statut' => 'publie']);
+	if ($est_blog_auteur && $statut === 'prepa') {
+		fictions_changer_statut($id_objet, 'publie');
 	}
 
 	autoriser_exception('publierdans', 'rubrique', $id_rubrique, false);
 
 	return $flux;
+}
+
+/**
+ * Trace dans fictions.log ce que devient un article enregistré, avec l'auteur connecté.
+ */
+function fictions_log_publication(int $id_article, string $message, bool $erreur = false): void {
+	$id_auteur = intval($GLOBALS['visiteur_session']['id_auteur'] ?? 0);
+	$statut_auteur = $GLOBALS['visiteur_session']['statut'] ?? 'aucun';
+	spip_log("article #$id_article auteur #$id_auteur ($statut_auteur) : $message", 'fictions' . ($erreur ? _LOG_ERREUR : ''));
+}
+
+/**
+ * Change le statut d'un article et vérifie en base qu'il a bien changé :
+ * article_instituer() ne renvoie pas d'erreur quand il refuse le changement.
+ */
+function fictions_changer_statut(int $id_article, string $statut): bool {
+	$erreur = objet_modifier('article', $id_article, ['statut' => $statut]);
+	$obtenu = sql_getfetsel('statut', 'spip_articles', 'id_article=' . $id_article);
+	if ($obtenu === $statut) {
+		fictions_log_publication($id_article, "passé en $statut");
+		return true;
+	}
+	fictions_log_publication($id_article, "passage en $statut échoué, resté en $obtenu" . ($erreur ? " : $erreur" : ' (cf spip.log)'), true);
+	return false;
 }
 
 /**

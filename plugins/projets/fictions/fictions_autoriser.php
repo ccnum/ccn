@@ -78,14 +78,51 @@ if (!function_exists('autoriser_article_modifier')) {
 				return true;
 			}
 			if (fictions_article_est_chapitre(intval($id))) {
-				$statut = sql_getfetsel('statut', 'spip_articles', 'id_article=' . intval($id));
-				if ($statut !== 'prop' || fictions_ecriture_droits(intval($id), $qui) !== 'oui') {
+				$refus = fictions_ecriture_refus(intval($id), $qui);
+				fictions_log_refus_modifier(intval($id), $refus, $qui, $champs);
+				if ($refus !== '') {
 					return false;
 				}
 			}
 		}
-		return autoriser_article_modifier_dist($faire, $type, $id, $qui, $opt);
+		$ok = autoriser_article_modifier_dist($faire, $type, $id, $qui, $opt);
+		if (!$admin_complet && !$ok && fictions_article_est_chapitre(intval($id))) {
+			fictions_log_refus_modifier(intval($id), 'droit natif de SPIP (statut du compte, lien auteur)', $qui, $champs);
+		}
+		return $ok;
 	}
+}
+
+/**
+ * Trace le motif du refus de modifier un chapitre, seulement à l'enregistrement
+ * (crayon ou formulaire) : l'autorisation est aussi évaluée à chaque affichage.
+ * Une fois enregistré, le chapitre passe en publie et la même requête, en
+ * réaffichant le champ, obtient un refus normal : plus rien n'est loggé après une
+ * première évaluation favorable ou un premier refus.
+ */
+function fictions_log_refus_modifier(int $id_article, string $refus, array $qui, array $champs): void {
+	static $clos = [];
+	static $favorable = [];
+	$enregistrement = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+		&& (in_array(_request('action'), ['crayons_store', 'editer_article', 'instituer_objet'])
+			|| _request('formulaire_action') === 'editer_article');
+	if (!$enregistrement || isset($clos[$id_article])) {
+		return;
+	}
+	if ($refus === '') {
+		// Le droit natif, évalué juste après, peut encore refuser
+		$favorable[$id_article] = true;
+		return;
+	}
+	$clos[$id_article] = true;
+	if (isset($favorable[$id_article]) && sql_getfetsel('statut', 'spip_articles', 'id_article=' . $id_article) === 'publie') {
+		return;
+	}
+	spip_log(
+		"article #$id_article auteur #" . intval($qui['id_auteur'] ?? 0) . ' (' . (($qui['statut'] ?? '') ?: 'aucun') . ') : enregistrement ('
+			. implode(',', $champs) . ") refusé : $refus",
+		'fictions' . _LOG_ERREUR
+	);
 }
 
 /**
