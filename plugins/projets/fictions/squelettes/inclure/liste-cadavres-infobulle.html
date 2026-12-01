@@ -12,7 +12,7 @@ Paramètres : id_article, numero (de l'histoire), small (non vide = petite grill
 		<div class="liste-tooltip-num-cadavre"><:fictions:histoire:>#ENV{numero}</div>
 		<div class="liste-tooltip-titre-chapitre">#TITRE</div>
 		<BOUCLE_auteur(AUTEURS){id_article}{0,1}>
-			<div class="liste-tooltip-photo">[(#LOGO_AUTEUR|image_reduire{42,42})]</div>
+			<div class="liste-tooltip-photo">[(#LOGO_AUTEUR|image_reduire{42,42}|inserer_attribut{alt,#NOM})]</div>
 			<div class="liste-tooltip-auteur">[(#ID_ARTICLE|fictions_nom_participant_chapitre|sinon{#NOM})]</div>
 			[(#ENV{small}|non)
 			<div class="liste-tooltip-extrait">
