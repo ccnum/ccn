@@ -4,9 +4,14 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 	return;
 }
 
+// Première année scolaire sélectionnable (novaterra commence en 2009).
+if (!defined('_CCN_ANNEE_MIN')) {
+	define('_CCN_ANNEE_MIN', 2009);
+}
+
 // Calcul de l'année scolaire — cookie partagé entre tous les plugins CCN
 $_annee_cookie = isset($_COOKIE['laclasse_annee_scolaire']) ? intval($_COOKIE['laclasse_annee_scolaire']) : 0;
-if ($_annee_cookie > 2011 && $_annee_cookie < 2100) {
+if ($_annee_cookie >= _CCN_ANNEE_MIN && $_annee_cookie < 2100) {
 	$annee_scolaire = $_annee_cookie;
 } else {
 	if (intval(date('m')) >= 9) {
@@ -28,7 +33,7 @@ if (intval(date('m')) >= 9) {
 
 if (isset($_GET['annee_scolaire'])) {
 	$_annee_get = intval($_GET['annee_scolaire']);
-	if ($_annee_get > 2011 && $_annee_get < 2100) {
+	if ($_annee_get >= _CCN_ANNEE_MIN && $_annee_get < 2100) {
 		$annee_scolaire = $_annee_get;
 		// SameSite + Secure (si la requête arrive en https, y compris derrière l'ingress),
 		// comme les cookies posés côté JS (cf thematique/squelettes/js/controleurs.js).

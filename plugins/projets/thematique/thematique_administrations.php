@@ -111,6 +111,11 @@ function thematique_upgrade($nom_meta_base_version, $version_cible) {
 	// quelles par la 3.4.3 : on crée les sous-rubriques manquantes.
 	$maj['3.4.11'] = [['thematique_migrer_bibliotheques']];
 
+	// Anciens sites : années sorties de la rubrique « Archives » (et de « Travail en
+	// cours ») vers la racine ; krimi : année 2022 d'essai supprimée.
+	$maj['3.4.12'] = [['thematique_migrer_archives'], ['thematique_supprimer_krimi_2022']];
+
+	include_spip('inc/thematique_migration_archives');
 	include_spip('thematique_fonctions');
 	include_spip('base/upgrade');
 	maj_plugin($nom_meta_base_version, $version_cible, $maj);

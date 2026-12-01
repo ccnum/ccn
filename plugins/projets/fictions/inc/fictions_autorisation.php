@@ -177,18 +177,29 @@ function fictions_lecture_droits(int $id_article, ?array $qui = null): array {
  * @return string 'oui' | ''
  */
 function fictions_ecriture_droits(int $id_article, ?array $qui = null): string {
+	return fictions_ecriture_refus($id_article, $qui) === '' ? 'oui' : '';
+}
+
+/**
+ * Motif (pour les logs) pour lequel l'auteur ne peut pas écrire ce chapitre, cf
+ * règles de fictions_ecriture_droits(). Chaîne vide : il peut l'écrire.
+ */
+function fictions_ecriture_refus(int $id_article, ?array $qui = null): string {
 	[$id_auteur, $webmestre] = fictions_droits_qui($qui);
 
 	if (!$id_auteur) {
-		return '';
+		return 'non connecté (session expirée ?)';
 	}
 
 	// Seul le chapitre en cours d'écriture (prop) s'écrit : le rang ci-dessous,
 	// compté parmi publie + prop, faisait aussi passer un chapitre prepa pour le
 	// dernier (audit 2026-10).
 	$article = sql_fetsel('id_rubrique, statut', 'spip_articles', "id_article=$id_article");
-	if (!$article || $article['statut'] !== 'prop') {
-		return '';
+	if (!$article) {
+		return 'article introuvable';
+	}
+	if ($article['statut'] !== 'prop') {
+		return "chapitre en statut {$article['statut']}, attendu prop";
 	}
 
 	// Rang 1-indexé de l'article dans sa rubrique (publie + prop)
@@ -197,22 +208,18 @@ function fictions_ecriture_droits(int $id_article, ?array $qui = null): string {
 	$pos = sql_countsel('spip_articles',
 		"id_rubrique=$id_rubrique AND statut IN ('publie','prop') AND id_article<=$id_article");
 
-	if (!$pos) {
+	if ($pos != $max_cadavres) {
+		return "pas le dernier chapitre de l'histoire #$id_rubrique (rang $pos sur $max_cadavres)";
+	}
+	if ($webmestre) {
 		return '';
 	}
-
-	$est_dernier       = ($pos == $max_cadavres);
-	$est_affecte       = fictions_auteur_affecte_chapitre($id_auteur, $id_article)
-		&& fictions_ecriture_ouverte($id_rubrique);
-
-	if ($webmestre && $est_dernier) {
-		return 'oui';
+	if (!fictions_auteur_affecte_chapitre($id_auteur, $id_article)) {
+		return 'auteur non affecté à ce chapitre';
 	}
-
-	if ($est_affecte && $est_dernier) {
-		return 'oui';
+	if (!fictions_ecriture_ouverte($id_rubrique)) {
+		return 'hors période (année ' . fictions_annee_histoire($id_rubrique) . ')';
 	}
-
 	return '';
 }
 

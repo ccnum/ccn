@@ -141,6 +141,7 @@
 			<li>les comptes liés à ce chapitre suivant sont prévenus par e-mail (<code>notifications/fictions_chapitre_a_ecrire.html</code>).</li>
 		</ol>
 		<p>Les changements de statut de cette cascade sont faits pour le compte du site, même quand le participant n’est que rédacteur (exception <code>publierdans</code> limitée à la rubrique de l’histoire). Le chapitre précédent n’est pas modifié en base : il est masqué à l’affichage, ses lettres remplacées par des X (<code>masquerTexteChapitre</code>) sauf sa fin, laissée en clair (<code>recupererDernieresLignesChapitres</code>). Son texte complet reste lisible une fois l’histoire terminée.</p>
+		<p>Si la publication échoue, le chapitre suivant n’est ni ouvert ni notifié. Pour savoir pourquoi un chapitre n’est pas publié, lire le journal <code>fictions</code> de SPIP : chaque enregistrement d’un chapitre y indique l’article, l’auteur connecté et le résultat. On y trouve le passage en <code>publie</code> vérifié en base, le motif de non-publication (texte vide, statut inattendu) ou celui du refus d’enregistrer (non affecté, hors période, pas le dernier chapitre…, cf <code>fictions_ecriture_refus()</code>). Les refus ne sont tracés qu’à l’enregistrement, pas à l’affichage.</p>
 		<p>Ce qu’un visiteur connecté voit d’une histoire (<code>inc/fictions_autorisation.php</code>, autorisations <code>lirechapitre</code> et <code>ecrirechapitre</code>) :</p>
 		<div class="table-wrap">
 			<table>
