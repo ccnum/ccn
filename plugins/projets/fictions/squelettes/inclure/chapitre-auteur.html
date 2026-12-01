@@ -1,0 +1,10 @@
+[(#REM)
+CHAPITRE-ECRITURE.HTML / CHAPITRE-VERROUILLE.HTML > CHAPITRE-AUTEUR.HTML
+Auteur d'un chapitre : avatar et nom du participant.
+
+Paramètre : id_article
+]
+<BOUCLE_auteur_article(AUTEURS){id_article}{0,1}>
+	<div class="ecriture-chapitre-avatar">[(#LOGO_AUTEUR|image_reduire{42,42}|inserer_attribut{alt,#NOM})]</div>
+	<div class="ecriture-chapitre-nom">[(#ENV{id_article}|fictions_nom_participant_chapitre|sinon{#NOM})]</div>
+</BOUCLE_auteur_article>
