@@ -11,11 +11,15 @@ plugins/projets/fictions/inc/fictions_autorisation.php:145: auteur non affecté 
 plugins/projets/fictions/inc/fictions_autorisation.php:148: hors période (année
 plugins/projets/fictions/inc/fictions_rentree.php:75: année_en_ecriture
 plugins/projets/thematique/formulaires/public_publier_article.php:157: Pédagogie
-plugins/projets/thematique/thematique_administrations.php:157: Pédagogie
-plugins/projets/thematique/thematique_administrations.php:177: Méthodologie
-plugins/projets/thematique/thematique_administrations.php:177: Pédagogie
-plugins/projets/thematique/thematique_administrations.php:177: Thématique
-plugins/projets/thematique/thematique_administrations.php:195: Pédagogie
-plugins/projets/thematique/thematique_administrations.php:406: Blog pédagogique
-plugins/projets/thematique/thematique_administrations.php:407: Contenu éditorial
+plugins/projets/thematique/inc/thematique_migration_archives.php:74: articles datés surtout de
+plugins/projets/thematique/inc/thematique_migration_archives.php:92: présente dans Archives et dans Travail en cours
+plugins/projets/thematique/inc/thematique_migration_archives.php:96: articles de plusieurs années
+plugins/projets/thematique/inc/thematique_migration_archives.php:98: consignes et classes de deux années
+plugins/projets/thematique/thematique_administrations.php:162: Pédagogie
+plugins/projets/thematique/thematique_administrations.php:182: Méthodologie
+plugins/projets/thematique/thematique_administrations.php:182: Pédagogie
+plugins/projets/thematique/thematique_administrations.php:182: Thématique
+plugins/projets/thematique/thematique_administrations.php:200: Pédagogie
+plugins/projets/thematique/thematique_administrations.php:411: Blog pédagogique
+plugins/projets/thematique/thematique_administrations.php:412: Contenu éditorial
 plugins/projets/thematique/thematique_options.php:32: CCN Intervenants, Médiateurs et Partenaires|CCN Intervenants & Médiateurs
