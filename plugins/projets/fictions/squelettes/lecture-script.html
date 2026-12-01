@@ -22,13 +22,13 @@
 				inclure/chapitre-ecriture-script.html, à la place d'une action
 				"documenter" personnalisée qui n'existe nulle part dans le code -
 				le bouton supprimer ne fonctionnait donc jamais ici. ]
-				[(#AUTORISER{modifier,article,#ID_ARTICLE}|oui)
-					<a href="(#URL_ACTION_AUTEUR{dissocier_document,#ID_ARTICLE-article-#ID_DOCUMENT-suppr-safe,#SELF})"
+				[(#AUTORISER{dissocierdocuments,article,#ID_ARTICLE}|oui)
+					[<a href="(#URL_ACTION_AUTEUR{dissocier_document,#ID_ARTICLE-article-#ID_DOCUMENT-suppr-safe,#SELF})"
 						class='rouge droite ajax'
 						onClick='return confirmation("<:fictions:confirmation_suppression_document:>")'
 						title="<:fictions:supprimer_document_titre:>">
 						<span class='action_supprimer'></span><span class="visuellement-cache"><:fictions:supprimer_document_titre:></span>
-					</a>
+					</a>]
 				]
 			</div>
 			</BOUCLE_doc>
