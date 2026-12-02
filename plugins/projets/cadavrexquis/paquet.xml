@@ -19,4 +19,6 @@
 	parcours "médiathèque/atelier" dans petitfablab.
 	-->
 	<necessite nom="ccn" />
+
+	<pipeline nom="styliser" inclure="cadavrexquis_pipelines.php" />
 </paquet>

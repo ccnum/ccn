@@ -25,6 +25,4 @@
 	<necessite nom="vider_rubrique" />
 
 	<utilise nom="cioidc" />
-
-	<pipeline nom="styliser" inclure="petitfablab_pipelines.php" />
 </paquet>
