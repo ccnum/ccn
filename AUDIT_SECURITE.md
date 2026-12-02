@@ -56,8 +56,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   valeurs.
 
 ### thematique
-- `action/thematique_statut_article.php` : un auteur peut remettre en `publie`/`prop` un article mis
-  à la poubelle par un admin. Seul l'argument signé l'en empêche. Refuser ce passage dans l'action.
 - RNE webmestre fixe `00000CCN` : tout enseignant qui a cet UAI devient webmestre. Confirmer côté ENT
   que cet UAI ne peut pas être attribué à un tiers.
 - `autoriser_article_supprimer` laisse passer tout `0minirezo`, même restreint. `article_instituer`
