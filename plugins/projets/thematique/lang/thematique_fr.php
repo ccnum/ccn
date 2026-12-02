@@ -24,6 +24,7 @@ return [
 	'article_modifie_succes'                     => 'Modifications enregistrées !',
 	'article_non_publie'                         => 'Article non publié',
 	'article_publie_succes'                      => 'Article publié !',
+	'article_reserve_adultes'                    => 'Ce contenu est réservé aux enseignants.',
 	'article_supprime'                           => 'Ce contenu a été supprimé par son auteur.',
 	'ascendant'                                  => 'Ascendant',
 	'attendre_livrable_final'                    => 'J’attends le livrable final de cette consigne',

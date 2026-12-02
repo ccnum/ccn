@@ -807,6 +807,25 @@ function thematique_type_objet_article($id_article) {
 }
 
 /**
+ * Article que le visiteur ne peut pas voir parce qu'il est réservé aux
+ * adultes : article de la Salle des profs (type evenements), pour un visiteur
+ * qui n'est ni admin ni rédacteur (même règle que layout.html et
+ * json/articles.html). Appliqué par article.html à toutes ses routes, popups
+ * ajax comprises, à partir du type réel de l'article et non du type_objet
+ * passé dans l'URL.
+ *
+ * @param int $id_article
+ * @return bool
+ */
+function thematique_article_reserve_adultes($id_article) {
+	if (thematique_type_objet_article($id_article) !== 'evenements') {
+		return false;
+	}
+	include_spip('inc/session');
+	return !in_array(session_get('statut'), ['0minirezo', '1comite'], true);
+}
+
+/**
  * Type de contenu porté par la rubrique d'un article syndiqué
  * (cf thematique_type_objet_rubrique).
  *
