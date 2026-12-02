@@ -233,6 +233,29 @@ function fictions_nb_chapitres_histoire($id_rubrique): int {
 }
 
 /**
+ * Adresse de lien saisie dans un contenu (pied de page : espace doc, blog de
+ * l'auteur), gardée seulement si elle est en http(s) ou relative : attribut_url
+ * échappe l'attribut mais laisse passer un schéma javascript:.
+ *
+ * Filtre : `[(#GET{lien}|textebrut|trim|fictions_url_http|attribut_url)]`
+ *
+ * @param mixed $url
+ * @return string Adresse, ou chaîne vide si elle est refusée
+ */
+function fictions_url_http($url): string {
+	$url = trim((string) $url);
+	if (preg_match('#^https?://#i', $url)) {
+		return $url;
+	}
+	// Relative : sans caractère de contrôle ni espace (un navigateur les retire
+	// d'un schéma), et sans ':' avant le premier '/', '?' ou '#'.
+	if ($url !== '' && !preg_match('#[\x00-\x20]#', $url) && !preg_match('#^[^/?\#]*:#', $url)) {
+		return $url;
+	}
+	return '';
+}
+
+/**
  * Texte complet d'un chapitre lisible dans les pages publiques de lecture
  * (lecture, lecture-texte, textetravail) : histoire terminée (année sans le mot
  * année_en_ecriture, ou plus aucun chapitre à écrire ni en attente), ou
