@@ -60,10 +60,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   à la poubelle par un admin. Seul l'argument signé l'en empêche. Refuser ce passage dans l'action.
 - `ajax.html` : `#CACHE{10*24*3600}` avec `{env}`, et `annee_scolaire`/`role` absents de la clé de
   cache. Aucun appelant trouvé, route probablement morte : la supprimer ou passer à `#CACHE{0}`.
-- `json/projet.html` : `date_debut` construit avec `#ENV{annee_scolaire}` non échappé en JSON quand
-  l'endpoint est appelé directement. Ajouter `|intval`.
-- Avatar ENT (`spip_auteurs.avatar`) non échappé dans `forum_card.html` (`src`) et `consigne.js`
-  (`data.image`). Utiliser `|attribut_url` et `escHtml`.
 - `onglet_description_commun.html` : `url_site` en `href`/`iframe src` sans contrôle de schéma
   (`javascript:`). Pouvoir déjà détenu par le rédacteur.
 - RNE webmestre fixe `00000CCN` : tout enseignant qui a cet UAI devient webmestre. Confirmer côté ENT
