@@ -6,8 +6,13 @@ visiteurs, mais pas du changement d'année scolaire À L'INTÉRIEUR d'une même
 session : un CACHE{60} servirait la mauvaise année pendant 60s après un
 changement. ]
 #CACHE{0}
-[(#REM) type=blogs ou type=evenements passé en paramètre via &mode=articles&type=... ]
-#SET{afficher,oui}[(#ENV{type}|=={evenements}|oui)[(#SESSION{statut}|in_array{#LISTE{0minirezo,1comite}}|non)#SET{afficher,non}]]
+[(#REM) type=blogs ou type=evenements passé en paramètre via &mode=articles&type=...
+Liste blanche stricte : titre_mot= compare sans tenir compte de la casse
+(collation SQL), un type=Evenements contournerait un simple refus de
+"evenements". Salle des profs (evenements) réservée aux admins et rédacteurs. ]
+#SET{afficher,non}
+[(#ENV{type}|=={blogs}|oui)#SET{afficher,oui}]
+[(#ENV{type}|=={evenements}|oui)[(#SESSION{statut}|in_array{#LISTE{0minirezo,1comite}}|oui)#SET{afficher,oui}]]
 
 [(#REM) Pré-passe silencieuse : collecte les ids d'articles pour compter leurs
 messages de forum en une seule requête groupée (thematique_comptes_forums),
