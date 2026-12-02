@@ -31,6 +31,12 @@ function formulaires_importer_utilisateurs_charger_dist() {
  */
 function formulaires_importer_utilisateurs_verifier_dist() {
 	$erreurs = [];
+	// Même droit que la page privée qui affiche le formulaire : l'autorisation
+	// de la page ne protège pas le POST du formulaire lui-même.
+	if (!autoriser('configurer', 'imports_utilisateurs')) {
+		$erreurs['message_erreur'] = _T('info_acces_interdit');
+		return $erreurs;
+	}
 	$filename = '';
 	if (_request('go')) {
 		$filename = session_get('importer_utilisateurs::tmpfilename');
@@ -86,10 +92,20 @@ function formulaires_importer_utilisateurs_traiter_dist() {
 	refuser_traiter_formulaire_ajax(); // pour recharger toute la page
 
 	$res = array('editable' => true);
+	if (!autoriser('configurer', 'imports_utilisateurs')) {
+		$res['message_erreur'] = _T('info_acces_interdit');
+		return $res;
+	}
 
 	$filename = session_get('importer_utilisateurs::tmpfilename');
 
 	$r = importer_utilisateurs_importe($filename);
+	// Le fichier envoyé (données personnelles) ne reste pas dans tmp/ une fois importé.
+	if ($filename && str_starts_with($filename, _DIR_TMP) && file_exists($filename)) {
+		spip_unlink($filename);
+	}
+	session_set('importer_utilisateurs::tmpfilename', null);
+	session_set('importer_utilisateurs::filename', null);
 
 	$message =
 		sinon(
@@ -247,7 +263,8 @@ function importer_utilisateurs_importe($filename) {
 		if ($id_auteur_existant = sql_getfetsel('id_auteur', 'spip_auteurs', 'login=' . sql_quote($login))) {
 			// Verifier que l'admin courant a le droit de modifier cet auteur
 			if (!autoriser('modifier', 'auteur', $id_auteur_existant)) {
-				$res['erreurs'][] = "L'utilisateur '$login' existe deja mais l'admin courant ne peut pas le modifier.";
+				// $login vient du fichier importé : échappé avant d'aller dans le message HTML.
+				$res['erreurs'][] = "L'utilisateur '" . spip_htmlspecialchars($login) . "' existe deja mais l'admin courant ne peut pas le modifier.";
 				continue;
 			}
 			sql_updateq('spip_auteurs', $champs, 'id_auteur=' . intval($id_auteur_existant));
