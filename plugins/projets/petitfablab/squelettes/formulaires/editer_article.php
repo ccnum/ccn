@@ -98,6 +98,19 @@ function formulaires_editer_article_traiter_dist($id_article = 'new', $id_rubriq
 	// car l'heuristique du choix de la langue est pris en charge par article_inserer
 	// en fonction de la config du site et de la rubrique choisie
 	set_request('changer_lang');
+	// Seuls les champs du formulaire public sont enregistrés : un POST forgé
+	// pouvait aussi fixer la date (ordre des chapitres), le statut, une
+	// redirection (chapo =URL, virtuel) ou un lien (url_site, nom_site), que la
+	// configuration du site masque à l'écriture.
+	include_spip('inc/filtres');
+	$champs_formulaire = ['titre', 'texte', 'surtitre', 'soustitre', 'ps', 'descriptif', 'id_parent'];
+	$champs_ignores = array_merge(
+		(array) objet_info('article', 'champs_editables'),
+		['date', 'date_redac', 'statut', 'lang', 'virtuel', 'changer_virtuel']
+	);
+	foreach (array_diff($champs_ignores, $champs_formulaire) as $champ) {
+		set_request($champ, null);
+	}
 	$res = formulaires_editer_objet_traiter('article', $id_article, $id_rubrique, $lier_trad, $retour, $config_fonc, $row, $hidden);
 	// La page ecriture publie le chapitre au retour (valider_chapitre) : on y passe
 	// un jeton lié à l'auteur et à l'article, sans lequel un simple lien GET
