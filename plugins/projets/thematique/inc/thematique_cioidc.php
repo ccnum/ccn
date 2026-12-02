@@ -12,35 +12,19 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 
 /**
  * cioidc_session() résout le compte qui recevra réellement la session par login=uid
- * (uid_champ_spip='login', cf. cioidc_verifier_identifiant()) : on doit chercher avec
- * le même critère en priorité, sinon on met à jour un autre compte (ex: un doublon
- * historique retrouvé par email) que celui qui sera effectivement connecté.
+ * (uid_champ_spip='login', cf. cioidc_verifier_identifiant()) : on cherche avec le
+ * même critère, et lui seul. Le repli par email, retiré, mettait à jour un compte
+ * historique au même email (statut, webmestre, rubriques) qui ne recevait jamais la
+ * session : cioidc créait à côté le compte login=uid, et un compte ENT pouvait
+ * ainsi rétrograder ou modifier le compte d'un tiers. Le compte login=uid est créé
+ * par l'appelant s'il n'existe pas.
  *
  * @param string $uid Identifiant ENT (login SPIP)
- * @param string $email Email de l'utilisateur ('' = pas de repli par email)
  * @return array|false|null Auteur (id_auteur, nom, statut…), false ou null si introuvable
  */
-function thematique_cioidc_resoudre_auteur($uid, $email) {
+function thematique_cioidc_resoudre_auteur($uid) {
 	$champs = 'id_auteur,nom,nom_complet,statut,email,webmestre,avatar,ent_statut';
-	$auteur = $uid ? sql_fetsel($champs, 'spip_auteurs', 'login=' . sql_quote($uid)) : null;
-	// Repli par email jamais sur un email vide (il désignait le premier compte sans
-	// email, ex. un compte que cioidc vient de créer, dont les droits étaient alors
-	// écrasés — audit 2026-10) ni sur un compte à la poubelle.
-	// Réservé aux comptes historiques (login absent ou pas au format ENT ABC12345) :
-	// un compte déjà rattaché à un identifiant ENT appartient à quelqu'un d'autre,
-	// puisque la recherche par login n'a rien donné. Et seulement si l'email désigne
-	// un seul compte : sinon rien ne dit lequel est le bon. Dans les deux cas,
-	// l'appelant crée un nouveau compte plutôt que d'en reprendre un.
-	if (!$auteur && $email !== '') {
-		$candidats = sql_allfetsel($champs . ',login', 'spip_auteurs', [
-			'email=' . sql_quote($email),
-			'statut<>' . sql_quote('5poubelle'),
-		], '', '', '0,2');
-		$auteur = (count($candidats) === 1 && !preg_match('/^[A-Z]{3}\d{5}$/i', (string) $candidats[0]['login']))
-			? $candidats[0]
-			: null;
-	}
-	return $auteur;
+	return $uid ? sql_fetsel($champs, 'spip_auteurs', 'login=' . sql_quote($uid)) : null;
 }
 
 // Première connexion : cioidc appelle le pipeline cioidc_userinfo AVANT de créer le
