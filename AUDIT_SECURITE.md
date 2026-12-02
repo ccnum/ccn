@@ -56,8 +56,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   valeurs.
 
 ### thematique
-- `json/articles.html` liste aussi les articles `prepa`/`refuse` (`{statut!=poubelle}{tout}`) aux
-  profs. À vérifier si c'est voulu.
 - `action/thematique_statut_article.php` : un auteur peut remettre en `publie`/`prop` un article mis
   à la poubelle par un admin. Seul l'argument signé l'en empêche. Refuser ce passage dans l'action.
 - `ajax.html` : `#CACHE{10*24*3600}` avec `{env}`, et `annee_scolaire`/`role` absents de la clé de
