@@ -26,6 +26,7 @@ function api_vimeo_upgrade($nom_meta_base_version, $version_cible) {
 
 	$maj['create'] = [['api_vimeo_ajouter_colonnes']];
 	$maj['1.2.0'] = [['api_vimeo_ajouter_colonnes']];
+	$maj['1.3.0'] = [['api_vimeo_marquer_envois_anterieurs']];
 
 	include_spip('base/upgrade');
 	maj_plugin($nom_meta_base_version, $version_cible, $maj);
@@ -46,6 +47,26 @@ function api_vimeo_ajouter_colonnes() {
 			sql_alter("TABLE spip_documents ADD {$nom} {$definition}");
 		}
 	}
+}
+
+/**
+ * Schéma 1.3.0 : la suppression et le mot de passe côté Vimeo ne valent plus
+ * que pour les vidéos envoyées par le plugin (vimeo_statut 'disponible', cf
+ * api_vimeo_document_envoye). Les envois de juillet 2026, antérieurs au suivi
+ * de l'envoi (vimeo_statut), sont marqués comme tels pour rester pilotés.
+ */
+function api_vimeo_marquer_envois_anterieurs() {
+	sql_update(
+		'spip_documents',
+		['vimeo_statut' => sql_quote('disponible')],
+		[
+			"vimeo_statut=''",
+			"distant='oui'",
+			"fichier REGEXP '^https://vimeo\\\\.com/[0-9]+(/[0-9a-f]+)?$'",
+			"date >= '2026-07-01'",
+			"date < '2026-08-01'",
+		]
+	);
 }
 
 /**

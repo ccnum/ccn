@@ -54,8 +54,11 @@ function formulaires_modifier_video_password_verifier_dist($id_document = 0) {
 function formulaires_modifier_video_password_traiter_dist($id_document = 0) {
 	$res = ['editable' => true];
 
-	$doc = sql_fetsel('fichier', 'spip_documents', 'id_document=' . intval($id_document));
-	if (!$doc || strpos($doc['fichier'], 'vimeo.com') === false) {
+	// Seule une vidéo envoyée par le plugin api_vimeo (éventuellement inactif)
+	// voit son mot de passe changé côté Vimeo, cf api_vimeo_document_envoye().
+	include_spip('inc/api_vimeo');
+	$doc = sql_fetsel('fichier, vimeo_statut', 'spip_documents', 'id_document=' . intval($id_document));
+	if (!$doc || !function_exists('api_vimeo_document_envoye') || !api_vimeo_document_envoye($doc)) {
 		$res['message_erreur'] = _T('thematique:erreur_maj_mot_de_passe_video');
 		return $res;
 	}
@@ -66,7 +69,6 @@ function formulaires_modifier_video_password_traiter_dist($id_document = 0) {
 	// (cf champ_extra vimeo_password, 'cle_secrete' => 'oui'), on ne touche
 	// pas au mot de passe existant plutôt que de le rendre public.
 	if ($mot_de_passe) {
-		include_spip('inc/api_vimeo');
 		if (!api_vimeo_set_password($doc['fichier'], $mot_de_passe)) {
 			$res['message_erreur'] = _T('thematique:erreur_maj_mot_de_passe_video');
 			return $res;

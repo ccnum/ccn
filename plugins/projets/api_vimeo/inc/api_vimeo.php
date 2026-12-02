@@ -297,7 +297,7 @@ function api_vimeo_trouver_ou_creer_dossier(string $nom, ?string $uri_parent = n
  * Ajoute une vidéo Vimeo (par son URL complète) à un dossier donné.
  */
 function api_vimeo_ranger_dans_dossier(string $vimeo_url, string $id_dossier): bool {
-	if (!preg_match('#vimeo\.com/(\d+)#', $vimeo_url, $m)) {
+	if (!preg_match('#^https://vimeo\.com/(\d+)#', $vimeo_url, $m)) {
 		spip_log("URL Vimeo invalide : $vimeo_url", 'api_vimeo' . _LOG_ERREUR);
 		return false;
 	}
@@ -329,6 +329,21 @@ function api_vimeo_ranger_dans_dossier(string $vimeo_url, string $id_dossier): b
 }
 
 /**
+ * Le document est-il une vidéo envoyée sur Vimeo par ce plugin ? Seuls ces
+ * documents pilotent leur vidéo côté Vimeo (suppression, mot de passe) : un
+ * document distant saisi à la main avec l'URL d'une autre vidéo du compte
+ * (identifiant visible dans les iframes publiques) ferait supprimer ou
+ * verrouiller par le jeton du site une vidéo d'un autre document ou d'un autre
+ * site.
+ *
+ * @param array $doc Ligne spip_documents (fichier, vimeo_statut)
+ */
+function api_vimeo_document_envoye(array $doc): bool {
+	return ($doc['vimeo_statut'] ?? '') === 'disponible'
+		&& preg_match('#^https://vimeo\.com/\d+(/[0-9a-f]+)?$#', (string) ($doc['fichier'] ?? ''));
+}
+
+/**
  * Supprime une vidéo sur Vimeo.
  *
  * @param string $vimeo_url  URL complète de la vidéo (https://vimeo.com/123456789)
@@ -338,7 +353,7 @@ function api_vimeo_supprimer(string $vimeo_url): bool {
 		spip_log('_VIMEO_ACCESS_TOKEN non défini', 'api_vimeo' . _LOG_ERREUR);
 		return false;
 	}
-	if (!preg_match('#vimeo\.com/(\d+)#', $vimeo_url, $m)) {
+	if (!preg_match('#^https://vimeo\.com/(\d+)#', $vimeo_url, $m)) {
 		spip_log("URL Vimeo invalide : $vimeo_url", 'api_vimeo' . _LOG_ERREUR);
 		return false;
 	}
@@ -379,7 +394,7 @@ function api_vimeo_set_password(string $vimeo_url, string $password): bool {
 		return false;
 	}
 
-	if (!preg_match('#vimeo\.com/(\d+)#', $vimeo_url, $m)) {
+	if (!preg_match('#^https://vimeo\.com/(\d+)#', $vimeo_url, $m)) {
 		spip_log("URL Vimeo invalide : $vimeo_url", 'api_vimeo' . _LOG_ERREUR);
 		return false;
 	}
