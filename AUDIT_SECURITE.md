@@ -13,8 +13,16 @@ périmètre : `*_archive` (jamais activés), plugins tiers (`plugins/spip/`, `pl
 
 ## Bilan
 
-**15 vulnérabilités confirmées, aucune élevée : 9 moyennes, 6 faibles. Aucune n'est corrigée à ce
-jour.** Aucun candidat ne reste en `needs_validation`.
+**15 vulnérabilités confirmées, aucune élevée : 9 moyennes, 6 faibles. Toutes corrigées le
+2026-12-02, un commit par point** (`git log --grep="audit C-"`). Aucun candidat ne reste en
+`needs_validation`.
+
+Chaque correctif a été vérifié sur ddev, avant puis après. Les vérifications en anonyme passent par
+une requête HTTP. Les autres passent par un script PHP qui charge SPIP en CLI, avec des données de
+test retirées ensuite. Les cas vérifiés en CLI : rédacteur (C-05), animateur (C-08), auteur d'un
+commentaire (C-11), connexion SSO (C-12), upload (C-15). Pour C-09, seule la fonction de contrôle a
+été testée, aucun appel n'a été fait à l'API Vimeo. Non testé : le rendu pour un prof connecté dans
+un navigateur (C-01 à C-03, C-10).
 
 Le défaut dominant est un **contrôle d'accès posé dans un seul squelette, alors que d'autres
 routes servent le même contenu**. On le retrouve à plusieurs endroits :
@@ -49,6 +57,26 @@ couvre pas les autres chemins de lecture du même texte (C-13).
 | C-13 | fictions — `?page=lecture|lecture-texte|textetravail|lecture-script` affichent à un anonyme le texte complet des chapitres publiés d'une histoire **en cours**, contrairement au masquage documenté (« plus anciens : masqués jusqu'à la fin ») | faible | `fictions/squelettes/lecture-texte-visible.html:4` | Ne rendre `descriptif`/`texte` que si l'histoire est terminée (année sans `année_en_ecriture`), sinon `LECTURE_DROITS{montre}` / `masquerTexteChapitre` |
 | C-14 | petitfablab — `#VISIBLE`, balise inexistante, retombe sur le paramètre d'URL : `?page=lecture&id_rubrique=N&visible=visible` lève le masquage du texte pour un anonyme | faible | `petitfablab/squelettes/lecture.html:16` | Supprimer la ligne ou la remplacer par une source serveur |
 | C-15 | ccn — le champ POST `joindre_mediatheque`, fourni par le client, court-circuite `ccn_verifier_uploads()` : la limite de 100 Mo ne s'applique plus à `ccn_joindre_document`. Il reste le plafond PHP de 5G et aucun `_DOC_MAX_SIZE`. Les extensions restent filtrées | faible | `ccn/ccn_pipelines.php:67` | N'exempter que le formulaire `joindre_document` du cœur (`$flux['args']['form']`) ; définir `_DOC_MAX_SIZE` dans l'entrypoint |
+
+### Commits de correction
+
+| ID | Commit | Remarque |
+| --- | --- | --- |
+| C-01 | `5657025d` | `thematique_article_reserve_adultes()`. Le type réel d'un article de la Salle des profs prime sur `type_objet` |
+| C-02 | `f067e1bb` | Liste blanche de `type`. Reproduit, puis corrigé, en local |
+| C-03 | `f25eb7b3` | Ferme aussi l'accès à la Salle des profs par cette popup (C-01) |
+| C-04 | `89a34277` | `fictions_forum_reserve()`. Couvre aussi l'`id_forum` d'un message de la salle passé à `forum_reponse` |
+| C-05 | `5ad8f628` | Baseline du lint de langue recalée dans `a30e4fa8` |
+| C-06 | `7c6e33f6` | |
+| C-07 | `40c155e0` | `petitfablab/squelettes/article.html` renvoie une 404. L'e-mail reste stocké dans `soustitre` |
+| C-08 | `979ce882` | |
+| C-09 | `efc65bdb` | Schéma `api_vimeo` 1.3.0 : les envois de juillet 2026, antérieurs à `vimeo_statut`, sont marqués `disponible` |
+| C-10 | `ef59e0e6` | Exclut aussi les fiches intervenant de la popup des ressources (C-03 laissait passer `prop`) |
+| C-11 | `46bc5486` | |
+| C-12 | `990fdd1c` | Repli par e-mail **supprimé** : il n'a jamais rattaché de compte |
+| C-13 | `b26d1b55` | `fictions_texte_chapitre_lisible()`. `lecture-script` laissé public : le script est volontairement lisible sous un chapitre verrouillé |
+| C-14 | `5e07eb41` | Ferme aussi `rub_jeu=<atelier visible>`, même effet que `visible=visible` |
+| C-15 | `b0fdf902` | `_DOC_MAX_SIZE` non défini |
 
 ### Écarté (contredit une idée reçue)
 - forumv2 « poster sur un article sans `autoriser('voir')` » : pas de frontière franchie. `article.html`
@@ -107,6 +135,12 @@ couvre pas les autres chemins de lecture du même texte (C-13).
   sur `sommaire&mode=1`. À aligner sur le correctif de C-13.
 
 ### petitfablab
+- Les autres squelettes du cœur restent servis faute de surcharge, notamment `squelettes-dist/rubrique.html`
+  et `backend.html` (RSS). Ils exposent le texte des chapitres publiés, au moins en introduction, ce
+  qui est le secret de jeu de C-14, sans l'e-mail. Les surcharger comme `article.html` si le masquage
+  doit tenir partout.
+- L'e-mail du participant reste stocké dans `soustitre`, un champ public de l'article. À déplacer
+  vers un champ privé, ou à vider après l'envoi du mail de `valider_chapitre()`.
 - Le champ « Email » n'est pas lié au compte : un connecté peut faire envoyer le mail fixe de
   publication à un tiers (relais limité). Ce champ n'est pas non plus nettoyé avant stockage.
 - `editer_article` `traiter()` accepte `date`, `chapo` (`=URL`), `url_site`, `descriptif` en POST.
