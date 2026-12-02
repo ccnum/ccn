@@ -41,6 +41,13 @@ function action_toggle_favori_ccn_dist() {
 	include_spip('inc/mesfavoris');
 	$favori = mesfavoris_trouver($id_objet, $objet, $id_auteur);
 
+	// L'objet vient de l'URL de la page : on ne pose ni ne change de favori sur
+	// un contenu que le visiteur ne peut pas voir (retirer le sien reste possible).
+	if ((!$favori || $favori['categorie'] !== $categorie) && !mesfavoris_ccn_objet_visible($objet, $id_objet)) {
+		echo json_encode(['ok' => false, 'raison' => 'non_autorise']);
+		exit;
+	}
+
 	if ($favori && $favori['categorie'] === $categorie) {
 		// Même catégorie → toggle off
 		mesfavoris_supprimer(['id_favori' => intval($favori['id_favori'])]);
