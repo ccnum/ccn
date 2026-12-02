@@ -66,8 +66,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   (`data.image`). Utiliser `|attribut_url` et `escHtml`.
 - `onglet_description_commun.html` : `url_site` en `href`/`iframe src` sans contrôle de schéma
   (`javascript:`). Pouvoir déjà détenu par le rédacteur.
-- `forumv2` : `_FORUM_LONGUEUR_MAXI` non appliqué sur `texte`. `unserialize` d'un fichier serveur
-  (jeton hexadécimal strict) : préférer `json_decode`.
 - RNE webmestre fixe `00000CCN` : tout enseignant qui a cet UAI devient webmestre. Confirmer côté ENT
   que cet UAI ne peut pas être attribué à un tiers.
 - `autoriser_article_supprimer` laisse passer tout `0minirezo`, même restreint. `article_instituer`
