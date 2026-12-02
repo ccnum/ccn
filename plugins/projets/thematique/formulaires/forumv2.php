@@ -8,7 +8,16 @@ if (!defined('_ECRIRE_INC_VERSION')) {
  * Vérifie que le texte du commentaire n'est pas vide.
  */
 function forumv2_texte_est_valide() {
-	return trim(_request('texte')) !== '';
+	return trim((string) _request('texte')) !== '' && !forumv2_texte_trop_long();
+}
+
+/**
+ * Texte plus long que _FORUM_LONGUEUR_MAXI (thematique_options.php), la limite
+ * que le forum natif de SPIP applique et que forumv2 ignorait.
+ */
+function forumv2_texte_trop_long() {
+	$max = defined('_FORUM_LONGUEUR_MAXI') ? intval(_FORUM_LONGUEUR_MAXI) : 0;
+	return $max > 0 && mb_strlen((string) _request('texte')) > $max;
 }
 
 /*
@@ -368,7 +377,13 @@ function formulaires_forumv2_verifier_dist($id_article) {
 		return $erreurs;
 	}
 
-	if (!forumv2_texte_est_valide()) {
+	if (forumv2_texte_trop_long()) {
+		$erreurs['texte'] = _T('forum:forum_attention_trop_caracteres', [
+			'compte' => mb_strlen((string) _request('texte')),
+			'max' => _FORUM_LONGUEUR_MAXI,
+		]);
+		$erreurs['message_erreur'] = '';
+	} elseif (!forumv2_texte_est_valide()) {
 		$erreurs['texte'] = _T('thematique:erreur_commentaire_texte_obligatoire');
 		// Défini (vide) : sinon SPIP ajoute « Il y a 1 erreur dans votre saisie… »
 		// au-dessus, redondant avec le message sous le titre.

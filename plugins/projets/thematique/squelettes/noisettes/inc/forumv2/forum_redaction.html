@@ -11,7 +11,7 @@
 	<p id="texte-erreur" class="erreur" role="alert">[(#ENV**{erreurs/texte})]</p>
 	<div class="editer">
 		<label for="texte" class="sr-only"><:thematique:redigez_commentaire:></label>
-		<textarea id="texte" name="texte" rows="6" class="forum-redaction__textarea inserer_barre_forum" aria-describedby="texte-erreur">[(#ENV{texte}|entites_html)]</textarea>
+		<textarea id="texte" name="texte" rows="6" maxlength="#CONST{_FORUM_LONGUEUR_MAXI}" class="forum-redaction__textarea inserer_barre_forum" aria-describedby="texte-erreur">[(#ENV{texte}|entites_html)]</textarea>
 	</div>
 	[(#REM) Zone de dépôt bigup (upload par morceaux, plusieurs fichiers comme
 	pour une mission, limite de taille vérifiée dès le choix). Les fichiers sont
