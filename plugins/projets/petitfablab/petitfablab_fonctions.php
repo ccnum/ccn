@@ -49,7 +49,7 @@ function valider_chapitre($id_article, $id_rubrique) {
 	// 5e chapitre : histoire terminée, tous ses auteurs prévenus. La suivante se crée
 	// depuis le formulaire creer_histoire (l'ancien creer_histoire() qui ajoutait ici une
 	// rubrique vide n'existe plus depuis 2024 : l'appel arrêtait la page en erreur).
-	$n = sql_countsel("titre", "spip_articles", ["statut=" . sql_quote('publie'), "id_rubrique=" . intval($id_rubrique)]);
+	$n = sql_countsel("spip_articles", ["statut=" . sql_quote('publie'), "id_rubrique=" . intval($id_rubrique)]);
 	if ($n == 5) {
 		$bcc = [];
 		if ($resultats = sql_allfetsel("soustitre", "spip_articles", "id_rubrique = " . intval($id_rubrique))) {
