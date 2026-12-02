@@ -8,7 +8,7 @@ visiteurs/sessions pendant 60s après un changement d'année. ]
 [(#REM) Année affichée : celle passée en URL (CCN.urlJson), sinon l'année
 active (_ANNEE_SCOLAIRE, cookie compris) — sans ce repli, un appel sans
 annee_scolaire ignorait l'image titrée de l'année et sortait des dates vides. ]
-#SET{annee, #ENV{annee_scolaire}|sinon{#CONST{_ANNEE_SCOLAIRE}}}
+#SET{annee, #ENV{annee_scolaire}|intval|sinon{#CONST{_ANNEE_SCOLAIRE}}}
 
 [(#REM) Image de fond]
 #SET{anneeEnCours, false}
