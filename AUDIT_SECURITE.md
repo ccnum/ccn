@@ -74,8 +74,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   vers un champ privé, ou à vider après l'envoi du mail de `valider_chapitre()`.
 - Le champ « Email » n'est pas lié au compte : un connecté peut faire envoyer le mail fixe de
   publication à un tiers (relais limité). Ce champ n'est pas non plus nettoyé avant stockage.
-- `editer_article` `traiter()` accepte `date`, `chapo` (`=URL`), `url_site`, `descriptif` en POST.
-  Limiter à une liste blanche.
 - `lecture.html:78` : `compteur` en JS, passer `|intval`. Ids de rubriques et d'auteurs en dur dans
   plusieurs squelettes.
 
