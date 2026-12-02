@@ -80,8 +80,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   lire les compteurs.
 - `api_vimeo` : pas de `CURLOPT_TIMEOUT` sur les appels API. Mot de passe Vimeo stocké en clair dans
   `spip_documents.vimeo_password`.
-- `reactions/formulaires/reaction.php` : `isset($types_actifs[$type])` sur une liste, donc le CVT
-  échoue toujours (défaut fonctionnel).
 
 ---
 
