@@ -66,7 +66,7 @@ function forumv2_document_en_attente($jeton) {
 	if (!file_exists($base . '.bin') || !lire_fichier($base . '.txt', $meta)) {
 		return null;
 	}
-	$meta = @unserialize($meta);
+	$meta = json_decode($meta, true);
 	if (!is_array($meta) || intval($meta['id_auteur'] ?? 0) !== $id_auteur) {
 		return null;
 	}
@@ -199,7 +199,7 @@ function forumv2_document_mettre_en_attente($envoi, &$documents) {
 		if (!deplacer_fichier_upload($fichier['tmp_name'], $base . '.bin')) {
 			return _T('copie_document_impossible');
 		}
-		ecrire_fichier($base . '.txt', serialize([
+		ecrire_fichier($base . '.txt', json_encode([
 			'name' => $nom,
 			'id_auteur' => $id_auteur,
 		]));
