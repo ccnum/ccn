@@ -262,7 +262,19 @@ function formulaires_forumv2_charger_dist($id_article) {
 	 * on charge le texte actuel du commentaire.
 	 */
 	if ($id_forum && !$texte) {
-		$forum = sql_fetsel('id_forum, objet, id_objet, id_parent, texte', 'spip_forum', 'id_forum=' . intval($id_forum));
+		// Seul un commentaire publié du visiteur est prérempli, comme verifier()
+		// n'en accepte pas d'autre : id_forum vient de l'URL, et le texte d'un
+		// commentaire supprimé (poubelle) ou d'un autre auteur se lisait dans le
+		// champ du formulaire.
+		$forum = sql_fetsel(
+			'id_forum, objet, id_objet, id_parent, texte',
+			'spip_forum',
+			[
+				'id_forum=' . intval($id_forum),
+				"statut='publie'",
+				'id_auteur=' . intval($GLOBALS['visiteur_session']['id_auteur'] ?? 0),
+			]
+		);
 
 		if (!$forum) {
 			return [
