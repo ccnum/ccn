@@ -315,6 +315,38 @@ function fictions_annee_salle_des_profs($id_article): int {
 }
 
 /**
+ * Forum de la salle des profs que le visiteur ne peut pas lire : réservé aux
+ * admins et rédacteurs (profs inscrits), comme le lien du pied de page. Vérifie
+ * l'article demandé et, pour une réponse (forum_reponse), l'article du message
+ * id_forum, pris lui aussi dans l'URL.
+ *
+ * Appelée comme filtre avec #SESSION{statut} en argument, pour que SPIP mette
+ * la page en cache par session :
+ * `#ENV{id_article}|fictions_forum_reserve{#SESSION{statut}, #ENV{id_forum}}`
+ *
+ * @param int $id_article
+ * @param string $statut Statut de l'auteur en session
+ * @param int $id_forum
+ * @return bool
+ */
+function fictions_forum_reserve($id_article, $statut = '', $id_forum = 0): bool {
+	if (in_array($statut, ['0minirezo', '1comite'], true)) {
+		return false;
+	}
+	if (fictions_annee_salle_des_profs($id_article)) {
+		return true;
+	}
+	$id_forum = intval($id_forum);
+	if ($id_forum) {
+		$forum = sql_fetsel('objet, id_objet', 'spip_forum', 'id_forum=' . $id_forum);
+		if ($forum && $forum['objet'] === 'article' && fictions_annee_salle_des_profs($forum['id_objet'])) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
  * Emails des profs d'une année : comptes des participants actifs (classes,
  * écrivain) et profs inscrits au projet (groupe ENT, cf fictions_cioidc_userinfo),
  * rédacteurs ou admins, hors poubelle.

@@ -10,6 +10,11 @@ retour au forum complet. ]
 #SET{url_forum, #URL_PAGE{forum}|parametre_url{id_article,#ENV{id_article}}}
 
 <body>
+[(#REM) Salle des profs réservée aux admins et rédacteurs (cf fictions_forum_reserve) :
+le lien du pied de page ne suffit pas, l'URL se devine. ]
+#SET{reserve, #ENV{id_article}|fictions_forum_reserve{#SESSION{statut}, #ENV{id_forum}}}
+[(#GET{reserve}|oui)<div id="forum"><div id="forum-inner"><p><:fictions:salle_des_profs_reservee:></p></div></div>]
+[(#GET{reserve}|non)
 <div id="forum">
 	<div id="forum-inner">
 		<div class="forum-inner-titre">
@@ -28,6 +33,7 @@ retour au forum complet. ]
 	</div>
 	[(#FORMULAIRE_FORUM{#GET{url_forum}})]
 </div>
+]
 <INCLURE{fond=modeles/js, page=forum} />
 </body>
 </html>
