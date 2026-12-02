@@ -25,27 +25,27 @@ function fictions_post_edition($flux) {
 	$descriptif = $flux['data']['descriptif'] ?? ($flux['args']['champs_anciens']['descriptif'] ?? '');
 	$id_rubrique = intval($flux['args']['champs_anciens']['id_rubrique'] ?? 0);
 
-	// Motif de non-publication loggé pour les chapitres et le blog auteur seulement
-	// (pas pour les articles de structure : agora, présentation, pied de page...).
+	// Cascade réservée aux chapitres et au blog auteur : sous l'exception
+	// publierdans posée plus bas, tout autre article prop (article de structure,
+	// ou article créé par un rédacteur dans /ecrire) serait publié sans
+	// validation d'un admin.
 	include_spip('inc/fictions_autorisation');
 	$est_blog_auteur = $id_rubrique && $id_rubrique === (int) _FICTIONS_ID_BLOG_AUTEUR;
-	$suivi = $est_blog_auteur || fictions_article_est_chapitre($id_objet);
+	if (!$est_blog_auteur && !fictions_article_est_chapitre($id_objet)) {
+		return $flux;
+	}
 	$champs_log = implode(',', array_keys((array) $flux['data']));
 
 	if (!$id_objet || !$statut || $descriptif === '' || !$id_rubrique) {
-		if ($suivi) {
-			$motif = $descriptif === '' ? 'texte du chapitre (descriptif) vide' : "statut ou rubrique manquant (statut=$statut, rubrique=$id_rubrique)";
-			fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
-		}
+		$motif = $descriptif === '' ? 'texte du chapitre (descriptif) vide' : "statut ou rubrique manquant (statut=$statut, rubrique=$id_rubrique)";
+		fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
 		return $flux;
 	}
 
 	$statut_attendu = $est_blog_auteur ? ['prop', 'prepa'] : ['prop'];
 	if (!in_array($statut, $statut_attendu)) {
-		if ($suivi) {
-			$motif = $statut === 'publie' ? 'déjà publié' : "statut $statut, attendu " . implode(' ou ', $statut_attendu);
-			fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
-		}
+		$motif = $statut === 'publie' ? 'déjà publié' : "statut $statut, attendu " . implode(' ou ', $statut_attendu);
+		fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
 		return $flux;
 	}
 
