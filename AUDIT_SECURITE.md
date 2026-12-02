@@ -78,8 +78,10 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
 - `mesfavoris_ccn` (`toggle_favori_ccn`) et `reactions` (`poser_reaction`) : pas de contrôle de
   visibilité de l'objet. Un connecté peut poser un favori ou une réaction sur un article non publié et
   lire les compteurs.
-- `api_vimeo` : pas de `CURLOPT_TIMEOUT` sur les appels API. Mot de passe Vimeo stocké en clair dans
-  `spip_documents.vimeo_password`.
+- `api_vimeo` : mot de passe Vimeo stocké en clair dans `spip_documents.vimeo_password` — risque
+  accepté (2026-12-02) : c'est le mot de passe de visionnage, donné aux élèves, pas un secret de
+  compte ; l'envoi en tâche de fond en a besoin en clair pour le poser sur Vimeo une fois l'upload
+  terminé, et il n'est jamais renvoyé au navigateur.
 
 ---
 
