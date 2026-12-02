@@ -5,6 +5,22 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 }
 
 /**
+ * Délais des appels curl à Vimeo : sans eux, curl attend sans limite, et un
+ * appel sans réponse (suppression d'un document, changement de mot de passe)
+ * bloquait la requête de l'utilisateur jusqu'à la limite d'exécution de PHP.
+ *
+ * @param int $delai_total Durée maximale de l'appel en secondes (un morceau de
+ *     l'envoi TUS, 8 Mo, a droit à plus qu'un appel à l'API)
+ * @return array Options curl
+ */
+function api_vimeo_options_delai(int $delai_total = 30): array {
+	return [
+		CURLOPT_CONNECTTIMEOUT => 10,
+		CURLOPT_TIMEOUT        => $delai_total,
+	];
+}
+
+/**
  * Met en file d'attente l'envoi Vimeo d'un document mp4 local : à l'ajout
  * du document (cf api_vimeo_post_edition) ou à la demande depuis le BO
  * (cf action/api_vimeo_envoyer.php).
@@ -156,7 +172,7 @@ function api_vimeo_creer_upload(string $titre, int $file_size): array|false {
 	]);
 
 	$ch = curl_init('https://api.vimeo.com/me/videos');
-	curl_setopt_array($ch, [
+	curl_setopt_array($ch, api_vimeo_options_delai() + [
 		CURLOPT_RETURNTRANSFER => true,
 		CURLOPT_POST           => true,
 		CURLOPT_POSTFIELDS     => $payload,
@@ -238,7 +254,7 @@ function api_vimeo_trouver_ou_creer_dossier(string $nom, ?string $uri_parent = n
 		: 'https://api.vimeo.com/me/folders?per_page=100';
 
 	$ch = curl_init($url_liste);
-	curl_setopt_array($ch, [
+	curl_setopt_array($ch, api_vimeo_options_delai() + [
 		CURLOPT_RETURNTRANSFER => true,
 		CURLOPT_HTTPHEADER     => [
 			'Authorization: bearer ' . _VIMEO_ACCESS_TOKEN,
@@ -265,7 +281,7 @@ function api_vimeo_trouver_ou_creer_dossier(string $nom, ?string $uri_parent = n
 	}
 
 	$ch = curl_init('https://api.vimeo.com/me/folders');
-	curl_setopt_array($ch, [
+	curl_setopt_array($ch, api_vimeo_options_delai() + [
 		CURLOPT_RETURNTRANSFER => true,
 		CURLOPT_POST           => true,
 		CURLOPT_POSTFIELDS     => json_encode($payload),
@@ -308,7 +324,7 @@ function api_vimeo_ranger_dans_dossier(string $vimeo_url, string $id_dossier): b
 	// l'API n'expose ces dossiers que sous /me/projects, pas /me/folders
 	// (qui répondait 403, l'id n'y correspondant à aucune ressource).
 	$ch = curl_init("https://api.vimeo.com/me/projects/$id_dossier/videos/$video_id");
-	curl_setopt_array($ch, [
+	curl_setopt_array($ch, api_vimeo_options_delai() + [
 		CURLOPT_RETURNTRANSFER => true,
 		CURLOPT_CUSTOMREQUEST  => 'PUT',
 		CURLOPT_HTTPHEADER     => [
@@ -360,7 +376,7 @@ function api_vimeo_supprimer(string $vimeo_url): bool {
 	$video_id = $m[1];
 
 	$ch = curl_init("https://api.vimeo.com/videos/$video_id");
-	curl_setopt_array($ch, [
+	curl_setopt_array($ch, api_vimeo_options_delai() + [
 		CURLOPT_RETURNTRANSFER => true,
 		CURLOPT_CUSTOMREQUEST  => 'DELETE',
 		CURLOPT_HTTPHEADER     => [
@@ -412,7 +428,7 @@ function api_vimeo_set_password(string $vimeo_url, string $password): bool {
 	$payload = json_encode($payload);
 
 	$ch = curl_init("https://api.vimeo.com/videos/$video_id");
-	curl_setopt_array($ch, [
+	curl_setopt_array($ch, api_vimeo_options_delai() + [
 		CURLOPT_RETURNTRANSFER => true,
 		CURLOPT_CUSTOMREQUEST  => 'PATCH',
 		CURLOPT_POSTFIELDS     => $payload,
@@ -474,7 +490,7 @@ function api_vimeo_tus_upload(string $fichier, int $file_size, string $upload_li
 		$response_headers = [];
 
 		$ch = curl_init($upload_link);
-		curl_setopt_array($ch, [
+		curl_setopt_array($ch, api_vimeo_options_delai(300) + [
 			CURLOPT_RETURNTRANSFER => true,
 			CURLOPT_CUSTOMREQUEST  => 'PATCH',
 			CURLOPT_POSTFIELDS     => $chunk,
