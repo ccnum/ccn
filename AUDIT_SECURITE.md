@@ -22,8 +22,8 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   non surchargés, lien caché mais page ouverte). Toute nouvelle route vers un contenu protégé doit
   refaire le contrôle ;
 - aucune injection SQL (requêtes via `intval`/`sql_quote`/`sql_in`), aucune XSS exploitable par un
-  visiteur ; les listes blanches des `mode` de `page=ajax`/`page=json` et des `page` de
-  `layout.html` sont exactes ;
+  visiteur ; les listes blanches des `mode` de `page=json` et des `page` de `layout.html` sont
+  exactes ; `page=ajax` (cache de 10 jours avec `{env}`, aucun appelant) a été supprimée ;
 - écarté : forumv2 « poster sur un article sans `autoriser('voir')` » ne franchit aucune frontière,
   `article.html` sert déjà tout article hors poubelle à tout visiteur (choix voulu pour `prop`).
 
@@ -58,8 +58,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
 ### thematique
 - `action/thematique_statut_article.php` : un auteur peut remettre en `publie`/`prop` un article mis
   à la poubelle par un admin. Seul l'argument signé l'en empêche. Refuser ce passage dans l'action.
-- `ajax.html` : `#CACHE{10*24*3600}` avec `{env}`, et `annee_scolaire`/`role` absents de la clé de
-  cache. Aucun appelant trouvé, route probablement morte : la supprimer ou passer à `#CACHE{0}`.
 - RNE webmestre fixe `00000CCN` : tout enseignant qui a cet UAI devient webmestre. Confirmer côté ENT
   que cet UAI ne peut pas être attribué à un tiers.
 - `autoriser_article_supprimer` laisse passer tout `0minirezo`, même restreint. `article_instituer`
@@ -96,7 +94,7 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
     `administrations`, `inc/thematique_migration_archives.php`, `inc/thematique_classes_vides.php`,
     autres `genie/*`, `base/*`.
 - **thematique (squelettes)** :
-  - lus en entier : `ajax.html`, `json.html`, `json/*.html`, `article.html`, `layout.html`,
+  - lus en entier : `ajax.html` (supprimé depuis), `json.html`, `json/*.html`, `article.html`, `layout.html`,
     `rubrique.html`, `publier.html`, `noisettes/article.html`, `classes_detail`, `BlogOuEvenement`,
     `page_participant/*`, `ressource_detail2`, `favicon.ico.html`, deux modèles ;
   - par recherche (`#ENV*`, `#EVAL`, `<?php`, `#CACHE`, `{tout}`) : le reste des 102 squelettes ;
