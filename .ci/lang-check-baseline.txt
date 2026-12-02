@@ -2,9 +2,9 @@ plugins/projets/ccn/ccn_pipelines.php:52: Compression vidéo document #
 plugins/projets/fictions/fictions_administrations.php:89: année_en_ecriture
 plugins/projets/fictions/fictions_pipelines.php:103: passé en $statut
 plugins/projets/fictions/fictions_pipelines.php:106: passage en $statut échoué, resté en $obtenu
-plugins/projets/fictions/fictions_pipelines.php:38: enregistré ($champs_log), pas de publication : $motif
-plugins/projets/fictions/fictions_pipelines.php:46: déjà publié
-plugins/projets/fictions/fictions_pipelines.php:47: enregistré ($champs_log), pas de publication : $motif
+plugins/projets/fictions/fictions_pipelines.php:41: enregistré ($champs_log), pas de publication : $motif
+plugins/projets/fictions/fictions_pipelines.php:47: déjà publié
+plugins/projets/fictions/fictions_pipelines.php:48: enregistré ($champs_log), pas de publication : $motif
 plugins/projets/fictions/inc/fictions_autorisation.php:118: non connecté (session expirée ?)
 plugins/projets/fictions/inc/fictions_autorisation.php:139: pas le dernier chapitre de l'histoire #$id_rubrique (rang $pos sur $max_cadavres
 plugins/projets/fictions/inc/fictions_autorisation.php:145: auteur non affecté à ce chapitre
