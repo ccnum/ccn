@@ -77,14 +77,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
 - `autoriser_article_supprimer` laisse passer tout `0minirezo`, même restreint. `article_instituer`
   freine ensuite.
 
-### fictions
-- `autoriser_article_modifier` ne contrôle pas `id_parent` : un participant peut déplacer son chapitre
-  vers une autre rubrique par `editer_article`.
-- `footer.html:60` : `href` du lien « espace doc » via `attribut_url`, donc le schéma `javascript:`
-  passe. La source est admin. Valider http(s) en PHP.
-- `liste-cadavres-infobulle.html:14` expose les 380 derniers caractères des chapitres `publie`/`prop`
-  sur `sommaire&mode=1`. À aligner sur `fictions_texte_chapitre_lisible()`.
-
 ### petitfablab
 - Les autres squelettes du cœur restent servis faute de surcharge, notamment `squelettes-dist/rubrique.html`
   et `backend.html` (RSS). Ils exposent le texte des chapitres publiés, au moins en introduction, malgré
