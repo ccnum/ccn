@@ -380,8 +380,11 @@ function autoriser_forumsupprimer_dist($faire, $type, $id, $qui, $opt) {
 }
 
 /**
- * Suppression d'un article : un admin peut tout supprimer, les autres
- * uniquement les articles dont ils sont auteurs.
+ * Suppression d'un article : un admin peut supprimer tout article de son
+ * périmètre (tout le site, ou ses rubriques s'il est restreint), les autres
+ * uniquement les articles dont ils sont auteurs. Même règle que
+ * article_instituer(), qui refuse sinon la mise à la poubelle : le bouton
+ * « Supprimer » n'apparaît que là où il fonctionne.
  *
  * @param string $faire Action demandée
  * @param string $type Type d'objet
@@ -395,11 +398,19 @@ function autoriser_article_supprimer($faire, $type, $id, $qui, $opt) {
 	if (!$id || empty($qui['id_auteur'])) {
 		return false;
 	}
-	// Admins : tout
-	if ($qui['statut'] === '0minirezo') {
+	// Admins : tout, dans leur périmètre (un admin restreint n'a que ses rubriques)
+	if (
+		$qui['statut'] === '0minirezo'
+		&& autoriser(
+			'publierdans',
+			'rubrique',
+			intval(sql_getfetsel('id_rubrique', 'spip_articles', 'id_article=' . $id)),
+			$qui
+		)
+	) {
 		return true;
 	}
-	// Les autres : uniquement leurs propres publications
+	// Les autres, et les admins hors de leur périmètre : leurs propres publications
 	return (bool) sql_countsel(
 		'spip_auteurs_liens',
 		'objet=' . sql_quote('article')

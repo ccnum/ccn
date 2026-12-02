@@ -58,8 +58,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
 ### thematique
 - RNE webmestre fixe `00000CCN` : tout enseignant qui a cet UAI devient webmestre. Confirmer côté ENT
   que cet UAI ne peut pas être attribué à un tiers.
-- `autoriser_article_supprimer` laisse passer tout `0minirezo`, même restreint. `article_instituer`
-  freine ensuite.
 
 ### petitfablab
 - Le champ « Email » n'est pas lié au compte : un connecté peut faire envoyer le mail fixe de
