@@ -10,12 +10,13 @@
 	[(#SESSION{login}|oui) #SET{visible,visible} ]
 </B_nb>
 
-<BOUCLE_visible(RUBRIQUES){id_rubrique=#ENV{rub_jeu}}{titre_mot=visible}>
+[(#REM) Atelier de l'histoire (sa rubrique parente) au mot-clé visible : textes en
+clair. Ni rub_jeu ni un paramètre visible de l'URL : l'un et l'autre levaient
+le masquage de n'importe quelle histoire pour un anonyme (VISIBLE, balise
+inexistante, retombait sur le paramètre d'URL). ]
+<BOUCLE_visible(RUBRIQUES){id_rubrique=#ID_PARENT}{titre_mot=visible}>
 	#SET{visible,visible}
 </BOUCLE_visible>
-[(#VISIBLE|=={visible}|oui)
-	#SET{visible,visible}
-]
 <BOUCLE_jeu(RUBRIQUES){titre==jeu}{0,1}{!par id_rubrique}{tout}>
 	<BOUCLE_j1(RUBRIQUES){id_parent=#ID_RUBRIQUE}{0,1}{!par id_rubrique}{tout}>
 		#SET{rub_jeu,#ID_RUBRIQUE}
