@@ -60,8 +60,17 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   que cet UAI ne peut pas être attribué à un tiers.
 
 ### petitfablab
-- Le champ « Email » n'est pas lié au compte : un connecté peut faire envoyer le mail fixe de
-  publication à un tiers (relais limité). Ce champ n'est pas non plus nettoyé avant stockage.
+- Champ « Email » non lié au compte : l'animateur connecté peut faire envoyer les mails de
+  participation à un tiers (texte fixe, en copie cachée, un mail par chapitre publié). Ne se
+  corrige pas en liant l'adresse au compte : les participants n'en ont pas et écrivent sur le
+  poste de l'animateur. **En attente de décision** (2026-12-02) :
+  - supprimer le champ et les mails aux participants (plus de relais ni d'adresse stockée), le
+    lien de la page de lecture étant donné en fin d'atelier (papier, QR code) ;
+  - ou garder le mail de remerciement en limitant les envois (par animateur et par jour, une
+    adresse une fois par histoire), ce qui réduit le relais sans le supprimer.
+
+  Dans les deux cas, le mail de fin d'histoire est à revoir : il invite à « discuter avec vos
+  co-auteurs par retour de mail », impossible avec les participants en copie cachée.
 
 ### Plugins utilitaires
 - `api_vimeo` : mot de passe Vimeo stocké en clair dans `spip_documents.vimeo_password` — risque

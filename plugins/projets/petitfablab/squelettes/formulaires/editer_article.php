@@ -81,13 +81,11 @@ function formulaires_editer_article_verifier_dist($id_article = 'new', $id_rubri
 		}
 	}
 	// Le champ « Email » (soustitre) reçoit en copie les mails de valider_chapitre() :
-	// on n'accepte qu'une adresse valide.
+	// une seule adresse, avec le même contrôle que valider_chapitre() (email_valide()
+	// accepte aussi une liste ou « Nom <adresse> », que le mail ignorait ensuite).
 	$email = trim((string) _request('soustitre'));
-	if ($email !== '') {
-		include_spip('inc/filtres');
-		if (!email_valide($email)) {
-			$erreurs['soustitre'] = _T('info_email_invalide');
-		}
+	if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+		$erreurs['soustitre'] = _T('info_email_invalide');
 	}
 	return $erreurs;
 }
@@ -111,6 +109,8 @@ function formulaires_editer_article_traiter_dist($id_article = 'new', $id_rubriq
 	foreach (array_diff($champs_ignores, $champs_formulaire) as $champ) {
 		set_request($champ, null);
 	}
+	// Adresse enregistrée telle que vérifiée (sans espaces autour)
+	set_request('soustitre', trim((string) _request('soustitre')));
 	$res = formulaires_editer_objet_traiter('article', $id_article, $id_rubrique, $lier_trad, $retour, $config_fonc, $row, $hidden);
 	// La page ecriture publie le chapitre au retour (valider_chapitre) : on y passe
 	// un jeton lié à l'auteur et à l'article, sans lequel un simple lien GET
