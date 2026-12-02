@@ -2,7 +2,9 @@
 LISTE-CADAVRES-AUTEUR.HTML > LISTE-CADAVRES-INFOBULLE.HTML
 Infobulle d'un chapitre dans la grille des cadavres : numéro de l'histoire,
 titre du chapitre, participant et, sauf dans la petite grille (small), fin
-du texte.
+du texte. Cette fin n'est donnée que si l'histoire est terminée
+(fictions_texte_chapitre_lisible) ou si le visiteur peut lire le chapitre
+pendant l'écriture (autorisation lirechapitre) : la page est publique.
 
 Paramètres : id_article, numero (de l'histoire), small (non vide = petite grille)
 ]
@@ -14,11 +16,13 @@ Paramètres : id_article, numero (de l'histoire), small (non vide = petite grill
 		<BOUCLE_auteur(AUTEURS){id_article}{0,1}>
 			<div class="liste-tooltip-photo">[(#LOGO_AUTEUR|image_reduire{42,42}|inserer_attribut{alt,#NOM})]</div>
 			<div class="liste-tooltip-auteur">[(#ID_ARTICLE|fictions_nom_participant_chapitre|sinon{#NOM})]</div>
-			[(#ENV{small}|non)
+			#SET{extrait, #ID_ARTICLE|fictions_texte_chapitre_lisible{#SESSION{id_auteur}}}
+			[(#AUTORISER{lirechapitre,article,#ID_ARTICLE}|oui)#SET{extrait,oui}]
+			[(#ENV{small}|non)[(#GET{extrait}|oui)
 			<div class="liste-tooltip-extrait">
 				[(#DESCRIPTIF|textebrut|recupererDernieresLignesChapitres{380})]<br />
 			</div>
-			]
+			]]
 		</BOUCLE_auteur>
 	</div>
 	<div class="liste-tooltip-bulle">
