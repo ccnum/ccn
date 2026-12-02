@@ -88,7 +88,7 @@
 			<li>le visiteur est connecté ;</li>
 			<li>la rubrique de son atelier (parente de l’histoire) porte le mot-clé <code>visible</code>.</li>
 		</ul>
-		<p>Il n’y a pas de page article : <code>?page=article</code> renvoie une erreur 404 (<code>squelettes/article.html</code>), sans quoi le squelette du cœur afficherait le texte complet d’un chapitre et l’e-mail de son participant, enregistré dans le sous-titre.</p>
+		<p>Les pages du cœur sans usage dans petitfablab renvoient une erreur 404 (<code>article</code>, <code>rubrique</code>, <code>backend</code>, <code>recherche</code>, <code>mot</code>, <code>plan</code>, <code>calendrier</code>…, pipeline <code>styliser</code>, <code>petitfablab_styliser()</code>) : sans quoi elles afficheraient le texte des chapitres d’une histoire en cours, et la page article l’e-mail du participant, enregistré dans le sous-titre.</p>
 		<p>Sur l’accueil, une histoire terminée apparaît avec sa couverture (logo de sa rubrique, à ajouter à la main, modifiable en place une fois connecté) et les documents joints à l’atelier.</p>
 
 		<h2 id="emails">E-mails</h2>
