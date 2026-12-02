@@ -78,7 +78,7 @@
 			<li><strong>Histoire suivante</strong> : elle n’est jamais créée automatiquement ; l’animateur en crée une nouvelle (étape 2) ou lance une autre histoire en cours (étape 3).</li>
 		</ol>
 		<div class="callout">
-			<p>La limite de cinq chapitres est vérifiée côté serveur : un sixième chapitre est refusé même si le formulaire est encore affiché sur un autre poste. Le chapitre est créé dans la rubrique de l’histoire passée au formulaire, jamais dans une rubrique envoyée par le navigateur.</p>
+			<p>La limite de cinq chapitres est vérifiée côté serveur : un sixième chapitre est refusé même si le formulaire est encore affiché sur un autre poste. Le chapitre est créé dans la rubrique de l’histoire passée au formulaire, jamais dans une rubrique envoyée par le navigateur, et seulement si le compte connecté peut modifier cette rubrique (animateur de l’atelier) : le formulaire comme la publication (<code>valider_chapitre()</code>) refusent une histoire d’un autre atelier passée en <code>rub_jeu</code>.</p>
 		</div>
 
 		<h2 id="lecture">Lecture</h2>

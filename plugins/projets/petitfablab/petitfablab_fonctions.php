@@ -24,6 +24,14 @@ function valider_chapitre($id_article, $id_rubrique) {
 		return '';
 	}
 
+	// Chapitre d'une rubrique que le visiteur peut modifier seulement (animateur
+	// de l'atelier) : comme dans editer_article, l'exception ci-dessous ne doit pas
+	// publier un article créé ailleurs.
+	$id_rubrique_article = (int) sql_getfetsel('id_rubrique', 'spip_articles', 'id_article=' . intval($id_article));
+	if (!$id_rubrique_article || !autoriser('modifier', 'rubrique', $id_rubrique_article)) {
+		return '';
+	}
+
 	// Publication
 	autoriser_exception('modifier', 'article', $id_article);
 	objet_modifier('article', intval($id_article), ['statut' => 'publie']);

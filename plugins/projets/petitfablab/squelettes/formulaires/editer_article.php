@@ -66,8 +66,15 @@ function formulaires_editer_article_verifier_dist($id_article = 'new', $id_rubri
 	// Création d'un chapitre : dans la rubrique de l'histoire passée au formulaire
 	// (argument signé), pas dans un id_parent posté, et 5 chapitres au plus — la
 	// limite n'était appliquée que par inclure/rubrique.html (audit 2026-10).
+	// La rubrique passée au formulaire vient de rub_jeu, dans l'URL de la page
+	// ecriture : il faut pouvoir la modifier (animateur de l'atelier, admin
+	// restreint), sinon on publiait un chapitre dans l'histoire d'un autre atelier
+	// ou dans une rubrique hors jeu (valider_chapitre lève ensuite le contrôle).
 	if (!intval($id_article) && intval($id_rubrique)) {
-		if (intval(_request('id_parent')) !== intval($id_rubrique)) {
+		if (
+			intval(_request('id_parent')) !== intval($id_rubrique)
+			or !autoriser('modifier', 'rubrique', intval($id_rubrique))
+		) {
 			$erreurs['id_parent'] = _T('info_creerdansrubrique_non_autorise');
 		} elseif (sql_countsel('spip_articles', ['id_rubrique=' . intval($id_rubrique), "statut<>'poubelle'"]) >= 5) {
 			$erreurs['message_erreur'] = _T('petitfablab:histoire_complete');
