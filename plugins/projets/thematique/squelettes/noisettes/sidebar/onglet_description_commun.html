@@ -29,16 +29,19 @@
 			
 		</div>
 		[(#CONFIG{articles_urlref}|=={oui}|oui)
-			[(#URL_SITE|textebrut|=={''}|non)
+			[(#REM) Contenu lié (url_site) : lien et iframe seulement pour une adresse
+			en http(s) ou relative (ccn_url_http), jamais javascript: ni data:. ]
+			#SET{url_site, #URL_SITE|textebrut|ccn_url_http}
+			[(#GET{url_site}|oui)
 				<div class="sidebar_bubble">
 					<div class="bloc_option_doc nettoyeur">
 						<a id="bloc_option_classe_reponse_iframe" class="hac js-accordeon-toggle liens_voir bloc_option_doc_ressources" title="<:thematique:contenu_lie:>">
 							<:thematique:contenu_lie:>
 						</a>
 						<span class="texte nettoyeur bloc_classe_iframe">
-							<p style="padding: 15px;" class="#EDIT{url_site}">[<a class="spip_doc_titre" href="[(#URL_SITE|textebrut)]">(#URL_SITE|textebrut)</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]</p>
+							<p style="padding: 15px;" class="#EDIT{url_site}">[<a class="spip_doc_titre" href="[(#GET{url_site}|attribut_url)]">(#GET{url_site}|entites_html)</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]</p>
 							<div class="nettoyeur"></div>
-							<iframe src="[(#URL_SITE|textebrut)]" width="100%" height="100%" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+							<iframe src="[(#GET{url_site}|attribut_url)]" width="100%" height="100%" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
 						</span>
 					</div>
 				</div>
