@@ -29,6 +29,7 @@
 	<pipeline nom="autoriser" inclure="fictions_autoriser.php" />
 
 	<menu nom="fictions_associations" titre="fictions:associations_titre" parent="menu_edition" icone="images/auteur-xx.svg" />
+	<pipeline nom="pre_edition" inclure="fictions_pipelines.php" />
 	<pipeline nom="post_edition" inclure="fictions_pipelines.php" />
 	<pipeline nom="notifications_destinataires" inclure="fictions_pipelines.php" />
 	<pipeline nom="cioidc_userinfo" inclure="fictions_pipelines.php" />

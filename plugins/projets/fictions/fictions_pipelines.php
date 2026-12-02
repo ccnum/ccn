@@ -4,6 +4,38 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 	return;
 }
 
+/**
+ * Un chapitre ne change pas de rubrique, sauf par un admin complet ou un
+ * webmestre : article_instituer() accepte tout id_parent existant sans
+ * autorisation, et autoriser_article_modifier ne voit pas ce champ. Un
+ * participant pouvait ainsi déplacer son chapitre en cours (statut prop) vers
+ * une autre histoire par /ecrire, ou hors des histoires, et sortir des règles
+ * d'écriture.
+ */
+function fictions_pre_edition($flux) {
+	if (
+		($flux['args']['table'] ?? '') !== 'spip_articles'
+		|| ($flux['args']['action'] ?? '') !== 'instituer'
+		|| !isset($flux['data']['id_rubrique'])
+	) {
+		return $flux;
+	}
+	$qui = $GLOBALS['visiteur_session'] ?? [];
+	$admin_complet = ($qui['webmestre'] ?? '') === 'oui'
+		|| (($qui['statut'] ?? '') === '0minirezo' && empty($qui['restreint']));
+	// Sans session (cron, CLI) : traitement du site, pas un choix de visiteur.
+	if ($admin_complet || empty($qui['id_auteur'])) {
+		return $flux;
+	}
+	include_spip('inc/fictions_autorisation');
+	$id_article = intval($flux['args']['id_objet'] ?? 0);
+	if (fictions_article_est_chapitre($id_article)) {
+		fictions_log_publication($id_article, 'déplacement vers la rubrique #' . intval($flux['data']['id_rubrique']) . ' refusé : chapitre, admin complet seulement', true);
+		unset($flux['data']['id_rubrique'], $flux['data']['id_secteur']);
+	}
+	return $flux;
+}
+
 function fictions_post_edition($flux) {
 	fictions_post_edition_rubrique_annee($flux);
 
