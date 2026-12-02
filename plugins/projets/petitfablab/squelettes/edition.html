@@ -1,6 +1,10 @@
 <BOUCLE_principale(RUBRIQUES){id_rubrique}{tout}>
 
 #CACHE{0}
+[(#REM) Édition administrateurs : texte en clair de tous les chapitres, quel que
+soit leur statut. Réservée à qui peut modifier la rubrique ; le lien n'est
+affiché qu'aux admins, mais l'URL se devine. ]
+[(#AUTORISER{modifier,rubrique,#ID_RUBRIQUE}|sinon_interdire_acces)]
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head>
