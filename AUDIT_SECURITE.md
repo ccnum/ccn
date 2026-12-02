@@ -51,8 +51,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   à 0). Risque accepté le 2026-10-15 (iframes). `-1` pour petitfablab seulement.
 - `Dockerfile` : valeurs par défaut `SPIP_ADMIN_PASS=adminadmin` et `SPIP_DB_PASS=spip`, et plafond
   PHP `post_max_size`/`upload_max_filesize` de 5G.
-- `config/mes_options.php`, versionné, contient un e-mail personnel (`_TEST_EMAIL_DEST`). Il est
-  régénéré dans l'image, donc sans effet en production. Le retirer du dépôt.
 - `docker-entrypoint.sh` interpole des secrets dans des chaînes PHP sans échappement : un `'` dans
   un secret casserait `mes_options.php`. Aucune frontière franchie, seul l'opérateur contrôle ces
   valeurs.
@@ -109,7 +107,7 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
 
 - **ccn** : PHP, formulaires, `inc/*`, notifications, `js/ccn_joindre.js`, tout lu en entier.
   **thematique_edifice** : tout lu. **cadavrexquis** : tout lu (aucun PHP). **Racine** :
-  `docker-entrypoint.sh`, `.env.example`, `config/mes_options.php`, sections en-têtes/PHP/Apache/ENV
+  `docker-entrypoint.sh`, `.env.example`, `config/mes_options.php` (local, non versionné), sections en-têtes/PHP/Apache/ENV
   du `Dockerfile`. Non lus : reste du `Dockerfile`, `htaccess.txt` (hors `Header`),
   `config/ecran_securite.php`, `helm/`, `kubeconf/`, `docker-compose.yml`, fin de `docker/ccn_cles.php`.
 - **thematique (PHP)** :
