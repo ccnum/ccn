@@ -66,10 +66,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   freine ensuite.
 
 ### petitfablab
-- Les autres squelettes du cœur restent servis faute de surcharge, notamment `squelettes-dist/rubrique.html`
-  et `backend.html` (RSS). Ils exposent le texte des chapitres publiés, au moins en introduction, malgré
-  le masquage de la page `lecture`, sans l'e-mail. Les surcharger comme `article.html` si le masquage
-  doit tenir partout.
 - L'e-mail du participant reste stocké dans `soustitre`, un champ public de l'article. À déplacer
   vers un champ privé, ou à vider après l'envoi du mail de `valider_chapitre()`.
 - Le champ « Email » n'est pas lié au compte : un connecté peut faire envoyer le mail fixe de
