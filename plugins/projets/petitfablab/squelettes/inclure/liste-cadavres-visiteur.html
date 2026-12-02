@@ -7,7 +7,7 @@ SOMMAIRE.HTML > LISTE-CADAVRE-AUTEUR.HTML
 #CACHE{0}
 #SET{i,0}
 
-<BOUCLE_rubriques_toutes(RUBRIQUES){id_parent=#ENV{rub_jeu}}{tout}{id_rubrique != 12}{par id_rubrique}>
+<BOUCLE_rubriques_toutes(RUBRIQUES){id_parent=#ENV{rub_jeu}}{tout}{par id_rubrique}>
 	<B_articles_tous>
 	#SET{i,#GET{i}|plus{1}}
 	<div class="liste-colonnes">
@@ -22,7 +22,8 @@ SOMMAIRE.HTML > LISTE-CADAVRE-AUTEUR.HTML
 					<div class="liste-tooltip-num-cadavre">Histoire [(#GET{i}|plus{1})]</div>
 					<!--<div class="liste-tooltip-num-chapitre">#SURTITRE</div>-->
 					<div class="liste-tooltip-titre-chapitre">#TITRE</div>
-					<BOUCLE_auteur_article2(AUTEURS){id_auteur IN 1,2,60,71,80,28,70,73}{par hasard}{0,1}{tout}>
+					#SET{avatars, #VAL|petitfablab_auteurs_avatars}
+					<BOUCLE_auteur_article2(AUTEURS){id_auteur IN #GET{avatars}}{par hasard}{0,1}{tout}>
 						<div class="liste-tooltip-photo">[(#LOGO_AUTEUR|image_reduire{42,42})]</div>
 					</BOUCLE_auteur_article2>
 					<div class="liste-tooltip-auteur">#SURTITRE</div>

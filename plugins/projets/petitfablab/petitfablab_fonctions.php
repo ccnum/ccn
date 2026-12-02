@@ -126,3 +126,16 @@ function filtre_cleanCut($string, $length = 380, $cutString = '(...)') {
 	$str = substr($string, strlen($string) - $length - 7, strlen($string));
 	return $cutString . substr($str, stripos($str, ' '));
 }
+
+/**
+ * Ids des comptes dont le logo sert d'avatar décoratif à côté des chapitres
+ * (_PETITFABLAB_AUTEURS_AVATARS), pour un critère de boucle :
+ * `#SET{avatars, #VAL|petitfablab_auteurs_avatars}` puis
+ * `{id_auteur IN #GET{avatars}}`.
+ *
+ * @param mixed $_ Valeur ignorée (appel comme filtre)
+ * @return int[]
+ */
+function petitfablab_auteurs_avatars($_ = null): array {
+	return array_values(array_filter(array_map('intval', explode(',', (string) _PETITFABLAB_AUTEURS_AVATARS))));
+}

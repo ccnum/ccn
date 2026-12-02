@@ -64,7 +64,7 @@
 		<h2 id="comptes">Comptes</h2>
 		<p>Le seul compte qui compte est celui de l’<strong>animateur</strong> : un administrateur restreint à la rubrique de son atelier. Ce lien lui permet de créer des histoires dans l’atelier (autorisation <code>creerrubriquedans</code>) et d’y écrire.</p>
 		<ul>
-			<li>Les participants n’ont pas de compte : ils écrivent sur le poste où l’animateur est connecté. Le chapitre est donc enregistré au nom de l’animateur ; le participant se signe par le champ « Pseudo » (surtitre de l’article, « Auteur Anonyme » s’il est vide) et peut laisser son e-mail (sous-titre).</li>
+			<li>Les participants n’ont pas de compte : ils écrivent sur le poste où l’animateur est connecté. Le chapitre est donc enregistré au nom de l’animateur ; le participant se signe par le champ « Pseudo » (surtitre de l’article, « Auteur Anonyme » s’il est vide) et peut laisser son e-mail (sous-titre). L’avatar affiché à côté d’un chapitre est le logo d’un compte tiré au hasard parmi <code>_PETITFABLAB_AUTEURS_AVATARS</code> (<code>petitfablab_options.php</code>, ids séparés par des virgules, surchargeable dans <code>config/mes_options.php</code>).</li>
 			<li>Le lien « Se connecter » propose l’ENT (<code>cioidc</code>, s’il est activé) ou le formulaire SPIP. Contrairement à <code>thematique</code> et <code>fictions</code>, le plugin ne traite pas les attributs ENT : un compte créé par l’ENT reste visiteur tant qu’un admin ne l’a pas rattaché à un atelier. Les comptes d’animateurs se créent à la main ou par <a href="sso.html#import">import CSV</a>.</li>
 		</ul>
 
