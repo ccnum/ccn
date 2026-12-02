@@ -62,8 +62,6 @@ un commit par point : détail dans l'historique git (`git log --grep="audit C-"`
   freine ensuite.
 
 ### petitfablab
-- L'e-mail du participant reste stocké dans `soustitre`, un champ public de l'article. À déplacer
-  vers un champ privé, ou à vider après l'envoi du mail de `valider_chapitre()`.
 - Le champ « Email » n'est pas lié au compte : un connecté peut faire envoyer le mail fixe de
   publication à un tiers (relais limité). Ce champ n'est pas non plus nettoyé avant stockage.
 

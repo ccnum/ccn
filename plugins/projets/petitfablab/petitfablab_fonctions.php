@@ -65,9 +65,28 @@ function valider_chapitre($id_article, $id_rubrique) {
 		$html .= _T('petitfablab:mail_felicitations');
 		$html .= _T('petitfablab:mail_discutez_edition', ['url' => petitfablab_url_lecture($id_rubrique)]);
 		petitfablab_envoyer_mail(_T('petitfablab:sujet_histoire_en_ligne'), $html, $bcc);
+
+		// Les adresses ne servent plus : on ne les garde pas dans le sous-titre,
+		// champ prévu pour l'affichage.
+		petitfablab_vider_emails_histoires([intval($id_rubrique)]);
 	}
 
 	return '';
+}
+
+/**
+ * Vide l'e-mail des participants (sous-titre) des chapitres des histoires
+ * données, une fois le mail de fin d'histoire envoyé.
+ *
+ * @param int[] $ids_rubrique Histoires (rubriques)
+ */
+function petitfablab_vider_emails_histoires(array $ids_rubrique): void {
+	if ($ids_rubrique) {
+		sql_updateq('spip_articles', ['soustitre' => ''], [
+			sql_in('id_rubrique', array_map('intval', $ids_rubrique)),
+			"soustitre <> ''",
+		]);
+	}
 }
 
 /**
