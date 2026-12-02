@@ -1,0 +1,5 @@
+[(#REM) Refus d'accès au forum de la salle des profs, réservée aux admins et
+rédacteurs (cf fictions_forum_reserve) : le lien du pied de page ne suffit pas,
+l'URL se devine. Commun à forum.html, forum_reponse.html et lecture-forum.html.
+Paramètre : id_bloc, id du bloc englobant de la page. ]
+<div id="#ENV{id_bloc}"><div id="forum-inner"><p><:fictions:salle_des_profs_reservee:></p></div></div>
