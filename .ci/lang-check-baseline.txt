@@ -1,5 +1,6 @@
 plugins/projets/ccn/ccn_pipelines.php:52: Compression vidéo document #
 plugins/projets/fictions/fictions_administrations.php:89: année_en_ecriture
+plugins/projets/fictions/fictions_fonctions.php:202: année_en_ecriture
 plugins/projets/fictions/fictions_pipelines.php:103: passé en $statut
 plugins/projets/fictions/fictions_pipelines.php:106: passage en $statut échoué, resté en $obtenu
 plugins/projets/fictions/fictions_pipelines.php:41: enregistré ($champs_log), pas de publication : $motif
