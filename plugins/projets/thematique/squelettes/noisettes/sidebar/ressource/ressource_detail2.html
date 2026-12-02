@@ -14,11 +14,14 @@ statut en session (thematique_article_reserve_adultes). ]
 	</div>
 	<div class="ressource-detail">
 		[(#REM) id_article vient de l'URL : statuts visibles de tous seulement (pas
-		poubelle, refuse ni prepa), et jamais un article de la Salle des profs
-		pour un élève ou un anonyme. ]
+		poubelle, refuse ni prepa), jamais un article de la Salle des profs pour
+		un élève ou un anonyme, ni une fiche intervenant (popup dédiée, qui masque
+		une fiche non publiée, cf thematique_id_fiche_intervenant). ]
 		[(#ENV{id_article}|>{0}|oui)
 			[(#ENV{id_article}|thematique_article_reserve_adultes|non)
-			<BOUCLE_articles(ARTICLES){id_article}{statut IN publie,prop}{tout}>
+			#SET{id_ressource, #ENV{id_article}}
+			[(#ENV{id_article}|thematique_article_est_fiche_intervenant|oui)#SET{id_ressource,0}]
+			<BOUCLE_articles(ARTICLES){id_article=#GET{id_ressource}}{statut IN publie,prop}{tout}>
 				<BOUCLE_auteur(AUTEURS){id_article}{statut IN 0minirezo,1comite,6forum,5poubelle}{0,1}>
 					#SET{nom_auteur, #ID_AUTEUR|thematique_prenom_nom_auteur}
 				</BOUCLE_auteur>
