@@ -106,8 +106,8 @@ function Consigne() {
 							<div class="photo">${!this.image_est_url
 								? `<span class="icon-avatar-masculin"><span class="avatar-animal">${escHtml(this.data.image)}</span></span>`
 								: this.image_generique
-									? `<span class="icon-avatar-masculin"><img src="${this.data.image}" alt="${escHtml(this.intervenant_nom)}" /></span>`
-									: `<img src="${this.data.image}" alt="${escHtml(this.intervenant_nom)}" />`}</div>
+									? `<span class="icon-avatar-masculin"><img src="${escHtml(this.data.image)}" alt="${escHtml(this.intervenant_nom)}" /></span>`
+									: `<img src="${escHtml(this.data.image)}" alt="${escHtml(this.intervenant_nom)}" />`}</div>
 							<div class="titre"></div>
 						</div>
 						<div class="second-row">
