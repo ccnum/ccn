@@ -108,7 +108,7 @@ function fictions_auteur_affecte_chapitre(int $id_auteur, int $id_article): bool
 /**
  * Lit les droits de lecture d'un chapitre pour l'utilisateur courant.
  *
- * Règles :
+ * Règles (visiteur non connecté : comme un autre auteur) :
  *   webmestre : tout visible, 'ecriture' sur le dernier chapitre
  *   N-1       : toujours visible en mode 'visible'
  *   N (dernier), auteur affecté au chapitre, période d'écriture ouverte : 'ecriture'
@@ -119,11 +119,9 @@ function fictions_auteur_affecte_chapitre(int $id_auteur, int $id_article): bool
  * @return array {montre: bool, mode: string}
  */
 function fictions_lecture_droits(int $id_article, ?array $qui = null): array {
+	// Visiteur non connecté (id_auteur 0) : traité comme un participant non
+	// affecté (N-1 visible, N verrouillé), comme dans fictions v1, pas masqué.
 	[$id_auteur, $webmestre] = fictions_droits_qui($qui);
-
-	if (!$id_auteur) {
-		return ['montre' => false, 'mode' => ''];
-	}
 
 	// Rang 1-indexé de l'article dans sa rubrique (publie + prop)
 	$id_rubrique = intval(sql_getfetsel('id_rubrique', 'spip_articles', "id_article=$id_article"));

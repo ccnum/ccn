@@ -8,10 +8,10 @@ plugins/projets/fictions/fictions_pipelines.php:26: refusé : chapitre, admin co
 plugins/projets/fictions/fictions_pipelines.php:66: enregistré ($champs_log), pas de publication : $motif
 plugins/projets/fictions/fictions_pipelines.php:72: déjà publié
 plugins/projets/fictions/fictions_pipelines.php:73: enregistré ($champs_log), pas de publication : $motif
-plugins/projets/fictions/inc/fictions_autorisation.php:118: non connecté (session expirée ?)
-plugins/projets/fictions/inc/fictions_autorisation.php:139: pas le dernier chapitre de l'histoire #$id_rubrique (rang $pos sur $max_cadavres
-plugins/projets/fictions/inc/fictions_autorisation.php:145: auteur non affecté à ce chapitre
-plugins/projets/fictions/inc/fictions_autorisation.php:148: hors période (année
+plugins/projets/fictions/inc/fictions_autorisation.php:116: non connecté (session expirée ?)
+plugins/projets/fictions/inc/fictions_autorisation.php:137: pas le dernier chapitre de l'histoire #$id_rubrique (rang $pos sur $max_cadavres
+plugins/projets/fictions/inc/fictions_autorisation.php:143: auteur non affecté à ce chapitre
+plugins/projets/fictions/inc/fictions_autorisation.php:146: hors période (année
 plugins/projets/fictions/inc/fictions_rentree.php:75: année_en_ecriture
 plugins/projets/thematique/formulaires/public_publier_article.php:157: Pédagogie
 plugins/projets/thematique/inc/thematique_migration_archives.php:74: articles datés surtout de
