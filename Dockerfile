@@ -4,10 +4,10 @@ LABEL org.opencontainers.image.title="SPIP"
 LABEL org.opencontainers.image.description="SPIP 4.4 CMS on PHP 8.4 / Apache"
 LABEL org.opencontainers.image.source="https://github.com/ccnum/ccn"
 LABEL org.opencontainers.image.licenses="GPL-3.0-only"
-LABEL org.opencontainers.image.version="4.4.32"
+LABEL org.opencontainers.image.version="4.4.33"
 ENV SPIP_VERSION=4.4
-ENV SPIP_PACKAGE=4.4.32
-ENV SPIP_PACKAGE_SHA256=5069232399bd5429fc95c43767f0ff18ea8790efb63ab37a9d1357f558aab919
+ENV SPIP_PACKAGE=4.4.33
+ENV SPIP_PACKAGE_SHA256=30785505780bd77e945697b71d257ed25de43f1af1256cf2ab7246c14fee17fb
 
 RUN set -eux; \
 	apt-get update; \
