@@ -1,0 +1,41 @@
+[(#REM)
+SOMMAIRE.HTML, INCLURE/RUBRIQUE.HTML > INCLURE/CALENDRIER-ECRITURE.HTML
+
+Calendrier d'écriture pour les participants : phase du jour (pas encore
+lancée, ouverte, close), puis échéances indicatives de chaque chapitre, celle
+du jour mise en avant. Rien si l'année n'est pas en écriture ou sans date
+(cf fictions_calendrier_ecriture()).
+
+Paramètres :
+  annee       : année (accueil)
+  id_rubrique : histoire, dont l'année est prise à la place (page d'une histoire)
+
+CACHE{0} : la phase et l'échéance en cours changent avec le jour, et les dates
+sont des metas modifiées depuis la page Associations, sans invalider le cache.
+]
+#CACHE{0}
+#SET{calendrier, #ENV{annee}|fictions_calendrier_ecriture{#ENV{id_rubrique}}}
+<BOUCLE_calendrier(CONDITION){si #GET{calendrier}}>
+#SET{phase, #GET{calendrier}|table_valeur{phase}}
+#SET{lancement, #GET{calendrier}|table_valeur{lancement}|affdate}
+#SET{cloture, #GET{calendrier}|table_valeur{cloture}|affdate}
+<div class="calendrier-ecriture">
+	<h2 class="calendrier-ecriture-titre"><:fictions:calendrier_titre:></h2>
+	<p class="calendrier-ecriture-phase">
+		[(#GET{phase}|=={avant}|oui)<:fictions:calendrier_avant{date=#GET{lancement}}:>]
+		[(#GET{phase}|=={ouverte}|et{#GET{cloture}}|oui)<:fictions:calendrier_ouverte{date=#GET{cloture}}:>]
+		[(#GET{phase}|=={ouverte}|et{#GET{cloture}|non}|oui)<:fictions:calendrier_ouverte_sans_cloture:>]
+		[(#GET{phase}|=={close}|oui)<:fictions:calendrier_close{date=#GET{cloture}}:>]
+	</p>
+	<B_echeances>
+	<ul class="calendrier-ecriture-echeances">
+	<BOUCLE_echeances(DATA){source table, #GET{calendrier}|table_valeur{echeances}}>
+		#SET{debut, #VALEUR{debut}|affdate}
+		#SET{fin, #VALEUR{fin}|affdate}
+		[(#VALEUR{en_cours}|oui)<li class="en-cours"><strong><:fictions:calendrier_echeance{chapitre=#VALEUR{chapitre}, debut=#GET{debut}, fin=#GET{fin}}:></strong> <:fictions:calendrier_en_cours:></li>]
+		[(#VALEUR{en_cours}|non)<li><:fictions:calendrier_echeance{chapitre=#VALEUR{chapitre}, debut=#GET{debut}, fin=#GET{fin}}:></li>]
+	</BOUCLE_echeances>
+	</ul>
+	</B_echeances>
+</div>
+</BOUCLE_calendrier>

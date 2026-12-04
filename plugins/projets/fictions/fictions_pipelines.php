@@ -378,10 +378,12 @@ function fictions_calculer_rubriques($flux) {
 }
 
 /**
- * Tâches de fond : création de la structure de l'année scolaire à la rentrée.
+ * Tâches de fond : création de la structure de l'année scolaire à la rentrée,
+ * passage en lecture à la date de finalisation.
  */
 function fictions_taches_generales_cron($taches_generales) {
 	$taches_generales['fictions_rentree_annee'] = 86400;
+	$taches_generales['fictions_finalisation'] = 86400;
 	return $taches_generales;
 }
 

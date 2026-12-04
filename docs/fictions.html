@@ -86,7 +86,7 @@
 		<h3 id="fictions-annee">Organiser une année</h3>
 		<p>Tout se règle dans l’espace privé, page <strong>Associations</strong> (<code>ecrire/?exec=fictions_associations</code>, menu Édition, réservée aux admins). La configuration de chaque année est stockée dans la meta <code>fictions_annee_&lt;année&gt;</code>.</p>
 		<ol>
-			<li><strong>Calendrier</strong> : date de lancement, de clôture et de finalisation (génération des histoires en PDF). Avant le lancement, personne n’écrit ; après la clôture, les participants sont désactivés. Une date vide ne pose pas de limite.</li>
+			<li><strong>Calendrier</strong> : date de lancement, de clôture et de finalisation (passage de l’accueil en lecture, voir <a href="#fictions-fin">Fin d’année</a>). Avant le lancement, personne n’écrit ; après la clôture, les participants sont désactivés. Une date vide ne pose pas de limite. Tant que l’année est en écriture, les participants voient ce calendrier sur l’accueil et sur la page de chaque histoire (<code>inclure/calendrier-ecriture.html</code>, <code>fictions_calendrier_ecriture()</code>) : la phase du jour, la date de lancement ou de clôture et l’échéance indicative de chaque chapitre, celle en cours mise en avant.</li>
 			<li><strong>Participants</strong> : chaque classe ou l’écrivain, rattaché à un compte SPIP. Plusieurs classes peuvent partager le compte d’un même enseignant : ce sont des participants distincts. Les comptes inscrits via l’ENT sont proposés en premier.</li>
 			<li><strong>Histoires</strong> : synchronisées avec les participants actifs, chaque participant a son histoire attitrée (voir <a href="#fictions-histoires">ci-dessous</a>).</li>
 			<li><strong>Plan d’associations</strong> : qui écrit quel chapitre de quelle histoire (<code>inc/fictions_plan.php</code>). La rotation est circulaire : le participant <em>i</em> écrit le chapitre 2 de l’histoire <em>i</em>, le chapitre 3 de l’histoire <em>i+1</em> et le chapitre 4 de l’histoire <em>i+2</em>. Il faut au moins trois participants. Le plan peut être retouché à la main, puis validé s’il ne présente pas d’anomalie.</li>
@@ -172,9 +172,10 @@
 				</tbody>
 			</table>
 		</div>
-		<p>Le mot-clé est posé une seule fois, à la création de l’année. En fin d’année, un admin le retire pour passer en visualisation ; la tâche quotidienne ne le remet pas. Les anciennes années, qui ne l’ont jamais eu, s’affichent en visualisation.</p>
+		<p>Le mot-clé est posé une seule fois, à la création de l’année ; la tâche de rentrée ne le remet pas. Les anciennes années, qui ne l’ont jamais eu, s’affichent en visualisation.</p>
+		<p>À la date de <strong>finalisation</strong> du calendrier, la tâche quotidienne <code>genie/fictions_finalisation.php</code> retire le mot-clé (<code>fictions_finalisation_annee()</code>), à condition que chaque histoire publiée ait une couverture (logo de sa rubrique) et un PDF joint (<code>fictions_finalisation_etat()</code>). Sinon la bascule est reportée au lendemain, avec la liste des manques dans le journal <code>fictions</code>. La page Associations affiche, sous le calendrier, ce qui manque encore à chaque histoire. Un admin peut toujours retirer le mot-clé à la main avant cette date. Pour rouvrir une année déjà basculée, il faut repousser ou vider la date de finalisation avant de reposer le mot-clé : sinon la tâche le retire de nouveau.</p>
 		<div class="callout">
-			<p>La date de <strong>finalisation</strong> du calendrier est indicative : aucun traitement ne génère les PDF. Couverture et PDF sont ajoutés à la main à chaque rubrique d’histoire, avant de retirer <code>année_en_ecriture</code> : sinon l’accueil affiche des cadres vides.</p>
+			<p>Aucun traitement ne génère les PDF : couverture et PDF (mis en page par Erasme) sont ajoutés à la main à chaque rubrique d’histoire.</p>
 		</div>
 
 		<h3 id="fictions-sso">Connexion ENT</h3>

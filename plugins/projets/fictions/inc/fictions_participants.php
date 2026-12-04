@@ -103,6 +103,17 @@ function fictions_annee_dates_modifier(int $annee, string $lancement, string $cl
 }
 
 /**
+ * La rubrique d'année porte-t-elle le mot année_en_ecriture : accueil en vue
+ * « fabrication » (grille des histoires) plutôt qu'en lecture.
+ */
+function fictions_annee_en_ecriture(int $id_annee): bool {
+	return $id_annee && sql_countsel(
+		'spip_mots_liens AS L JOIN spip_mots AS M ON M.id_mot=L.id_mot',
+		["L.objet='rubrique'", 'L.id_objet=' . $id_annee, 'M.titre=' . sql_quote('année_en_ecriture')]
+	);
+}
+
+/**
  * Phase d'écriture à une date donnée (aujourd'hui par défaut) :
  *   'avant'   : avant la date de lancement, personne n'écrit (hors webmestre)
  *   'ouverte' : entre lancement et clôture inclus

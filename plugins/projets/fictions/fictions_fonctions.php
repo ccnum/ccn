@@ -260,11 +260,8 @@ function fictions_texte_chapitre_lisible($id_article, $_ = null): bool {
 	if (!$rubrique) {
 		return false;
 	}
-	$annee_en_ecriture = sql_countsel(
-		'spip_mots_liens AS L JOIN spip_mots AS M ON M.id_mot=L.id_mot',
-		["L.objet='rubrique'", 'L.id_objet=' . intval($rubrique['id_parent']), 'M.titre=' . sql_quote('année_en_ecriture')]
-	);
-	if (!$annee_en_ecriture) {
+	include_spip('inc/fictions_participants');
+	if (!fictions_annee_en_ecriture(intval($rubrique['id_parent']))) {
 		return true;
 	}
 	return !sql_countsel('spip_articles', [
@@ -326,6 +323,43 @@ function fictions_nom_participant_chapitre($id_article): string {
 function fictions_associations_donnees_filtre($annee): array {
 	include_spip('inc/fictions_plan');
 	return fictions_associations_donnees(intval($annee));
+}
+
+/**
+ * Calendrier d'écriture affiché aux participants (inclure/calendrier-ecriture.html) :
+ * phase du jour, dates de lancement et de clôture, échéances indicatives de chaque
+ * chapitre (cf fictions_plan_echeances()). Vide si l'année n'est pas en écriture
+ * (mot année_en_ecriture) ou si ni lancement ni clôture ne sont fixés.
+ * L'année est celle de l'histoire $id_rubrique si elle est donnée.
+ * Filtre : #ENV{annee}|fictions_calendrier_ecriture{#ENV{id_rubrique}}
+ */
+function fictions_calendrier_ecriture($annee, $id_rubrique = 0): array {
+	include_spip('inc/fictions_plan');
+	if (intval($id_rubrique) && intval($id_rubrique) === (int) _FICTIONS_ID_BLOG_AUTEUR) {
+		return [];
+	}
+	$annee = intval($id_rubrique) ? fictions_annee_histoire(intval($id_rubrique)) : intval($annee);
+	if (!$annee) {
+		return [];
+	}
+	$config = fictions_annee_config($annee);
+	if ((!$config['lancement'] && !$config['cloture']) || !fictions_annee_en_ecriture(fictions_id_rubrique_annee($annee))) {
+		return [];
+	}
+	$jour = date('Y-m-d');
+	$echeances = [];
+	foreach (fictions_plan_echeances($annee) as $chapitre => $echeance) {
+		$echeances[] = $echeance + [
+			'chapitre' => $chapitre,
+			'en_cours' => $echeance['debut'] <= $jour && $jour <= $echeance['fin'],
+		];
+	}
+	return [
+		'phase' => fictions_phase_ecriture($annee, $jour),
+		'lancement' => $config['lancement'],
+		'cloture' => $config['cloture'],
+		'echeances' => $echeances,
+	];
 }
 
 /**

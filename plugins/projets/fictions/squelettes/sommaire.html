@@ -52,6 +52,7 @@
 						[(#REM) ÉTAPE 2 : CHOIX DU FICHIER À INCLURE.]
 						[(#REM) Nous savons quel est le mode d'affichage, il suffit d'appeler le bon squelette en fonction de]
 						[(#REM) cette valeur.]
+						<INCLURE{fond=inclure/calendrier-ecriture, annee=#EVAL{_ANNEE_SCOLAIRE}} />
 						<div id="liste-cadavres">
 							[(#ENV{mode}|non)
 							[(#GET{mode_affichage}|=={fabrication}|oui)<INCLURE{fond=inclure/liste-cadavres-auteur,id_rubrique=#GET{id_rubrique},ajax} />]
