@@ -1,7 +1,14 @@
+[(#REM) Texte d'un chapitre dans les pages de lecture : en entier si l'histoire
+est terminée (cf fictions_texte_chapitre_lisible), sinon masqué comme un
+chapitre verrouillé (inclure/chapitre-verrouille.html), sauf sa fin. ]
 <BOUCLE_descriptif_article(ARTICLES){id_article}>
-
+#SET{lisible, #ID_ARTICLE|fictions_texte_chapitre_lisible{#SESSION{id_auteur}}}
 <div class="texte-courant-lecture">
-	#DESCRIPTIF
+	[(#GET{lisible}|oui)#DESCRIPTIF]
+	[(#GET{lisible}|non)
+		<span class="texte-masque">[(#DESCRIPTIF|textebrut|masquerTexteChapitre{380})]</span>
+		[(#DESCRIPTIF|textebrut|recupererDernieresLignesChapitres{380})]
+	]
 </div>
 
 </BOUCLE_descriptif_article>

@@ -337,12 +337,12 @@ function thematique_cioidc_userinfo($flux) {
 
 	$email = trim((string) ($flux['data']['MailAdressePrincipal'] ?? ''));
 	$uid = $flux['args']['uid'] ?? '';
-	$auteur = thematique_cioidc_resoudre_auteur($uid, $email);
+	$auteur = thematique_cioidc_resoudre_auteur($uid);
 	if (!$auteur && $uid !== '') {
 		$auteur = thematique_cioidc_creer_auteur($uid, $email, $flux['data']);
 	}
 	if (!$auteur) {
-		spip_log('userinfo aucun auteur trouvé pour email=' . $email, 'cioidc');
+		spip_log('userinfo aucun auteur trouvé pour uid=' . $uid, 'cioidc');
 		return $flux;
 	}
 	spip_log('userinfo auteur trouvé id=' . $auteur['id_auteur'] . ' nom=' . $auteur['nom'], 'cioidc');

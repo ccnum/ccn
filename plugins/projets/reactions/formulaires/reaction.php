@@ -47,7 +47,9 @@ function formulaires_reaction_verifier_dist($objet = 'article', $id_objet = 0) {
 	$type_reaction = _request('type_reaction');
 	$types_actifs = reactions_types_actifs();
 
-	if (!$type_reaction || !isset($types_actifs[$type_reaction])) {
+	// reactions_types_actifs() renvoie une liste de types, pas un tableau indexé
+	// par type : isset() échouait toujours et le formulaire refusait tout.
+	if (!$type_reaction || !in_array((string) $type_reaction, array_map('strval', $types_actifs), true)) {
 		$erreurs['message_erreur'] = _T('reactions:erreur_type_invalide');
 	}
 

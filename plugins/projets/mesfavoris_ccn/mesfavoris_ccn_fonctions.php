@@ -78,3 +78,24 @@ function favoris_ccn_mon_favori($objet, $id_objet) {
 
 	return $row ? $row['categorie'] : '';
 }
+
+/**
+ * Le visiteur peut-il voir l'objet mis en favori ? Pour un article, ceux que
+ * thematique affiche à tout visiteur (publiés et proposés, cf
+ * ressource_detail2.html), sinon autorisation voir de SPIP.
+ *
+ * @param string $objet
+ * @param int $id_objet
+ * @return bool
+ */
+function mesfavoris_ccn_objet_visible(string $objet, int $id_objet): bool {
+	if (
+		$objet === 'article'
+		&& sql_countsel('spip_articles', 'id_article=' . intval($id_objet) . " AND statut IN ('publie','prop')")
+	) {
+		return true;
+	}
+	include_spip('inc/autoriser');
+	return autoriser('voir', $objet, $id_objet);
+}
+

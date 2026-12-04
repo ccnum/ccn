@@ -4,6 +4,38 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 	return;
 }
 
+/**
+ * Un chapitre ne change pas de rubrique, sauf par un admin complet ou un
+ * webmestre : article_instituer() accepte tout id_parent existant sans
+ * autorisation, et autoriser_article_modifier ne voit pas ce champ. Un
+ * participant pouvait ainsi déplacer son chapitre en cours (statut prop) vers
+ * une autre histoire par /ecrire, ou hors des histoires, et sortir des règles
+ * d'écriture.
+ */
+function fictions_pre_edition($flux) {
+	if (
+		($flux['args']['table'] ?? '') !== 'spip_articles'
+		|| ($flux['args']['action'] ?? '') !== 'instituer'
+		|| !isset($flux['data']['id_rubrique'])
+	) {
+		return $flux;
+	}
+	$qui = $GLOBALS['visiteur_session'] ?? [];
+	$admin_complet = ($qui['webmestre'] ?? '') === 'oui'
+		|| (($qui['statut'] ?? '') === '0minirezo' && empty($qui['restreint']));
+	// Sans session (cron, CLI) : traitement du site, pas un choix de visiteur.
+	if ($admin_complet || empty($qui['id_auteur'])) {
+		return $flux;
+	}
+	include_spip('inc/fictions_autorisation');
+	$id_article = intval($flux['args']['id_objet'] ?? 0);
+	if (fictions_article_est_chapitre($id_article)) {
+		fictions_log_publication($id_article, 'déplacement vers la rubrique #' . intval($flux['data']['id_rubrique']) . ' refusé : chapitre, admin complet seulement', true);
+		unset($flux['data']['id_rubrique'], $flux['data']['id_secteur']);
+	}
+	return $flux;
+}
+
 function fictions_post_edition($flux) {
 	fictions_post_edition_rubrique_annee($flux);
 
@@ -25,27 +57,27 @@ function fictions_post_edition($flux) {
 	$descriptif = $flux['data']['descriptif'] ?? ($flux['args']['champs_anciens']['descriptif'] ?? '');
 	$id_rubrique = intval($flux['args']['champs_anciens']['id_rubrique'] ?? 0);
 
-	// Motif de non-publication loggé pour les chapitres et le blog auteur seulement
-	// (pas pour les articles de structure : agora, présentation, pied de page...).
+	// Cascade réservée aux chapitres et au blog auteur : sous l'exception
+	// publierdans posée plus bas, tout autre article prop (article de structure,
+	// ou article créé par un rédacteur dans /ecrire) serait publié sans
+	// validation d'un admin.
 	include_spip('inc/fictions_autorisation');
 	$est_blog_auteur = $id_rubrique && $id_rubrique === (int) _FICTIONS_ID_BLOG_AUTEUR;
-	$suivi = $est_blog_auteur || fictions_article_est_chapitre($id_objet);
+	if (!$est_blog_auteur && !fictions_article_est_chapitre($id_objet)) {
+		return $flux;
+	}
 	$champs_log = implode(',', array_keys((array) $flux['data']));
 
 	if (!$id_objet || !$statut || $descriptif === '' || !$id_rubrique) {
-		if ($suivi) {
-			$motif = $descriptif === '' ? 'texte du chapitre (descriptif) vide' : "statut ou rubrique manquant (statut=$statut, rubrique=$id_rubrique)";
-			fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
-		}
+		$motif = $descriptif === '' ? 'texte du chapitre (descriptif) vide' : "statut ou rubrique manquant (statut=$statut, rubrique=$id_rubrique)";
+		fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
 		return $flux;
 	}
 
 	$statut_attendu = $est_blog_auteur ? ['prop', 'prepa'] : ['prop'];
 	if (!in_array($statut, $statut_attendu)) {
-		if ($suivi) {
-			$motif = $statut === 'publie' ? 'déjà publié' : "statut $statut, attendu " . implode(' ou ', $statut_attendu);
-			fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
-		}
+		$motif = $statut === 'publie' ? 'déjà publié' : "statut $statut, attendu " . implode(' ou ', $statut_attendu);
+		fictions_log_publication($id_objet, "enregistré ($champs_log), pas de publication : $motif");
 		return $flux;
 	}
 

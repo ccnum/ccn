@@ -140,6 +140,7 @@ return [
 	'retour_a_laccueil'                     => 'Retour à l’accueil',
 	'retour_au_forum'                       => 'Retour au forum',
 	'salle_des_profs'                       => 'Salle des profs',
+	'salle_des_profs_reservee'              => 'La salle des profs est réservée aux enseignants.',
 	'se_connecter'                          => 'Se connecter',
 	'se_connecter_minuscule'                => 'se connecter',
 	'seconde_fenetre'                       => ' (nouvelle fenêtre)',

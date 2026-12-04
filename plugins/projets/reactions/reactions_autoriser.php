@@ -24,7 +24,33 @@ if (!defined('_ECRIRE_INC_VERSION')) {
  * @return bool
  */
 function autoriser_reactionvoir_dist($faire, $type, $id, $qui, $opt) {
-	return true;
+	return reactions_objet_visible($type, intval($id), $qui);
+}
+
+/**
+ * L'objet de la réaction est-il visible de $qui ? Pour un article, ceux que
+ * thematique affiche à tout visiteur (publiés et proposés), sinon
+ * autorisation voir de SPIP. L'objet vient de l'URL de la page : sans ce
+ * contrôle, on réagissait à un article en préparation ou refusé, et on en
+ * lisait les compteurs.
+ *
+ * @param string $objet
+ * @param int $id_objet
+ * @param array|null $qui
+ * @return bool
+ */
+function reactions_objet_visible($objet, $id_objet, $qui = null) {
+	$objet = (string) $objet;
+	if (!$id_objet || !preg_match('/^\w+$/', $objet)) {
+		return false;
+	}
+	if (
+		$objet === 'article'
+		&& sql_countsel('spip_articles', 'id_article=' . intval($id_objet) . " AND statut IN ('publie','prop')")
+	) {
+		return true;
+	}
+	return autoriser('voir', $objet, $id_objet, $qui);
 }
 
 /**
@@ -41,6 +67,9 @@ function autoriser_reactionvoir_dist($faire, $type, $id, $qui, $opt) {
  * @return bool
  */
 function autoriser_reactionposer_dist($faire, $type, $id, $qui, $opt) {
+	if (!reactions_objet_visible($type, intval($id), $qui)) {
+		return false;
+	}
 	if (!empty($qui['id_auteur'])) {
 		return true;
 	}

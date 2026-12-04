@@ -233,6 +233,47 @@ function fictions_nb_chapitres_histoire($id_rubrique): int {
 }
 
 /**
+ * Texte complet d'un chapitre lisible dans les pages publiques de lecture
+ * (lecture, lecture-texte, textetravail) : histoire terminée (année sans le mot
+ * année_en_ecriture, ou plus aucun chapitre à écrire ni en attente), ou
+ * webmestre. Sinon ces pages affichaient en entier, même à un anonyme, les
+ * chapitres qu'une histoire en cours masque (cf fictions_lecture_droits).
+ *
+ * Appelée comme filtre avec #SESSION{id_auteur} en argument, pour que SPIP mette
+ * la page en cache par session :
+ * `#ID_ARTICLE|fictions_texte_chapitre_lisible{#SESSION{id_auteur}}`
+ *
+ * @param int $id_article
+ * @param mixed $_ Valeur ignorée (cache par session)
+ * @return bool
+ */
+function fictions_texte_chapitre_lisible($id_article, $_ = null): bool {
+	include_spip('inc/session');
+	if (session_get('webmestre') === 'oui') {
+		return true;
+	}
+	$rubrique = sql_fetsel(
+		'r.id_rubrique, r.id_parent',
+		'spip_articles AS a JOIN spip_rubriques AS r ON r.id_rubrique=a.id_rubrique',
+		'a.id_article=' . intval($id_article)
+	);
+	if (!$rubrique) {
+		return false;
+	}
+	$annee_en_ecriture = sql_countsel(
+		'spip_mots_liens AS L JOIN spip_mots AS M ON M.id_mot=L.id_mot',
+		["L.objet='rubrique'", 'L.id_objet=' . intval($rubrique['id_parent']), 'M.titre=' . sql_quote('année_en_ecriture')]
+	);
+	if (!$annee_en_ecriture) {
+		return true;
+	}
+	return !sql_countsel('spip_articles', [
+		'id_rubrique=' . intval($rubrique['id_rubrique']),
+		sql_in('statut', ['prop', 'prepa']),
+	]);
+}
+
+/**
  * Nombre de messages publiés (réponses comprises) du forum d'un chapitre.
  * Filtre : [(#ID_ARTICLE|fictions_nb_messages_forum)]. Remplace un
  * #TOTAL_BOUCLE placé après </BOUCLE_x>, vide quand la boucle FORUMS est
@@ -312,6 +353,38 @@ function fictions_annee_salle_des_profs($id_article): int {
 		$cache[$id_article] = preg_match('/^\d{4}$/', trim($titre)) ? intval($titre) : 0;
 	}
 	return $cache[$id_article];
+}
+
+/**
+ * Forum de la salle des profs que le visiteur ne peut pas lire : réservé aux
+ * admins et rédacteurs (profs inscrits), comme le lien du pied de page. Vérifie
+ * l'article demandé et, pour une réponse (forum_reponse), l'article du message
+ * id_forum, pris lui aussi dans l'URL.
+ *
+ * Appelée comme filtre avec #SESSION{statut} en argument, pour que SPIP mette
+ * la page en cache par session :
+ * `#ENV{id_article}|fictions_forum_reserve{#SESSION{statut}, #ENV{id_forum}}`
+ *
+ * @param int $id_article
+ * @param string $statut Statut de l'auteur en session
+ * @param int $id_forum
+ * @return bool
+ */
+function fictions_forum_reserve($id_article, $statut = '', $id_forum = 0): bool {
+	if (in_array($statut, ['0minirezo', '1comite'], true)) {
+		return false;
+	}
+	if (fictions_annee_salle_des_profs($id_article)) {
+		return true;
+	}
+	$id_forum = intval($id_forum);
+	if ($id_forum) {
+		$forum = sql_fetsel('objet, id_objet', 'spip_forum', 'id_forum=' . $id_forum);
+		if ($forum && $forum['objet'] === 'article' && fictions_annee_salle_des_profs($forum['id_objet'])) {
+			return true;
+		}
+	}
+	return false;
 }
 
 /**

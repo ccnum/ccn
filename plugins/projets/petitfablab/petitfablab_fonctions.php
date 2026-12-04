@@ -24,6 +24,14 @@ function valider_chapitre($id_article, $id_rubrique) {
 		return '';
 	}
 
+	// Chapitre d'une rubrique que le visiteur peut modifier seulement (animateur
+	// de l'atelier) : comme dans editer_article, l'exception ci-dessous ne doit pas
+	// publier un article créé ailleurs.
+	$id_rubrique_article = (int) sql_getfetsel('id_rubrique', 'spip_articles', 'id_article=' . intval($id_article));
+	if (!$id_rubrique_article || !autoriser('modifier', 'rubrique', $id_rubrique_article)) {
+		return '';
+	}
+
 	// Publication
 	autoriser_exception('modifier', 'article', $id_article);
 	objet_modifier('article', intval($id_article), ['statut' => 'publie']);
@@ -41,7 +49,7 @@ function valider_chapitre($id_article, $id_rubrique) {
 	// 5e chapitre : histoire terminée, tous ses auteurs prévenus. La suivante se crée
 	// depuis le formulaire creer_histoire (l'ancien creer_histoire() qui ajoutait ici une
 	// rubrique vide n'existe plus depuis 2024 : l'appel arrêtait la page en erreur).
-	$n = sql_countsel("titre", "spip_articles", ["statut=" . sql_quote('publie'), "id_rubrique=" . intval($id_rubrique)]);
+	$n = sql_countsel("spip_articles", ["statut=" . sql_quote('publie'), "id_rubrique=" . intval($id_rubrique)]);
 	if ($n == 5) {
 		$bcc = [];
 		if ($resultats = sql_allfetsel("soustitre", "spip_articles", "id_rubrique = " . intval($id_rubrique))) {
@@ -57,9 +65,28 @@ function valider_chapitre($id_article, $id_rubrique) {
 		$html .= _T('petitfablab:mail_felicitations');
 		$html .= _T('petitfablab:mail_discutez_edition', ['url' => petitfablab_url_lecture($id_rubrique)]);
 		petitfablab_envoyer_mail(_T('petitfablab:sujet_histoire_en_ligne'), $html, $bcc);
+
+		// Les adresses ne servent plus : on ne les garde pas dans le sous-titre,
+		// champ prévu pour l'affichage.
+		petitfablab_vider_emails_histoires([intval($id_rubrique)]);
 	}
 
 	return '';
+}
+
+/**
+ * Vide l'e-mail des participants (sous-titre) des chapitres des histoires
+ * données, une fois le mail de fin d'histoire envoyé.
+ *
+ * @param int[] $ids_rubrique Histoires (rubriques)
+ */
+function petitfablab_vider_emails_histoires(array $ids_rubrique): void {
+	if ($ids_rubrique) {
+		sql_updateq('spip_articles', ['soustitre' => ''], [
+			sql_in('id_rubrique', array_map('intval', $ids_rubrique)),
+			"soustitre <> ''",
+		]);
+	}
 }
 
 /**
@@ -117,4 +144,17 @@ function filtre_cleanCut($string, $length = 380, $cutString = '(...)') {
 	}
 	$str = substr($string, strlen($string) - $length - 7, strlen($string));
 	return $cutString . substr($str, stripos($str, ' '));
+}
+
+/**
+ * Ids des comptes dont le logo sert d'avatar décoratif à côté des chapitres
+ * (_PETITFABLAB_AUTEURS_AVATARS), pour un critère de boucle :
+ * `#SET{avatars, #VAL|petitfablab_auteurs_avatars}` puis
+ * `{id_auteur IN #GET{avatars}}`.
+ *
+ * @param mixed $_ Valeur ignorée (appel comme filtre)
+ * @return int[]
+ */
+function petitfablab_auteurs_avatars($_ = null): array {
+	return array_values(array_filter(array_map('intval', explode(',', (string) _PETITFABLAB_AUTEURS_AVATARS))));
 }

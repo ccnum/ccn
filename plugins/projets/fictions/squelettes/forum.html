@@ -5,6 +5,9 @@ la premiere fois qu'un message est poste (cf. inc/invalideur). ]
 [(#PARAMETRES_FORUM|?{''})]
 
 <body>
+#SET{reserve, #ENV{id_article}|fictions_forum_reserve{#SESSION{statut}}}
+[(#GET{reserve}|oui)<INCLURE{fond=inclure/forum-reserve, id_bloc=forum} />]
+[(#GET{reserve}|non)
 <div id="forum">
 <div id="forum-inner">
 	<div class="forum-inner-titre">
@@ -29,6 +32,7 @@ la premiere fois qu'un message est poste (cf. inc/invalideur). ]
 </div>
 [(#FORMULAIRE_FORUM{#SELF})]
 </div>
+]
 <INCLURE{fond=modeles/js, page=forum} />
 </body>
 </html>

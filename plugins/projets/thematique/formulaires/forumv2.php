@@ -8,7 +8,16 @@ if (!defined('_ECRIRE_INC_VERSION')) {
  * Vérifie que le texte du commentaire n'est pas vide.
  */
 function forumv2_texte_est_valide() {
-	return trim(_request('texte')) !== '';
+	return trim((string) _request('texte')) !== '' && !forumv2_texte_trop_long();
+}
+
+/**
+ * Texte plus long que _FORUM_LONGUEUR_MAXI (thematique_options.php), la limite
+ * que le forum natif de SPIP applique et que forumv2 ignorait.
+ */
+function forumv2_texte_trop_long() {
+	$max = defined('_FORUM_LONGUEUR_MAXI') ? intval(_FORUM_LONGUEUR_MAXI) : 0;
+	return $max > 0 && mb_strlen((string) _request('texte')) > $max;
 }
 
 /*
@@ -57,7 +66,7 @@ function forumv2_document_en_attente($jeton) {
 	if (!file_exists($base . '.bin') || !lire_fichier($base . '.txt', $meta)) {
 		return null;
 	}
-	$meta = @unserialize($meta);
+	$meta = json_decode($meta, true);
 	if (!is_array($meta) || intval($meta['id_auteur'] ?? 0) !== $id_auteur) {
 		return null;
 	}
@@ -190,7 +199,7 @@ function forumv2_document_mettre_en_attente($envoi, &$documents) {
 		if (!deplacer_fichier_upload($fichier['tmp_name'], $base . '.bin')) {
 			return _T('copie_document_impossible');
 		}
-		ecrire_fichier($base . '.txt', serialize([
+		ecrire_fichier($base . '.txt', json_encode([
 			'name' => $nom,
 			'id_auteur' => $id_auteur,
 		]));
@@ -262,7 +271,19 @@ function formulaires_forumv2_charger_dist($id_article) {
 	 * on charge le texte actuel du commentaire.
 	 */
 	if ($id_forum && !$texte) {
-		$forum = sql_fetsel('id_forum, objet, id_objet, id_parent, texte', 'spip_forum', 'id_forum=' . intval($id_forum));
+		// Seul un commentaire publié du visiteur est prérempli, comme verifier()
+		// n'en accepte pas d'autre : id_forum vient de l'URL, et le texte d'un
+		// commentaire supprimé (poubelle) ou d'un autre auteur se lisait dans le
+		// champ du formulaire.
+		$forum = sql_fetsel(
+			'id_forum, objet, id_objet, id_parent, texte',
+			'spip_forum',
+			[
+				'id_forum=' . intval($id_forum),
+				"statut='publie'",
+				'id_auteur=' . intval($GLOBALS['visiteur_session']['id_auteur'] ?? 0),
+			]
+		);
 
 		if (!$forum) {
 			return [
@@ -356,7 +377,13 @@ function formulaires_forumv2_verifier_dist($id_article) {
 		return $erreurs;
 	}
 
-	if (!forumv2_texte_est_valide()) {
+	if (forumv2_texte_trop_long()) {
+		$erreurs['texte'] = _T('forum:forum_attention_trop_caracteres', [
+			'compte' => mb_strlen((string) _request('texte')),
+			'max' => _FORUM_LONGUEUR_MAXI,
+		]);
+		$erreurs['message_erreur'] = '';
+	} elseif (!forumv2_texte_est_valide()) {
 		$erreurs['texte'] = _T('thematique:erreur_commentaire_texte_obligatoire');
 		// Défini (vide) : sinon SPIP ajoute « Il y a 1 erreur dans votre saisie… »
 		// au-dessus, redondant avec le message sous le titre.

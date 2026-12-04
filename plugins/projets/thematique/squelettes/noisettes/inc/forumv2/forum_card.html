@@ -21,12 +21,12 @@ doivent jamais être figés dans le cache. ]
 	<div class="col-forum col-forum-icone-container">
 		[(#GET{image_est_photo}|oui)
 			<div class="forum-card-icone forum-card-icone-photo">
-				<img src="#GET{image}" alt="">
+				<img src="[(#GET{image}|attribut_url)]" alt="">
 			</div>
 		]
 		[(#GET{image_est_photo}|non)
 			<div class="forum-card-icone icon-avatar-masculin[ (#ENV{id_rubrique_classe}|oui)bgc_classe_[(#ENV{id_rubrique_classe}|classe_numero)]]">
-				[(#GET{image_est_url}|oui)<img src="#GET{image}" alt="">]
+				[(#GET{image_est_url}|oui)<img src="[(#GET{image}|attribut_url)]" alt="">]
 				[(#GET{image_est_url}|non)<span class="avatar-animal">#GET{image}</span>]
 			</div>
 		]

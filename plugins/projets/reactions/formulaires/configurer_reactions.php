@@ -98,7 +98,20 @@ function formulaires_configurer_reactions_charger_dist() {
 
 function formulaires_configurer_reactions_verifier_dist() {
     $erreurs = [];
+    // Même droit que la page exec : l'autorisation de la page ne protège pas le
+    // POST du formulaire lui-même.
+    include_spip('inc/autoriser');
+    if (!autoriser('reactionconfigurer')) {
+        $erreurs['message_erreur'] = _T('info_acces_interdit');
+        return $erreurs;
+    }
     $recu = _request('types_actifs_courants');
+    // Types du catalogue seulement : ils finissent dans des attributs et des
+    // classes CSS des squelettes.
+    if (is_array($recu)) {
+        $recu = array_values(array_intersect(array_map('strval', $recu), array_keys(reactions_catalogue_smileys())));
+        set_request('types_actifs_courants', $recu);
+    }
     if (!is_array($recu) || empty($recu)) {
         $erreurs['types_actifs_courants'] = 'Choisissez au moins un smiley.';
     }
@@ -107,10 +120,17 @@ function formulaires_configurer_reactions_verifier_dist() {
 }
 
 function formulaires_configurer_reactions_traiter_dist() {
+    include_spip('inc/autoriser');
+    if (!autoriser('reactionconfigurer')) {
+        return ['message_erreur' => _T('info_acces_interdit')];
+    }
     include_spip('inc/config');
-    $types_actifs = _request('types_actifs_courants') ?: [];
-    $anonymes_autorises = _request('anonymes_autorises') ?: 'non';
-    $multi_reactions    = _request('multi_reactions') ?: 'non';
+    $types_actifs = array_values(array_intersect(
+        array_map('strval', (array) (_request('types_actifs_courants') ?: [])),
+        array_keys(reactions_catalogue_smileys())
+    ));
+    $anonymes_autorises = _request('anonymes_autorises') === 'oui' ? 'oui' : 'non';
+    $multi_reactions    = _request('multi_reactions') === 'oui' ? 'oui' : 'non';
     ecrire_config('reactions/types_actifs', $types_actifs);
     ecrire_config('reactions/anonymes_autorises', $anonymes_autorises);
     ecrire_config('reactions/multi_reactions', $multi_reactions);

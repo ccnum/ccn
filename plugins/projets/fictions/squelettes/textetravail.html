@@ -1,6 +1,9 @@
+[(#REM) Texte et script de tous les chapitres d'une histoire, seulement une fois
+l'histoire terminée (cf fictions_texte_chapitre_lisible) : la page est publique. ]
 <BOUCLE_rub(RUBRIQUES){id_rubrique}>
 <h1>#TITRE</h1>
 <BOUCLE_art(ARTICLES){id_rubrique}>
+[(#ID_ARTICLE|fictions_texte_chapitre_lisible{#SESSION{id_auteur}}|oui)
 <h2>#TITRE</h2>
 <h3>#LESAUTEURS</h3>
 <div>
@@ -11,5 +14,6 @@
 #TEXTE
 </div>
 <hr />
+]
 </BOUCLE_art>
 </BOUCLE_rub>

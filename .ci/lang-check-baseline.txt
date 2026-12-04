@@ -1,14 +1,17 @@
 plugins/projets/ccn/ccn_pipelines.php:52: Compression vidéo document #
 plugins/projets/fictions/fictions_administrations.php:89: année_en_ecriture
-plugins/projets/fictions/fictions_pipelines.php:103: passé en $statut
-plugins/projets/fictions/fictions_pipelines.php:106: passage en $statut échoué, resté en $obtenu
-plugins/projets/fictions/fictions_pipelines.php:38: enregistré ($champs_log), pas de publication : $motif
-plugins/projets/fictions/fictions_pipelines.php:46: déjà publié
-plugins/projets/fictions/fictions_pipelines.php:47: enregistré ($champs_log), pas de publication : $motif
-plugins/projets/fictions/inc/fictions_autorisation.php:118: non connecté (session expirée ?)
-plugins/projets/fictions/inc/fictions_autorisation.php:139: pas le dernier chapitre de l'histoire #$id_rubrique (rang $pos sur $max_cadavres
-plugins/projets/fictions/inc/fictions_autorisation.php:145: auteur non affecté à ce chapitre
-plugins/projets/fictions/inc/fictions_autorisation.php:148: hors période (année
+plugins/projets/fictions/fictions_fonctions.php:202: année_en_ecriture
+plugins/projets/fictions/fictions_pipelines.php:128: passé en $statut
+plugins/projets/fictions/fictions_pipelines.php:131: passage en $statut échoué, resté en $obtenu
+plugins/projets/fictions/fictions_pipelines.php:26: déplacement vers la rubrique #
+plugins/projets/fictions/fictions_pipelines.php:26: refusé : chapitre, admin complet seulement
+plugins/projets/fictions/fictions_pipelines.php:66: enregistré ($champs_log), pas de publication : $motif
+plugins/projets/fictions/fictions_pipelines.php:72: déjà publié
+plugins/projets/fictions/fictions_pipelines.php:73: enregistré ($champs_log), pas de publication : $motif
+plugins/projets/fictions/inc/fictions_autorisation.php:116: non connecté (session expirée ?)
+plugins/projets/fictions/inc/fictions_autorisation.php:137: pas le dernier chapitre de l'histoire #$id_rubrique (rang $pos sur $max_cadavres
+plugins/projets/fictions/inc/fictions_autorisation.php:143: auteur non affecté à ce chapitre
+plugins/projets/fictions/inc/fictions_autorisation.php:146: hors période (année
 plugins/projets/fictions/inc/fictions_rentree.php:75: année_en_ecriture
 plugins/projets/thematique/formulaires/public_publier_article.php:157: Pédagogie
 plugins/projets/thematique/inc/thematique_migration_archives.php:74: articles datés surtout de

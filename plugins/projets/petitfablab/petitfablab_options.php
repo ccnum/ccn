@@ -29,6 +29,13 @@ if (!defined('_PETITFABLAB_URL_BLOG')) {
 	define('_PETITFABLAB_URL_BLOG', 'https://petit-fablab-ecriture.tumblr.com/');
 }
 
+// Comptes dont le logo sert d'avatar décoratif, tiré au hasard, à côté de chaque
+// chapitre (les participants n'ont pas de compte) : ids séparés par des virgules,
+// surchargeables dans config/mes_options.php.
+if (!defined('_PETITFABLAB_AUTEURS_AVATARS')) {
+	define('_PETITFABLAB_AUTEURS_AVATARS', '1,2,28,60,70,71,73,80');
+}
+
 // Contenu des participants (chapitres, sous-titre, PS) : JavaScript et HTML suspect
 // neutralisés aussi sur le site public, pas seulement dans l'espace privé (réglage
 // SPIP par défaut : 0). Remplace un safehtml sur chacun des affichages de #TEXTE,

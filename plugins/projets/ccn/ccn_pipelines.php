@@ -64,7 +64,14 @@ function ccn_post_edition($flux) {
 function ccn_formulaire_verifier($flux) {
     $erreurs = $flux['data'];
 
-    if (count($erreurs) || _request('joindre_mediatheque')) {
+    // joindre_mediatheque : choix d'un document déjà présent dans la médiathèque,
+    // sans fichier envoyé, propre au formulaire joindre_document du plugin medias.
+    // Le paramètre est posté par le navigateur : accepté sur un autre formulaire
+    // (ccn_joindre_document…), il désactivait la limite de taille des uploads.
+    if (
+        count($erreurs)
+        || (($flux['args']['form'] ?? '') === 'joindre_document' && _request('joindre_mediatheque'))
+    ) {
         return $flux;
     }
 

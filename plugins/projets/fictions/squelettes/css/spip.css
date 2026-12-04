@@ -1013,7 +1013,8 @@ hr {
 	float: left;
 }
 
-.script-ecrivain-edit:hover {
+.script-ecrivain-edit:hover,
+.script-ecrivain-edit:focus-within {
 	background-color: #ff7a7a;
 }
 
@@ -1281,7 +1282,8 @@ a:hover.spip_out {
 	display: block;
 }
 
-#ecriture-navigation button:hover {
+#ecriture-navigation button:hover,
+#ecriture-navigation button:focus-visible {
 	background-color: #000;
 	background-color: rgba(0, 0, 0, 1);
 }

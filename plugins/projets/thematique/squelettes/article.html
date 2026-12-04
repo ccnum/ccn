@@ -1,16 +1,28 @@
 #CACHE{0}
 <BOUCLE_principale_article(ARTICLES){id_article}{statut!=poubelle}{tout}>
-	[(#REM) Type objet: consignes, travail_en_cours, blogs, evenements, ressources]
+	[(#REM) Type objet: consignes, travail_en_cours, blogs, evenements, ressources.
+	Un article de la Salle des profs ou une fiche intervenant garde son type réel
+	quel que soit le type_objet de l'URL : layout.html fonde son contrôle
+	d'accès dessus pour l'une, intervenant_detail.html masque l'autre tant
+	qu'elle n'est pas publiée (cf thematique_id_fiche_intervenant). ]
+	#SET{type_reel, #ID_ARTICLE|thematique_type_objet_article}
 	[(#ENV{type_objet}|oui)
 		#SET{type_objet,#TYPE_OBJET}
 	]
 	[(#ENV{type_objet}|non)
-		[(#SET{type_objet, #ID_ARTICLE|thematique_type_objet_article})]
+		#SET{type_objet, #GET{type_reel}}
 	]
+	[(#GET{type_reel}|=={evenements}|oui)#SET{type_objet,evenements}]
+	[(#ID_ARTICLE|thematique_article_est_fiche_intervenant|oui)#SET{type_objet,intervenant}]
 	[(#GET{type_objet}|in_array{#LISTE{blogs,evenements}}|oui)#SET{pre,article_}]
 
-	[(#REM) Mode d'ouverture]
+	[(#REM) Mode d'ouverture. Article réservé aux adultes (Salle des profs) pour
+	un élève ou un anonyme : message de refus dans les popups ; en mode complet,
+	layout.html redirige vers la connexion. ]
 	#SET{mode,#ENV{mode, complet}}
+	#SET{reserve, #ID_ARTICLE|thematique_article_reserve_adultes}
+	[(#GET{mode}|!={complet}|et{#GET{reserve}}|oui)#SET{mode,reserve}]
+	[(#GET{mode}|=={reserve}|oui)<INCLURE{fond=noisettes/article_introuvable, env, reserve=oui} />]
 	[(#REM) Page]
 	#SET{page,article}
 	[(#GET{type_objet}|in_array{#LISTE{ressources,classes}}|oui)#SET{page,rubrique}]

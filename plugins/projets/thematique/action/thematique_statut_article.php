@@ -38,6 +38,16 @@ function action_thematique_statut_article_dist($arg = null) {
 		exit;
 	}
 
+	// Publier/Dépublier ne sort pas un article de la poubelle (ou d'un refus) :
+	// autoriser_article_modifier laisse l'auteur modifier un article à la
+	// poubelle, et une URL signée gardée de côté suffirait à le republier.
+	// Seul un admin restaure un article, depuis /ecrire.
+	$statut_actuel = sql_getfetsel('statut', 'spip_articles', 'id_article=' . $id_article);
+	if ($statut !== 'poubelle' && !in_array($statut_actuel, ['prepa', 'prop', 'publie'], true)) {
+		http_response_code(403);
+		exit;
+	}
+
 	include_spip('action/editer_article');
 	include_spip('action/editer_liens');
 

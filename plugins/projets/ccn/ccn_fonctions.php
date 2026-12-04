@@ -106,3 +106,28 @@ function ccn_restreintes_postees($restreintes) {
 	}
 	return array_values(array_unique($selected));
 }
+
+/**
+ * Adresse de lien saisie dans un contenu, gardée seulement si elle est en
+ * http(s) ou relative : attribut_url et textebrut laissent passer un schéma
+ * javascript: (ou data:), exécuté au clic sur un lien ou dans une iframe.
+ * Utilisée pour les liens du pied de page de fictions et le contenu lié
+ * (url_site) des articles de thematique.
+ *
+ * Filtre : `[(#URL_SITE|textebrut|ccn_url_http|attribut_url)]`
+ *
+ * @param mixed $url
+ * @return string Adresse, ou chaîne vide si elle est refusée
+ */
+function ccn_url_http($url): string {
+	$url = trim((string) $url);
+	if (preg_match('#^https?://#i', $url)) {
+		return $url;
+	}
+	// Relative : sans caractère de contrôle ni espace (un navigateur les retire
+	// d'un schéma), et sans ':' avant le premier '/', '?' ou '#'.
+	if ($url !== '' && !preg_match('#[\x00-\x20]#', $url) && !preg_match('#^[^/?\#]*:#', $url)) {
+		return $url;
+	}
+	return '';
+}
