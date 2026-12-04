@@ -81,6 +81,7 @@
 			<li>Les histoires ne sont pas créées à la rentrée, mais depuis la liste des participants : une par participant actif (voir <a href="#fictions-histoires">Gestion des histoires</a>).</li>
 			<li>Depuis 2026 (<code>_FICTIONS_ANNEE_CHAPITRE1_COMMUN</code>), le chapitre 1 est un article unique de l’année, et non plus une copie dans chaque histoire.</li>
 			<li>Les mots-clés de structure sont réservés aux administrateurs complets (<code>fictions_autoriser.php</code>) : poser l’un d’eux au mauvais endroit modifie le site pour tout le monde.</li>
+			<li>Les mots-clés cherchés par le code sont listés dans <code>FICTIONS_MOTS</code> (<code>fictions_administrations.php</code>). La mise à jour de schéma 1.0.6 supprime les mots liés à aucun contenu qui n’y figurent pas (plus <code>agora</code>, salle des profs d’avant 2022), restes du site thematique d’origine, et les groupes ainsi vidés (<code>cadavrexquis_nettoyer_mots()</code>, partagée avec petitfablab, schéma 1.0.1, qui ne garde que <code>visible</code>). Un mot posé sur un contenu n’est jamais supprimé.</li>
 		</ul>
 
 		<h3 id="fictions-annee">Organiser une année</h3>

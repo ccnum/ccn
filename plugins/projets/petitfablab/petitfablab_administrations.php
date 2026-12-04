@@ -24,6 +24,14 @@ function petitfablab_upgrade($nom_meta_base_version, $version_cible) {
 		['petitfablab_purger_emails_histoires'],
 	];
 
+	// Mots-clés sans liaison (reste du site thematique d'origine : consignes,
+	// ressources, trombinoscope...), et groupes vidés. visible : cherché par la
+	// page lecture.
+	$maj['1.0.1'] = [
+		['cadavrexquis_nettoyer_mots', ['visible']],
+	];
+
+	include_spip('inc/cadavrexquis_mots');
 	include_spip('base/upgrade');
 	maj_plugin($nom_meta_base_version, $version_cible, $maj);
 }

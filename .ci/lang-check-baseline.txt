@@ -1,5 +1,5 @@
 plugins/projets/ccn/ccn_pipelines.php:52: Compression vidéo document #
-plugins/projets/fictions/fictions_administrations.php:89: année_en_ecriture
+plugins/projets/fictions/fictions_administrations.php:13: année_en_ecriture
 plugins/projets/fictions/fictions_pipelines.php:142: dépublié (prop) : dernier chapitre de l\'histoire, rien à remettre en attente
 plugins/projets/fictions/fictions_pipelines.php:146: dépublié (prop) : chapitre suivant #{$suivant['id_article']} en {$suivant['statu
 plugins/projets/fictions/fictions_pipelines.php:152: dépublié (prop) : chapitre suivant #{$suivant['id_article']} remis en attente
