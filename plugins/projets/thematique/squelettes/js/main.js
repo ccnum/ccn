@@ -141,6 +141,9 @@ function initConsignes(data) {
 
 		dataForConsigne.nombre_reponses = jsonReponses.length;
 		dataForConsigne.reponses = [];
+		// Réponse de chaque classe (la première si elle en a publié plusieurs),
+		// ouverte au clic sur sa pastille dans la card de la mission.
+		dataForConsigne.reponse_par_classe = {};
 
 		const liste_jours_max = [];
 		// Commentaires sur l'article de la mission elle-même, pas la
@@ -155,6 +158,9 @@ function initConsignes(data) {
 			liste_jours_max.push(jours);
 
 			dataForConsigne.reponses.push(jsonReponses[j].classe_id);
+			if (!(jsonReponses[j].classe_id in dataForConsigne.reponse_par_classe)) {
+				dataForConsigne.reponse_par_classe[jsonReponses[j].classe_id] = jsonReponses[j].id;
+			}
 		}
 
 		dataForConsigne.nombre_jours_max = 0;
