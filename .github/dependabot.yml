@@ -1,0 +1,27 @@
+# Mises à jour de version, proposées en PR sur dev (passées ensuite sur main avec le reste).
+# Les PR de *sécurité* de Dependabot ignorent target-branch et visent toujours main
+# (branche par défaut) : voir docs/deploiement.html.
+# Le core SPIP et l'image de base ont leurs propres workflows (maj-spip.yml, rebuild.yml) ;
+# les plugins de plugins/spip/ embarquent leurs bibliothèques et ne sont pas suivis ici.
+version: 2
+updates:
+  # Outillage CI seulement (jscpd, pour .ci/check_*_duplication.js).
+  - package-ecosystem: npm
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      mineures:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: dev
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: chore(ci)
