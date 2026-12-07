@@ -3,10 +3,10 @@
 		[(#ENV{date}|affdate)]
 	</div>
 	<div class="consigne-title-container">
-		#ENV{titre_consigne}
+		#ENV{titre_reponse}
 	</div>
 	<div class="card-publication-meta">
-		<div class="mission-rank">MISSION N&#176;#ENV{rang_mission}</div>
+		<div class="mission-rank"><:thematique:reponse_mission_numero{numero=#ENV{rang_mission}}:></div>
 		<button onclick="callReponse([(#ENV{id_reponse}|intval)])"
 				class="bouton-lisere">
 			<:thematique:bouton_publication_card:>
