@@ -1568,15 +1568,32 @@ coller juste après le texte. */
 
 #row_header {
 	display: grid;
-	grid-template-columns: min-content minmax(0, 1fr);
+	grid-template-columns: 35% minmax(0, 1fr);
 	column-gap: var(--sidebar-header-column-gap);
 	padding: var(--sidebar-header-padding-block) var(--spacing-md);
 	background-color: var(--color-bleu-fond);
+}
+#row_header:has(#header-col-left .auteur) {
+	grid-template-columns: max-content minmax(0, 1fr);
+}
+#row_header:has(#header-col-left .auteur) #header-col-left .photo {
+	justify-self: center;
+	align-self: center;
 }
 #header-col-left {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
+	text-align: left;
+}
+#header-col-left > .header-col-left-content {
+	width: max-content;
+	max-width: 100%;
+	margin-inline: auto;
+	text-align: left;
+}
+#header-col-left .header-col-left-content > * {
+	width: 100%;
 }
 .popup_consignes #header-col-left {
 	border-bottom: 3px solid var(--color-bleu-fond);
@@ -1612,14 +1629,9 @@ coller juste après le texte. */
 	justify-self: center;
 }
 
-#row_header.header-reponse-grid #header-col-left .titre {
+#row_header.header-reponse-grid #header-col-left .header-col-left-content {
 	grid-column: 1;
-	grid-row: 2;
-}
-
-#row_header.header-reponse-grid #header-col-left .date {
-	grid-column: 1;
-	grid-row: 3;
+	grid-row: 2 / span 2;
 }
 
 #row_header.header-reponse-grid #header-col-left .titre,
@@ -1627,8 +1639,7 @@ coller juste après le texte. */
 	line-height: 1.2;
 }
 
-/* Colonne en min-content (largeur de la date) : un nom d'école long est
-limité à 2 lignes, avec points de suspension. */
+/* Un nom d'école long est limité à 2 lignes, avec points de suspension. */
 #row_header.header-reponse-grid #header-col-left .titre {
 	display: -webkit-box;
 	-webkit-box-orient: vertical;
@@ -1649,18 +1660,13 @@ limité à 2 lignes, avec points de suspension. */
 	justify-self: center;
 }
 
-#row_header.header-sidebar-grid #header-col-left > :not(.photo):not(.date) {
+#row_header.header-sidebar-grid #header-col-left .header-col-left-content {
 	grid-column: 1;
-	grid-row: 2;
-}
-
-#row_header.header-sidebar-grid #header-col-left .date {
-	grid-column: 1;
-	grid-row: 3;
+	grid-row: 2 / span 2;
 }
 
 #row_header.header-blog-grid > #header-col-left {
-	align-items: flex-start;
+	align-items: center;
 }
 
 #row_header.header-blog-grid > #header-col-left .photo {

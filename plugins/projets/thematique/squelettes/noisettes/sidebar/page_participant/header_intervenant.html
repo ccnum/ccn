@@ -12,7 +12,9 @@ la rubrique projet (id_rubrique), comme avant. ]
             <div class="photo">
                 <img src="[(#ID_AUTEUR|thematique_image_auteur_ou_classe{''})]" alt="[(#GET{nom_auteur}|attribut_html)]" />
             </div>
-            <div class="auteur">#GET{nom_auteur}</div>
+            <div class="header-col-left-content">
+                <div class="auteur">#GET{nom_auteur}</div>
+            </div>
         </div>
         </BOUCLE_auteur_fiche>
         <INCLURE{fond=noisettes/sidebar/inc/header_gauche_photo_auteur, id_rubrique} />
