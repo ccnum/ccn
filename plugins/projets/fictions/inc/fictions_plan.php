@@ -20,6 +20,7 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 
 include_spip('inc/fictions_participants');
 include_spip('inc/fictions_histoires');
+include_spip('inc/fictions_finalisation');
 
 /**
  * Calcule la rotation.
@@ -379,5 +380,10 @@ function fictions_associations_donnees(int $annee): array {
 		'anomalies' => $anomalies,
 		'verrouille' => fictions_plan_verrouille($annee),
 		'annee_sans_rubrique' => !$id_annee,
+		// État de la bascule en lecture (cf inc/fictions_finalisation.php), seulement
+		// pour une année encore en écriture avec une date de finalisation.
+		'finalisation_etat' => $config['finalisation'] && fictions_annee_en_ecriture($id_annee)
+			? fictions_finalisation_etat($id_annee)
+			: [],
 	];
 }

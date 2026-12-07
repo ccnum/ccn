@@ -559,6 +559,36 @@ div.texte-presentation {
 
 
 /* -------------------- */
+/* CALENDRIER D'ÉCRITURE (inclure/calendrier-ecriture.html) */
+/* -------------------- */
+
+.calendrier-ecriture {
+	margin: 20px 20px 0px 100px;
+	padding-left: 15px;
+	border-left: 5px #ff6b6b solid;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+}
+
+.content-left-small .calendrier-ecriture {
+	margin: 20px 10px 0px 0px;
+}
+
+.calendrier-ecriture-titre {
+	margin: 0 0 5px 0;
+	font-size: 16px;
+}
+
+.calendrier-ecriture-phase {
+	margin: 0 0 5px 0;
+}
+
+.calendrier-ecriture-echeances {
+	margin: 0;
+	padding-left: 18px;
+}
+
+/* -------------------- */
 /* COUNTDOWN */
 /* -------------------- */
 

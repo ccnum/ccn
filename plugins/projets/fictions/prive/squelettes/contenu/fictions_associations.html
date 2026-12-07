@@ -43,6 +43,25 @@ pour modifier un participant). ]
 <h2><:fictions:associations_calendrier:></h2>
 <p><:fictions:associations_phase:> <strong>[(#GET{cle_phase}|_T)]</strong></p>
 #FORMULAIRE_FICTIONS_CALENDRIER{#GET{annee}}
+[(#REM) Bascule en lecture à la date de finalisation (genie/fictions_finalisation.php) :
+ce qui manque à chaque histoire pour la vue lecture, tant que l'année est en écriture. ]
+#SET{finalisation_etat, #GET{d}|table_valeur{finalisation_etat}}
+#SET{finalisation, #GET{d}|table_valeur{finalisation}|affdate}
+<BOUCLE_finalisation(CONDITION){si #GET{finalisation_etat}}>
+<B_manques>
+<div class="notice">
+	<p><:fictions:finalisation_manques{date=#GET{finalisation}}:></p>
+	<ul>
+	<BOUCLE_manques(DATA){source table, #GET{finalisation_etat}|table_valeur{manques}}>
+		<li>#VALEUR{titre}[(#VALEUR{couverture}|non) — <:fictions:finalisation_sans_couverture:>][(#VALEUR{pdf}|non) — <:fictions:finalisation_sans_pdf:>]</li>
+	</BOUCLE_manques>
+	</ul>
+</div>
+</B_manques>
+	[(#GET{finalisation_etat}|table_valeur{histoires}|oui)<p><:fictions:finalisation_prete{date=#GET{finalisation}}:></p>]
+	[(#GET{finalisation_etat}|table_valeur{histoires}|non)<div class="notice"><p><:fictions:finalisation_sans_histoire{date=#GET{finalisation}}:></p></div>]
+<//B_manques>
+</BOUCLE_finalisation>
 
 [(#REM) ----- Participants ----- ]
 <h2><:fictions:associations_participants:></h2>

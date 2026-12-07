@@ -38,6 +38,7 @@ function fictions_pre_edition($flux) {
 
 function fictions_post_edition($flux) {
 	fictions_post_edition_rubrique_annee($flux);
+	fictions_post_edition_depublication($flux);
 
 	if ($flux['args']['action'] !== 'modifier' || isset($flux['args']['data'])) {
 		return $flux;
@@ -118,6 +119,54 @@ function fictions_post_edition($flux) {
 	autoriser_exception('publierdans', 'rubrique', $id_rubrique, false);
 
 	return $flux;
+}
+
+/**
+ * Marche arrière de la cascade : un chapitre publié repassé en « proposé »
+ * redevient le chapitre en cours, et le chapitre suivant, ouvert par sa
+ * publication, repasse « en attente » (prepa). Sans ça, deux chapitres sont en
+ * prop : le chapitre dépublié n'est plus le dernier de l'histoire et son
+ * participant ne peut plus le réécrire (fictions_ecriture_refus()).
+ * Rien n'est fait si le chapitre suivant est déjà publié : la suite de
+ * l'histoire est écrite, c'est à l'admin de la reprendre à la main.
+ */
+function fictions_post_edition_depublication(array $flux): void {
+	if (
+		($flux['args']['action'] ?? '') !== 'instituer'
+		|| ($flux['args']['table'] ?? '') !== 'spip_articles'
+		|| ($flux['args']['statut_ancien'] ?? '') !== 'publie'
+		|| ($flux['data']['statut'] ?? '') !== 'prop'
+	) {
+		return;
+	}
+	$id_objet = intval($flux['args']['id_objet'] ?? 0);
+	include_spip('inc/fictions_autorisation');
+	if (!$id_objet || !fictions_article_est_chapitre($id_objet)) {
+		return;
+	}
+	$id_rubrique = intval(sql_getfetsel('id_rubrique', 'spip_articles', 'id_article=' . $id_objet));
+	$suivant = sql_fetsel(
+		'id_article, statut',
+		'spip_articles',
+		['id_rubrique=' . $id_rubrique, 'id_article>' . $id_objet, "statut<>'5poubelle'"],
+		'',
+		'id_article',
+		'0,1'
+	);
+	if (!$suivant) {
+		fictions_log_publication($id_objet, 'dépublié (prop) : dernier chapitre de l\'histoire, rien à remettre en attente');
+		return;
+	}
+	if ($suivant['statut'] !== 'prop') {
+		fictions_log_publication($id_objet, "dépublié (prop) : chapitre suivant #{$suivant['id_article']} en {$suivant['statut']}, laissé tel quel", $suivant['statut'] === 'publie');
+		return;
+	}
+	include_spip('action/editer_objet');
+	include_spip('inc/autoriser');
+	autoriser_exception('publierdans', 'rubrique', $id_rubrique);
+	fictions_log_publication($id_objet, "dépublié (prop) : chapitre suivant #{$suivant['id_article']} remis en attente");
+	fictions_changer_statut(intval($suivant['id_article']), 'prepa');
+	autoriser_exception('publierdans', 'rubrique', $id_rubrique, false);
 }
 
 /**
@@ -329,10 +378,12 @@ function fictions_calculer_rubriques($flux) {
 }
 
 /**
- * Tâches de fond : création de la structure de l'année scolaire à la rentrée.
+ * Tâches de fond : création de la structure de l'année scolaire à la rentrée,
+ * passage en lecture à la date de finalisation.
  */
 function fictions_taches_generales_cron($taches_generales) {
 	$taches_generales['fictions_rentree_annee'] = 86400;
+	$taches_generales['fictions_finalisation'] = 86400;
 	return $taches_generales;
 }
 

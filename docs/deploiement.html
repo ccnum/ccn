@@ -108,6 +108,9 @@ docker-compose up</code></pre>
 			<p>Le workflow a besoin du secret <code>MAJ_SPIP_TOKEN</code> : un jeton personnel GitHub (fine-grained, droits <em>Contents</em> et <em>Pull requests</em> en écriture sur le dépôt). Le <code>GITHUB_TOKEN</code> du workflow ne convient pas : une fusion faite avec lui ne déclenche pas le build. Le jeton expire : penser à le renouveler. Une montée de version mineure ou majeure de SPIP reste manuelle.</p>
 		</div>
 
+		<h3 id="dependabot">Dependabot</h3>
+		<p><code>.github/dependabot.yml</code> fait proposer par Dependabot des PR de mise à jour sur <code>dev</code> : dépendances npm de l’outillage CI (<code>package.json</code>, jscpd) chaque semaine (mineures et correctifs regroupés en une PR), actions des workflows chaque mois. Elles arrivent sur <code>main</code> avec le reste de <code>dev</code>. Le core SPIP et l’image de base ont leurs propres workflows (ci-dessus) ; les bibliothèques embarquées dans <code>plugins/spip/</code> ne sont pas suivies. Les PR de <em>sécurité</em> de Dependabot ne suivent pas ce réglage : GitHub les ouvre sur <code>main</code>, la branche par défaut. Pour ne plus les recevoir, désactiver <em>Dependabot security updates</em> (<em>Settings → Code security</em>) en gardant les alertes, et corriger sur <code>dev</code>.</p>
+
 		<h2 id="versions">Gestion des versions</h2>
 		<p>Les versions suivent le format <code>X.Y.Z</code>. À chaque pull request fusionnée dans <code>main</code>, un tag est créé sur GitHub et l’image correspondante est publiée sur Docker Hub.</p>
 		<div class="table-wrap">

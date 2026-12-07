@@ -78,7 +78,7 @@
 ├── petitfablab/
 │   ├── petitfablab_fonctions.php   validation des chapitres, e-mails
 │   └── squelettes/         sommaire, ecriture, lecture, formulaires/, lang/
-├── cadavrexquis/           images, en-tête HTML (tete-html, head-commun) et pages du cœur en 404, communs à fictions et petitfablab
+├── cadavrexquis/           images, en-tête HTML (tete-html, head-commun), pages du cœur en 404 et nettoyage des mots-clés, communs à fictions et petitfablab
 └── api_vimeo/  mesfavoris_ccn/  imports_utilisateurs/  reactions/</code></pre>
 
 		<h2 id="ccn">Socle commun : ccn</h2>
@@ -222,7 +222,7 @@
 					<tr><td><code>post_edition</code></td><td>Enchaînement à l’enregistrement d’un chapitre (publication, masquage du précédent, chapitre suivant ouvert, e-mail) ; structure immédiate d’une rubrique titrée par une année.</td></tr>
 					<tr><td><code>calculer_rubriques</code></td><td>Garde publiée une histoire dont aucun chapitre n’est encore publié (chapitre 1 commun hors de l’histoire), sinon SPIP la dépublierait.</td></tr>
 					<tr><td><code>cioidc_userinfo</code></td><td>Inscription des enseignants à la connexion ENT (voir <a href="fictions.html#fictions-sso">Fictions</a>).</td></tr>
-					<tr><td><code>taches_generales_cron</code></td><td>Structure de l’année à la rentrée (<code>genie/fictions_rentree_annee.php</code>), toutes les 24 h.</td></tr>
+					<tr><td><code>taches_generales_cron</code></td><td>Structure de l’année à la rentrée (<code>genie/fictions_rentree_annee.php</code>) et passage en lecture à la date de finalisation (<code>genie/fictions_finalisation.php</code>), toutes les 24 h.</td></tr>
 					<tr><td><code>autoriser</code></td><td>Charge <code>fictions_autoriser.php</code>.</td></tr>
 				</tbody>
 			</table>

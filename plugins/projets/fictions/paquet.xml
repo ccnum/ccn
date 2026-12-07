@@ -1,10 +1,10 @@
 <paquet
 	prefix="fictions"
 	categorie="squelette"
-	version="1.0.6"
+	version="1.0.7"
 	etat="stable"
 	logo=""
-	schema="1.0.5"
+	schema="1.0.6"
 	documentation="http://www.laclasse.com"
 	compatibilite="[4.3.2;4.*]"
 >

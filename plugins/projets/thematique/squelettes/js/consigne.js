@@ -66,6 +66,7 @@ function Consigne() {
 			let disabled = 'disabled';
 			let iconSpan = '';
 			let coulClasse = '';
+			let idReponse = '';
 			const nomClasse = decodeHtmlEntities(classe.nom);
 			if (this.reponses_id.includes(classe.id)) {
 				disabled = '';
@@ -76,12 +77,13 @@ function Consigne() {
 				// .reponse_puce), au lieu de tout le cercle découpé par
 				// border-radius:50%+overflow:hidden du conteneur.
 				coulClasse = `bgc_classe_${getClassCouleur(index)}`;
+				idReponse = ` data-id-reponse='${Number(this.data.reponse_par_classe[classe.id])}'`;
 				iconSpan = `<span role="img" aria-label="${escHtml(nomClasse)}" style="font-size:100%">${getClassIcon(index)}</span>`;
 			}
 
 			reponses_puces += `
 				<div class='reponse_puce ${disabled} ${coulClasse} tooltip logo'
-					data-tip='${escHtml(nomClasse)}'
+					data-tip='${escHtml(nomClasse)}'${idReponse}
 				>
 					${iconSpan}
 				</div>`;
@@ -152,7 +154,17 @@ function Consigne() {
 
 		this.div_reponse_plus.on('click', () => createReponse(_thisId, _thisIdRubriqueClasse));
 
-		this.div_consigne.on('click', () => callConsigne(_thisId));
+		// La pastille d'une classe ayant répondu ouvre sa réponse plutôt que
+		// la mission : elle est dans le bouton de la card, dont le clic
+		// recevrait sinon l'événement.
+		this.div_consigne.on('click', (event) => {
+			const puce = $(event.target).closest('.reponse_puce[data-id-reponse]');
+			if (puce.length) {
+				callReponse(puce.data('id-reponse'));
+				return;
+			}
+			callConsigne(_thisId);
+		});
 
 		const leftPercent = CCN.projet.nombre_jours_total > 0 ? this.x / CCN.projet.nombre_jours_total * 100 : 0;
 		this.div_base.draggable({

@@ -16,6 +16,29 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 }
 
 /**
+ * Mots-clés du groupe "Fictions v2", cherchés par le code (cf fictions_ajouter_mots_clef()).
+ */
+const FICTIONS_MOTS = [
+	// parent des rubriques d'années ("2025", "2026"...)
+	'rubrique-contenant-annees',
+	// année en cours d'écriture (vue "fabrication" de l'accueil)
+	'année_en_ecriture',
+	// article de présentation (page)
+	'presentation',
+	// article du prologue
+	'prologue',
+	// chapitre 1 commun à toutes les histoires de l'année
+	'chapitre1',
+	// articles de config du footer, recopiés d'une année sur l'autre (cf
+	// fictions_assurer_structure_annee())
+	'footer-blog-auteur',
+	'footer-espace-doc',
+	'footer-forum',
+	// pages liées dans la colonne de droite du footer (Mode d'emploi, Le projet)
+	'footer-page',
+];
+
+/**
  * Hook d'upgrade appelé automatiquement par SPIP à l'activation du plugin puis
  * à chaque changement de schema dans paquet.xml.
  */
@@ -66,6 +89,14 @@ function fictions_upgrade($nom_meta_base_version, $version_cible) {
 		['fictions_supprimer_mot', 'blog_pedagogique'],
 	];
 
+	// Mots-clés sans liaison et inutilisés par le code (reste du site thematique
+	// d'origine : consignes, ressources, trombinoscope...), et groupes vidés.
+	// agora : cherché par le pied de page pour les salles des profs d'avant 2022.
+	$maj['1.0.6'] = [
+		['cadavrexquis_nettoyer_mots', array_merge(FICTIONS_MOTS, ['agora'])],
+	];
+
+	include_spip('inc/cadavrexquis_mots');
 	include_spip('base/upgrade');
 	maj_plugin($nom_meta_base_version, $version_cible, $maj);
 }
@@ -106,26 +137,9 @@ function fictions_vider_tables($nom_meta_base_version) {
  */
 function fictions_ajouter_mots_clef() {
 	$id_groupe = fictions_ajouter_groupe_mots('Fictions v2', 'rubriques,articles');
-
-	// "rubrique-contenant-annees" — parent des rubriques d'années ("2025", "2026"...)
-	fictions_ajouter_mot('rubrique-contenant-annees', $id_groupe);
-	// "année_en_ecriture" — année en cours d'écriture (vue "fabrication" de l'accueil)
-	fictions_ajouter_mot('année_en_ecriture', $id_groupe);
-
-	// Articles
-	// "presentation" — article de présentation (page)
-	fictions_ajouter_mot('presentation', $id_groupe);
-	// "prologue" — article du prologue
-	fictions_ajouter_mot('prologue', $id_groupe);
-	// "chapitre1" — chapitre 1 commun à toutes les histoires de l'année
-	fictions_ajouter_mot('chapitre1', $id_groupe);
-	// "footer-blog-auteur", "footer-espace-doc", "footer-forum" — articles de config du
-	// footer, recopiés d'une année sur l'autre (cf fictions_assurer_structure_annee())
-	fictions_ajouter_mot('footer-blog-auteur', $id_groupe);
-	fictions_ajouter_mot('footer-espace-doc', $id_groupe);
-	fictions_ajouter_mot('footer-forum', $id_groupe);
-	// "footer-page" — pages liées dans la colonne de droite du footer (Mode d'emploi, Le projet)
-	fictions_ajouter_mot('footer-page', $id_groupe);
+	foreach (FICTIONS_MOTS as $titre) {
+		fictions_ajouter_mot($titre, $id_groupe);
+	}
 }
 
 /**
