@@ -222,15 +222,17 @@ function fictions_ecriture_refus(int $id_article, ?array $qui = null): string {
 }
 
 /**
- * L'auteur peut-il modifier le script (champ texte) et les documents d'un
- * chapitre déjà publié : chapitre d'une histoire ou chapitre 1 commun de
+ * L'auteur peut-il modifier le titre, le script (champ texte) et les documents
+ * d'un chapitre déjà publié : chapitre d'une histoire ou chapitre 1 commun de
  * l'année, auteur lié à l'article, période d'écriture de l'année ouverte.
  *
  * Le texte du chapitre (descriptif) reste verrouillé une fois publié
  * (autoriser_article_modifier) ; le script, lui, accompagne le chapitre
  * suivant (inclure/chapitre-visible.html) et son auteur doit pouvoir le
- * compléter. Sans cette règle, seul un admin le pouvait : le chapitre 1
- * commun, publié par un admin, n'était même pas modifiable par l'écrivain.
+ * compléter. Le titre aussi : les participants publient souvent le texte
+ * avant de penser à le titrer. Sans cette règle, seul un admin le pouvait :
+ * le chapitre 1 commun, publié par un admin, n'était même pas modifiable par
+ * l'écrivain.
  */
 function fictions_script_droits(int $id_article, ?array $qui = null): bool {
 	[$id_auteur] = fictions_droits_qui($qui);
