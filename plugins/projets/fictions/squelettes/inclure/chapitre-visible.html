@@ -7,10 +7,7 @@ RUBRIQUE.HTML > CHAPITRE-VISIBLE.HTML
 	<div class="ecriture-chapitre-picto">
 		<img src="#CHEMIN{img/ecriture/picto-oeil.png}" alt="<:fictions:chapitre_visible:>" width="50" height="50" />
 	</div>
-	<div class="ecriture-chapitre-texte">
-		<div class="ecriture-chapitre-surtitre rose">#SURTITRE</div>
-		<div class="ecriture-chapitre-titre #EDIT{titre}">#TITRE</div>
-	</div>
+	<INCLURE{fond=inclure/chapitre-titre, id_article} />
 	<div class="ecriture-chapitre-auteur">
 		<BOUCLE_auteur_article(AUTEURS){id_article}{0,1}>
 			<div class="ecriture-chapitre-avatar">[(#LOGO_AUTEUR|image_reduire{42,42}|inserer_attribut{alt,#NOM})]</div>

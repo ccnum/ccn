@@ -1,0 +1,14 @@
+[(#REM)
+CHAPITRE-VISIBLE.HTML / CHAPITRE-ECRITURE.HTML > CHAPITRE-TITRE.HTML
+Surtitre et titre d'un chapitre, titre modifiable au crayon : par l'auteur
+du chapitre en cours d'écriture, et par l'auteur d'un chapitre publié
+pendant la période d'écriture (cf fictions_script_droits()).
+
+Paramètre : id_article
+]
+<BOUCLE_titre_chapitre(ARTICLES){id_article}{statut IN publie,prop}>
+	<div class="ecriture-chapitre-texte">
+		<div class="ecriture-chapitre-surtitre rose">#SURTITRE</div>
+		<div class="ecriture-chapitre-titre #EDIT{titre}">#TITRE</div>
+	</div>
+</BOUCLE_titre_chapitre>
