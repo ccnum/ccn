@@ -9,9 +9,14 @@ Paramètres :
                 histoire (classes CSS suffixées -small, pas d'extrait dans
                 l'infobulle)
 
-Les règles d'autorisation pour déterminer si un chapitre appartient
-à l'utilisateur connecté sont centralisées dans
-inc/fictions_autorisation.php.
+État d'une case (classes CSS, légende : sommaire-legende.html) :
+  publie   chapitre publié (et chapitre 1 commun)
+  en-cours chapitre à écrire (prop), avec le pion du participant : son animal
+           (fictions_animal_chapitre), la photo du compte pour l'écrivain
+  a-venir  chapitre pas encore ouvert (prepa) : ni lien ni infobulle
+  moi      en plus, si le chapitre est lié à l'utilisateur connecté
+           (EST_AUTEUR_DROITS) : le plan validé lie aussi les chapitres à venir
+Chaque colonne se termine par la case « Édition de la nouvelle » (repère seul).
 
 CACHE{0} : la grille dépend de l'auteur connecté (EST_AUTEUR_DROITS lit la
 session) — sans ça, la grille calculée pour le premier visiteur était servie
@@ -22,7 +27,6 @@ session) — sans ça, la grille calculée pour le premier visiteur était servi
 #SET{small, #ENV{taille}|=={small}}
 #SET{suffixe, #GET{small}|?{-small,''}}
 #SET{spacer, #GET{small}|?{liste-link-spacer-3,liste-link-spacer-5}}
-#SET{last, #GET{small}|?{last-small,last}}
 
 #SET{id_annee, #ENV{id_rubrique}}
 <BOUCLE_annee(RUBRIQUES){titre==#EVAL{_ANNEE_SCOLAIRE}}{tout}{0,1}>
@@ -40,17 +44,31 @@ session) — sans ça, la grille calculée pour le premier visiteur était servi
 		<BOUCLE_chapitre1(ARTICLES){id_article=#GET{id_chapitre1}}>
 			<div class="liste-link#GET{suffixe}">
 				<INCLURE{fond=inclure/liste-cadavres-infobulle, id_article, numero=#GET{i}, small=#GET{small}} />
-				<a href="#_rubriques_toutes:URL_RUBRIQUE" class="liste-link-single verrouille"><span class="visuellement-cache"><:fictions:histoire:> #GET{i} : #TITRE</span></a>
+				<a href="#_rubriques_toutes:URL_RUBRIQUE" class="liste-link-single publie[ (#ID_ARTICLE|EST_AUTEUR_DROITS|?{moi,''})]"><span class="visuellement-cache"><:fictions:histoire:> #GET{i} : #TITRE</span></a>
 			</div>
 			<div class="#GET{spacer}"></div>
 		</BOUCLE_chapitre1>
-		<BOUCLE_articles_tous(ARTICLES){id_rubrique}{statut IN publie,prop}{par id_article}>
+		<BOUCLE_articles_tous(ARTICLES){id_rubrique}{statut IN publie,prop,prepa}{par id_article}>
+			#SET{etat, a-venir}
+			[(#STATUT|=={prop}|oui)#SET{etat, en-cours}]
+			[(#STATUT|=={publie}|oui)#SET{etat, publie}]
+			#SET{moi, #ID_ARTICLE|EST_AUTEUR_DROITS|?{moi,''}}
 			<div class="liste-link#GET{suffixe}">
 				<INCLURE{fond=inclure/liste-cadavres-infobulle, id_article, numero=#GET{i}, small=#GET{small}} />
-				<a href="#_articles_tous:URL_RUBRIQUE" class="liste-link-single [(#ID_ARTICLE|EST_AUTEUR_DROITS|?{'auteur','verrouille'})] [(#_articles_tous:COMPTEUR_BOUCLE|=={#_articles_tous:TOTAL_BOUCLE}|?{#GET{last},''})]"><span class="visuellement-cache"><:fictions:histoire:> #GET{i} : #TITRE</span></a>
+				[(#GET{etat}|=={a-venir}|oui)<span class="liste-link-single a-venir[ (#GET{moi})]"><span class="visuellement-cache"><:fictions:histoire:> #GET{i} : <:fictions:legende_chapitre_a_venir:></span></span>]
+				[(#GET{etat}|=={a-venir}|non)<a href="#_articles_tous:URL_RUBRIQUE" class="liste-link-single #GET{etat}[ (#GET{moi})]"><span class="visuellement-cache"><:fictions:histoire:> #GET{i} : #TITRE[(#GET{etat}|=={en-cours}|oui) (<:fictions:legende_chapitre_en_cours:>)]</span></a>]
+				[(#REM) Pion : animal du participant, photo du compte pour l'écrivain ]
+				#SET{animal, ''}
+				[(#GET{etat}|=={en-cours}|oui)#SET{animal, #ID_ARTICLE|fictions_animal_chapitre}]
+				[(#GET{animal}|oui)<span class="liste-pion" aria-hidden="true">#GET{animal}</span>]
+				<BOUCLE_pion(AUTEURS){id_article}{tout}{0,1}{si #GET{etat}|=={en-cours}}{si #GET{animal}|non}>
+				<span class="liste-pion" aria-hidden="true">[(#LOGO_AUTEUR|image_reduire{62,62}|inserer_attribut{alt,''}|sinon{✍️})]</span>
+				</BOUCLE_pion>
 			</div>
 			<div class="#GET{spacer}"></div>
 		</BOUCLE_articles_tous>
+		<div class="liste-link#GET{suffixe}"><span class="liste-link-single edition" aria-hidden="true"></span></div>
+		<div class="#GET{spacer}"></div>
 		<!-- FIN LISTE CADAVRES -->
 	</div>
 </BOUCLE_rubriques_toutes>

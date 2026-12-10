@@ -301,6 +301,28 @@ function fictions_noms_classes_auteur($id_auteur, $annee): string {
 }
 
 /**
+ * Animal (emoji, cf ccn_animal()) du participant affecté à un chapitre, pion de la
+ * grille des histoires. Tiré du numéro du participant dans la config de l'année,
+ * fixe pour toute l'année. '' pour l'écrivain (il garde sa photo, comme les
+ * intervenants de thematique) ou un chapitre sans participant. Filtre :
+ * #SET{animal, #ID_ARTICLE|fictions_animal_chapitre}
+ */
+function fictions_animal_chapitre($id_article): string {
+	include_spip('inc/fictions_plan');
+	include_spip('inc/ccn_animaux');
+	$id_participant = fictions_participant_chapitre(intval($id_article));
+	if (!$id_participant) {
+		return '';
+	}
+	$id_rubrique = (int) sql_getfetsel('id_rubrique', 'spip_articles', 'id_article=' . intval($id_article));
+	$participant = fictions_participants(fictions_annee_histoire($id_rubrique), false)[$id_participant] ?? null;
+	if (!$participant || $participant['type'] === 'ecrivain') {
+		return '';
+	}
+	return ccn_animal($id_participant);
+}
+
+/**
  * Nom du participant (classe ou écrivain) affecté à un chapitre, '' si aucun : c'est
  * lui, et non le compte SPIP, qui apparaît sur le site. Filtre :
  * [(#ID_ARTICLE|fictions_nom_participant_chapitre|sinon{#NOM})]

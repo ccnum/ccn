@@ -17,14 +17,14 @@
 				<div class="content">
 					<div class="content-left-small">
 						<INCLURE{fond=inclure/titre-site} />
-						<div id="image-presentation">[(#LOGO_ARTICLE|image_reduire{100})]</div>
+						<div id="image-presentation">[(#LOGO_ARTICLE|image_passe_partout{280,280})]</div>
 						<div id="texte-presentation" class="#EDIT{texte}">
 							[(#TEXTE)]
 						</div>
 					</div>
 					<div class="content-right-large">
 						<div class="texte-presentation" style="position: relative; margin: 60px 20px 0px 100px ;">
-							[<div class="#EDIT{descriptif}" style="border-left: 5px #ff6b6b solid; padding-left: 15px; padding-right: 5px;">
+							[<div class="presentation-descriptif #EDIT{descriptif}">
 							(#DESCRIPTIF)
 							</div>]
 						</div>
@@ -60,6 +60,10 @@
 							]
 							[(#ENV{mode}|oui)<INCLURE{fond=inclure/liste-cadavres-auteur,id_rubrique=#GET{id_rubrique},ajax} />]
 						</div>
+						[(#REM) Légende de la grille, seulement quand elle est affichée (mode fabrication) ]
+						#SET{grille_fabrication, #GET{mode_affichage}|=={fabrication}}
+						[(#ENV{mode}|oui)#SET{grille_fabrication, oui}]
+						[(#GET{grille_fabrication}|oui)<INCLURE{fond=sommaire-legende} />]
 					</div>
 				</div>
 			</div>

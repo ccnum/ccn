@@ -31,7 +31,13 @@ $(document).ready(function() {
 function afficher_tooltip_liste(el, decalage_gauche) {
     var $el = $(el);
     var $tooltip = $('#liste-tooltip');
-    $tooltip.removeClass('en-bas').show().html($el.find('.liste-tooltip-content').html());
+    var $contenu = $el.find('.liste-tooltip-content');
+    // Chapitre à venir, case d'édition : pas d'infobulle
+    if (!$contenu.length) {
+        $tooltip.hide();
+        return;
+    }
+    $tooltip.removeClass('en-bas').show().html($contenu.html());
     var hauteur = $tooltip.find('.liste-tooltip-inner').outerHeight();
     var hauteur_bulle = $tooltip.find('.liste-tooltip-bulle').outerHeight() || 0;
     $tooltip.height(hauteur + hauteur_bulle);

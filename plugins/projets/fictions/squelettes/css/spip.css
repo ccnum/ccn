@@ -1,6 +1,31 @@
 @charset "UTF-8";
 
 /*
+ * Couleurs et police du thème (maquettes des CCN) : bleu CCN du logo, lavande,
+ * jaune du bouton de connexion. Poppins est auto-hébergée (font/poppins), comme
+ * dans thematique : pas de police chargée depuis un service tiers.
+ */
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 300; font-display: swap; src: url(../font/poppins/poppins-300.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 300; font-display: swap; src: url(../font/poppins/poppins-300italic.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(../font/poppins/poppins-500.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 500; font-display: swap; src: url(../font/poppins/poppins-500italic.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(../font/poppins/poppins-600.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 600; font-display: swap; src: url(../font/poppins/poppins-600italic.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(../font/poppins/poppins-700.woff2) format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 700; font-display: swap; src: url(../font/poppins/poppins-700italic.woff2) format('woff2'); }
+
+:root {
+	--fictions-accent: #4d54ff;
+	--fictions-accent-fonce: #3a40d9;
+	--fictions-accent-moyen: #7c81ff;
+	--fictions-accent-moyen-survol: #9a9eff;
+	--fictions-accent-clair: #dee0ff;
+	--fictions-texte: #1e2055;
+	--fictions-jaune: #f7d046;
+	--fictions-police: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
+/*
 ------------------
 @1. HTML5 CSS RESET
 ------------------
@@ -179,7 +204,7 @@ select {
 	background: #fff;
 	color: #000;
 	padding: 8px 16px;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 14px;
 	text-decoration: underline;
 }
@@ -275,7 +300,7 @@ body.mobile {
 	-webkit-overflow-scrolling: touch;
 	width: 968px;
 	scrollbar-width: thin;
-	scrollbar-color: #ff6b6b transparent;
+	scrollbar-color: var(--fictions-accent) transparent;
 }
 
 /* Le "livre" a une largeur fixe (art directed, images de fond en px) :
@@ -289,7 +314,7 @@ body.mobile {
 }
 .global-content::-webkit-scrollbar { width: 6px; }
 .global-content::-webkit-scrollbar-track { background: transparent; }
-.global-content::-webkit-scrollbar-thumb { background-color: #ff6b6b; border-radius: 3px; }
+.global-content::-webkit-scrollbar-thumb { background-color: var(--fictions-accent); border-radius: 3px; }
 
 .content {
 	width: 960px;
@@ -320,7 +345,7 @@ body.mobile {
 }
 
 .rose {
-	color: #ff6b6b;
+	color: var(--fictions-accent);
 }
 
 .bleu {
@@ -445,12 +470,12 @@ body.mobile {
 	font-size: 11px;
 	position: absolute;
 	top: 20px;
-	background-color: #ff6b6b;
+	background-color: var(--fictions-jaune);
 	right: 50%;
 	margin-right: -450px;
 	z-index: 100;
 	border-radius: 0 0 4px 4px;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 }
 
 #bouton-connexion-texte {
@@ -462,11 +487,12 @@ body.mobile {
 }
 
 #bouton-connexion-texte a {
-	color: #FFF;
+	color: var(--fictions-texte);
+	font-weight: 500;
 }
 
 #bouton-connexion-texte a:hover {
-	color: #000;
+	text-decoration: underline;
 }
 
 
@@ -511,35 +537,67 @@ body.mobile {
 #titre_site {
 	width: 100%;
 	float: left;
-	font-family: Arial, Helvetica, sans-serif;
-	font-size: 22px;
+	font-family: var(--fictions-police);
+	/* tient dans les 220px de .content-left-small (24px débordait sur la reliure) */
+	font-size: 20px;
+	white-space: nowrap;
 	margin: 50px 0px 0px 0px;
 }
 
 #titre_site a {
-	color: #556270;
+	color: var(--fictions-accent);
+	text-decoration: none;
 }
 
-#titre_site a:hover {
-	color: #ff6b6b;
+#titre_site a strong {
+	font-weight: 700;
+}
+
+#titre_site a:hover,
+#titre_site a:focus-visible {
+	text-decoration: underline;
+}
+
+#titre_site .titre-site-ccn {
+	display: block;
+	clear: both;
+	margin-top: 6px;
+}
+
+#titre_site .titre-site-ccn img {
+	display: block;
+	width: 150px;
+	height: auto;
 }
 
 #texte-presentation {
 	width: 100%;
 	float: left;
-	font-size: 12px;
-	line-height: 17px;
-	font-family: Arial, Helvetica, sans-serif;
+	color: var(--fictions-texte);
+	font-size: 14px;
+	line-height: 22px;
+	font-family: var(--fictions-police);
 	margin: 10px 0px 0px 0px;
 }
 
 #image-presentation {
 	float: left;
 	clear: both;
-	margin: 20px 0px 10px 0px;
-	background-color: #FF6B6B;
-	padding: 5px;
-	border-radius: 5px;
+	margin: 30px 0px 10px 30px;
+	background-color: var(--fictions-accent-clair);
+	border-radius: 50%;
+	overflow: hidden;
+}
+
+#image-presentation:empty {
+	display: none;
+}
+
+#image-presentation img {
+	display: block;
+	width: 140px;
+	height: 140px;
+	object-fit: cover;
 }
 
 #texte-presentation p,
@@ -548,8 +606,10 @@ body.mobile {
 }
 
 .texte-presentation {
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
+	color: var(--fictions-texte);
 	font-size: 15px;
+	line-height: 1.6;
 }
 
 div.texte-presentation {
@@ -562,11 +622,18 @@ div.texte-presentation {
 /* CALENDRIER D'ÉCRITURE (inclure/calendrier-ecriture.html) */
 /* -------------------- */
 
+/* Texte de présentation de l'année (sommaire.html) */
+.presentation-descriptif {
+	border-left: 5px var(--grille-en-cours) solid;
+	padding-left: 15px;
+	padding-right: 5px;
+}
+
 .calendrier-ecriture {
 	margin: 20px 20px 0px 100px;
 	padding-left: 15px;
-	border-left: 5px #ff6b6b solid;
-	font-family: Arial, Helvetica, sans-serif;
+	border-left: 5px var(--grille-en-cours) solid;
+	font-family: var(--fictions-police);
 	font-size: 14px;
 }
 
@@ -596,7 +663,7 @@ div.texte-presentation {
 	color: #000;
 	height: 140px;
 	clear: both;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 12px;
 }
 
@@ -652,17 +719,32 @@ li#m0 {
 	margin: 30px 0px 0px 80px;
 }
 
+/*
+ * Couleurs des cases de la grille des histoires : deux couleurs principales
+ * (chapitre en cours, mes chapitres), les autres en sont des teintes claires.
+ * --grille-en-cours sert aussi aux barres du texte de présentation et du
+ * calendrier d'écriture, d'où sa déclaration sur :root.
+ */
+:root {
+	--grille-en-cours: var(--fictions-accent);
+	--grille-publie: #dee0ff;
+	--grille-a-venir-bord: #c5c8f5;
+	--grille-moi: #2da44e;
+	--grille-moi-clair: #d3f2dc;
+}
+
 .liste-colonnes {
 	float: left;
 	width: 50px;
 }
 
 .liste-title {
-	color: #556270;
+	color: var(--grille-en-cours);
 	font-size: 15px;
+	font-weight: bold;
 	margin: 0px 0px 10px 0px;
 	float: left;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 }
 
 .liste-link {
@@ -670,64 +752,74 @@ li#m0 {
 	position: relative;
 }
 
-.liste-link a {
+.liste-link-single {
+	display: block;
+	box-sizing: border-box;
 	width: 45px;
 	height: 45px;
 	float: left;
 	position: relative;
-	border-radius: 2px 2px 2px 2px;
-	float: left;
+	border-radius: 4px;
 }
 
-.liste-link-medium {
-	float: left;
+/* Publié */
+.liste-link-single.publie {
+	background-color: var(--grille-publie);
 }
 
-.liste-link-medium a {
-	width: 25px;
-	height: 25px;
-	float: left;
-	border-radius: 2px 2px 2px 2px;
-	float: left;
-	position: relative;
+/* En cours de rédaction, avec par-dessus le pion (.liste-pion) du participant qui l'écrit */
+.liste-link-single.en-cours {
+	background-color: var(--grille-en-cours);
 }
 
-a.verrouille {
-	background-color: #dde0e2;
+/* À venir : case blanche à bordure pointillée */
+.liste-link-single.a-venir,
+.liste-link-single.edition {
+	border: 1px dashed var(--grille-a-venir-bord);
+	background-color: #fff;
 }
 
-a.verrouille.last {
-	background-color: #556270;
+/* Mes chapitres : mêmes états, dans la couleur "moi" */
+.liste-link-single.publie.moi {
+	background-color: var(--grille-moi-clair);
 }
 
-a.auteur {
-	background-color: #ffc4c4;
+.liste-link-single.en-cours.moi {
+	background-color: var(--grille-moi);
 }
 
-a.auteur.last {
-	background-color: #ff6b6b;
-	background-image: url(../img/global/liste-crayon.png);
-	background-repeat: no-repeat;
-	background-position: center;
+.liste-link-single.a-venir.moi {
+	border-color: var(--grille-moi);
 }
 
-a.auteur.last-medium {
-	background-color: #ff6b6b;
-	background-image: url(../img/global/liste-crayon-medium.png);
-	background-repeat: no-repeat;
-	background-position: center;
+/* Édition de la nouvelle : dernière case de chaque colonne */
+.liste-link-single.edition::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url(../img/global/liste-edition.svg) no-repeat center / 70%;
 }
 
-a.webmestre.last {
-	background-image: url(../img/global/liste-crayon.png);
-	background-repeat: no-repeat;
-	background-position: center;
+.liste-pion {
+	position: absolute;
+	pointer-events: none;
+	top: 50%;
+	left: 50%;
+	width: 31px;
+	height: 31px;
+	margin: -15.5px 0 0 -15.5px;
+	border-radius: 50%;
+	background-color: #fff;
+	overflow: hidden;
+	text-align: center;
+	font-size: 18px;
+	line-height: 31px;
 }
 
-a.webmestre.last-small {
-	background-image: url(../img/global/liste-crayon-small.png);
-	background-repeat: no-repeat;
-	background-position: center;
+.liste-pion img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
 
 .liste-link-spacer-5 {
@@ -745,7 +837,7 @@ a.webmestre.last-small {
 	top: 0px;
 	bottom: 0px;
 	display: none;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	color: #FFF;
 	text-align: left;
 }
@@ -824,22 +916,40 @@ a.webmestre.last-small {
 /* LEGENDE CADAVRE */
 /* -------------------- */
 
+/* Deux colonnes, comme la maquette : états d'un chapitre, puis mes chapitres et édition */
 #legende-cadavre {
 	float: left;
-	font-family: Arial, Helvetica, sans-serif;
+	clear: both;
+	display: grid;
+	grid-template-rows: repeat(3, auto);
+	grid-auto-flow: column;
+	column-gap: 40px;
+	font-family: var(--fictions-police);
 	margin: 40px 0px 0px 80px;
 }
 
 .legende-cadavre-single {
-	float: left;
-	clear: both;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	margin-bottom: 8px;
+}
+
+.legende-cadavre-single .liste-link-single {
+	width: 25px;
+	height: 25px;
+}
+
+.legende-cadavre-single .liste-pion {
+	width: 17px;
+	height: 17px;
+	margin: -8.5px 0 0 -8.5px;
+	font-size: 10px;
+	line-height: 17px;
 }
 
 .legende-cadavre-texte {
-	float: left;
-	font-style: italic;
-	float: left;
-	margin: 5px 0px 0px 10px;
+	margin-left: 5px;
 	font-size: 13px;
 }
 
@@ -853,11 +963,12 @@ a.webmestre.last-small {
 }
 
 .liste-title-small {
-	color: #556270;
+	color: var(--grille-en-cours);
 	font-size: 11px;
+	font-weight: bold;
 	margin: 0px 0px 2px 0px;
 	float: left;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 }
 
 .liste-link-small {
@@ -865,24 +976,18 @@ a.webmestre.last-small {
 	position: relative;
 }
 
-.liste-link-small a {
-	position: relative;
+.liste-link-small .liste-link-single {
 	width: 18px;
 	height: 18px;
-	float: left;
-	border-radius: 2px 2px 2px 2px;
-	float: left;
+	border-radius: 2px;
 }
 
-a.auteur.last-small {
-	background-color: #ff6b6b;
-	background-image: url(../img/global/liste-crayon-small.png);
-	background-repeat: no-repeat;
-	background-position: center;
-}
-
-a.verrouille.last-small {
-	background-color: #556270;
+.liste-link-small .liste-pion {
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+	font-size: 9px;
+	line-height: 14px;
 }
 
 .liste-link-spacer-3 {
@@ -922,7 +1027,7 @@ a.verrouille.last-small {
 .ecriture-chapitre-surtitre {
 	font-size: 13px;
 	font-weight: bold;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	text-transform: uppercase;
 }
 
@@ -944,7 +1049,7 @@ a.verrouille.last-small {
 
 .ecriture-chapitre-nom {
 	float: left;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 12px;
 	font-style: italic;
 }
@@ -1018,13 +1123,13 @@ hr {
 .script-ecrivain {
 	margin: 0px 30px 0px 60px;
 	width: 470px;
-	background-color: #ff6b6b;
+	background-color: var(--fictions-accent);
 	border-top-left-radius: 5px;
 	border-top-right-radius: 5px;
 	border-radius: 5px 5px 5px 5px;
 	padding: 25px;
 	color: #FFF;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	float: left;
 	position: relative;
 }
@@ -1045,7 +1150,7 @@ hr {
 
 .script-ecrivain-edit:hover,
 .script-ecrivain-edit:focus-within {
-	background-color: #ff7a7a;
+	background-color: var(--fictions-accent-fonce);
 }
 
 /* Documents + zone d'envoi bigup de la fiche script
@@ -1100,7 +1205,7 @@ hr {
 
 .formulaire_ccn_joindre_document .bigup-btn.btn {
 	background: #FFF;
-	color: #ff6b6b;
+	color: var(--fictions-accent);
 	font-weight: bold;
 }
 
@@ -1120,11 +1225,11 @@ hr {
 .script-college {
 	margin: 0px 30px 0px 60px;
 	width: 470px;
-	background-color: #ff9797;
+	background-color: var(--fictions-accent-moyen);
 	border-radius: 5px 5px 5px 5px;
 	padding: 25px;
 	color: #FFF;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	float: left;
 	position: relative;
 }
@@ -1138,7 +1243,7 @@ hr {
 }
 
 .script-college-edit:hover {
-	background-color: #ffacac;
+	background-color: var(--fictions-accent-moyen-survol);
 }
 
 a.spip_out {
@@ -1196,7 +1301,7 @@ a:hover.spip_out {
 	border-radius: 5px;
 	padding: 23px 18px 23px 25px;
 	color: #FFF;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	float: left;
 	font-size: 12px;
 	background-image: url(../img/ecriture/forum-fond-pastille.png);
@@ -1243,7 +1348,7 @@ a:hover.spip_out {
 	border-radius: 4px 4px 4px 4px;
 	margin-bottom: 5px;
 	padding: 10px 60px 10px 50px;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 12px;
 	position: relative;
 }
@@ -1253,14 +1358,14 @@ a:hover.spip_out {
 }
 
 .ecriture-wip-bloc.strong a {
-	background-color: #ff6b6b;
+	background-color: var(--fictions-accent);
 	background-image: url(../img/global/liste-crayon.png);
 	background-repeat: no-repeat;
 	background-position: 8px 8px;
 }
 
 .ecriture-wip-bloc.light a {
-	background-color: #ffc4c4;
+	background-color: var(--fictions-accent-clair);
 	background-image: url(../img/global/liste-oeil.png);
 	background-repeat: no-repeat;
 	background-position: 12px 16px;
@@ -1275,7 +1380,7 @@ a:hover.spip_out {
 	text-align: center;
 	padding: 8px 0px 0px 0px;
 	color: #FFF;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 14px;
 	font-weight: bold;
 	background-image: url(../img/global/wip-pastille.png);
@@ -1306,7 +1411,7 @@ a:hover.spip_out {
 	margin: 0px 0px 3px 0px;
 	border-radius: 20px 20px 20px;
 	color: #FFF;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 12px;
 	text-align: center;
 	display: block;
@@ -1336,18 +1441,19 @@ a:hover.spip_out {
 	width: 100%;
 	float: left;
 	clear: both;
-	font-family: "Arial Black", Gadget, sans-serif;
+	font-family: var(--fictions-police);
+	font-weight: 700;
 	font-size: 22px;
 	margin: 0px 0px 0px 0px;
 	text-transform: uppercase;
 	line-height: 25px;
-	color: #FF6B6B;
+	color: var(--fictions-accent);
 }
 
 .page-type-texte {
 	float: left;
 	font-size: 12px;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	line-height: 17px;
 	margin-top: 20px;
 }
@@ -1366,7 +1472,7 @@ a:hover.spip_out {
 	overflow: auto;
 	width: 730px;
 	height: 100%;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	color: #FFF;
 	background-color: #AAB0B7;
 	scrollbar-width: thin;
@@ -1381,7 +1487,7 @@ a:hover.spip_out {
 	overflow: auto;
 	width: 730px;
 	height: 100%;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	color: #FFF;
 	background-color: #77818d;
 }
@@ -1396,7 +1502,7 @@ a:hover.spip_out {
 }
 
 .forum-inner-titre {
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 16px;
 	color: #FFF;
 	font-weight: bold;
@@ -1537,7 +1643,7 @@ a:hover.spip_out {
 #forum-no-message {
 	float: left;
 	clear: both;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 16px;
 	color: #FFF;
 	float: left;
@@ -1555,7 +1661,7 @@ a:hover.spip_out {
 	height: 350px;
 	width: 330px;
 	overflow: auto;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 }
 
 #formulaire_login {
@@ -1563,7 +1669,7 @@ a:hover.spip_out {
 }
 
 #formulaire_login legend {
-	color: #ff6b6b;
+	color: var(--fictions-accent);
 	margin: 20px 0px 20px 30px;
 	float: left;
 	width: 180px;
@@ -1665,7 +1771,7 @@ a:hover.spip_out {
 }
 
 #formulaire-logged-title {
-	color: #ff6b6b;
+	color: var(--fictions-accent);
 	font-weight: bold;
 	text-align: left;
 	padding: 20px 0px 0px 30px;
@@ -1708,8 +1814,8 @@ a:hover.spip_out {
 
 .lecture-page h1 {
 	font-size: 13px;
-	color: #ff6b6b;
-	font-family: Arial, Helvetica, sans-serif;
+	color: var(--fictions-accent);
+	font-family: var(--fictions-police);
 	text-transform: uppercase;
 	margin: 0px 0px 0px 20px;
 }
@@ -1766,7 +1872,7 @@ h1.prologue {
 }
 
 #lecture-script {
-	background-color: #ff6b6b;
+	background-color: var(--fictions-accent);
 	width: 100%;
 	height: 100%;
 }
@@ -1774,10 +1880,10 @@ h1.prologue {
 #script-ecrivain-lecture {
 	margin: 0px 0px 0px 0px;
 	width: 470px;
-	background-color: #ff6b6b;
+	background-color: var(--fictions-accent);
 	padding: 25px;
 	color: #FFF;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	float: left;
 	text-align: left;
 }
@@ -1796,10 +1902,10 @@ h1.prologue {
 #script-college-lecture {
 	margin: 0px 0px 20px 0px;
 	width: 470px;
-	background-color: #ff9797;
+	background-color: var(--fictions-accent-moyen);
 	padding: 25px;
 	color: #FFF;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	float: left;
 	position: relative;
 	text-align: left;
@@ -1845,7 +1951,7 @@ h1.prologue {
 
 .lecture-titre-cadavre {
 	float: left;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 12px;
 	line-height: 16px;
 	color: #c1c1c1;
@@ -1891,7 +1997,7 @@ h1.prologue {
 	background-color: #ccc;
 	text-align: center;
 	display: block;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	font-size: 11px;
 	padding: 2px 0px 2px 0px;
 	line-height: 25px;
@@ -1912,7 +2018,7 @@ h1.prologue {
 	left: 0px;
 	background: #556270;
 	height: 40px;
-	font-family: Arial, Helvetica, sans-serif;
+	font-family: var(--fictions-police);
 	z-index: 200;
 }
 
@@ -1940,7 +2046,7 @@ h1.prologue {
 }
 
 #footer-nav a:hover {
-	color: #ff6b6b;
+	color: var(--fictions-accent);
 }
 
 #footer-nav-left {
@@ -1955,7 +2061,7 @@ h1.prologue {
 }
 
 #footer-nav-left a:hover {
-	color: #ff6b6b;
+	color: var(--fictions-accent);
 
 }
 

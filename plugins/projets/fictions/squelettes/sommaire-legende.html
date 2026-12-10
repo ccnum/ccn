@@ -1,24 +1,29 @@
- <!-- LEGENDE -->
+[(#REM)
+SOMMAIRE.HTML > SOMMAIRE-LEGENDE.HTML
+Légende de la grille des histoires (inclure/liste-cadavres-auteur.html) :
+mêmes classes CSS que les cases de la grille.
+]
 <div id="legende-cadavre">
-	
-    <div class="legende-cadavre-single">
-    	<div class="liste-link-medium"><a class="liste-link-single verrouille " aria-hidden="true"></a><div class="liste-link-spacer-5"></div></div>
-    	<div class="legende-cadavre-texte"><:fictions:chapitre_verrouille:></div>
-    </div>
-
-    <div class="legende-cadavre-single">
-    <div class="liste-link-medium"><a class="liste-link-single verrouille last" aria-hidden="true"></a><div class="liste-link-spacer-5"></div></div>
-    <span class="legende-cadavre-texte"><:fictions:chapitre_en_cours_decriture:></span>
-    </div>
-
-    <div class="legende-cadavre-single">
-    <div class="liste-link-medium"><a class="liste-link-single auteur last-medium" aria-hidden="true"></a><div class="liste-link-spacer-5"></div></div>
-    <span class="legende-cadavre-texte"><:fictions:chapitre_a_ecrire:></span>
-    </div>
-
-    <div class="legende-cadavre-single">
-    <div class="liste-link-medium"><a class="liste-link-single auteur" aria-hidden="true"></a><div class="liste-link-spacer-5"></div></div>
-    <span class="legende-cadavre-texte"><:fictions:chapitre_deja_ecrit:></span>
-    </div>
-
+	<div class="legende-cadavre-single">
+		<span class="liste-link-single publie" aria-hidden="true"></span>
+		<span class="legende-cadavre-texte"><:fictions:legende_chapitre_publie:></span>
+	</div>
+	<div class="legende-cadavre-single">
+		<span class="liste-link-single en-cours" aria-hidden="true"><span class="liste-pion">🐝</span></span>
+		<span class="legende-cadavre-texte"><:fictions:legende_chapitre_en_cours:></span>
+	</div>
+	<div class="legende-cadavre-single">
+		<span class="liste-link-single a-venir" aria-hidden="true"></span>
+		<span class="legende-cadavre-texte"><:fictions:legende_chapitre_a_venir:></span>
+	</div>
+	<div class="legende-cadavre-single">
+		<span class="liste-link-single publie moi" aria-hidden="true"></span>
+		<span class="liste-link-single en-cours moi" aria-hidden="true"><span class="liste-pion">🐙</span></span>
+		<span class="liste-link-single a-venir moi" aria-hidden="true"></span>
+		<span class="legende-cadavre-texte"><:fictions:legende_mes_chapitres:></span>
+	</div>
+	<div class="legende-cadavre-single">
+		<span class="liste-link-single edition" aria-hidden="true"></span>
+		<span class="legende-cadavre-texte"><:fictions:legende_edition:></span>
+	</div>
 </div>
