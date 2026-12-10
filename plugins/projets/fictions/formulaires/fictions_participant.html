@@ -9,52 +9,74 @@
 			<div class="editer-groupe">
 				#GENERER_SAISIES{#ENV{_saisies}}
 			</div>
-			[(#REM) Recherche dans la liste des comptes (plusieurs centaines) : filtre les
-			options au fil de la frappe, sans tenir compte des accents ni des majuscules, et
-			sélectionne le compte quand il n'en reste qu'un. Le champ, caché, n'est placé
-			au-dessus de la liste et affiché que par le JavaScript : sans lui, la liste reste
-			utilisable telle quelle. Aucun crochet dans le script : à l’intérieur du bloc
-			conditionnel ENV{editable}, SPIP le prendrait pour la fin du bloc. ]
+			[(#REM) Choix des comptes dans la liste (plusieurs centaines, plusieurs comptes
+			possibles pour une classe) :
+			- un clic coche ou décoche un compte, sans Ctrl, et sans défaire les autres ;
+			- un champ de recherche filtre les options au fil de la frappe, sans tenir compte
+			  des accents ni des majuscules ; les comptes déjà choisis restent affichés ;
+			- la liste des comptes choisis est rappelée sous la liste.
+			Champ et rappel, cachés, ne sont placés et affichés que par le JavaScript : sans
+			lui, la liste reste utilisable telle quelle (Ctrl + clic). Aucun crochet dans le
+			script : à l’intérieur du bloc conditionnel ENV{editable}, SPIP le prendrait pour
+			la fin du bloc. ]
 			<input type="search" class="text" id="fictions_participant_compte_filtre" autocomplete="off" hidden="hidden"
 				placeholder="<:fictions:associations_compte_rechercher:>" aria-label="<:fictions:associations_compte_rechercher:>" />
+			<p class="explication" id="fictions_participant_comptes_choisis" aria-live="polite" hidden="hidden"
+				data-libelle="<:fictions:associations_comptes_choisis:>" data-aucun="<:fictions:associations_comptes_aucun:>"></p>
 			<script>
 			(function () {
 				var filtre = document.getElementById('fictions_participant_compte_filtre'),
-					liste = filtre && filtre.form && filtre.form.elements.namedItem('id_auteur');
+					choisis = document.getElementById('fictions_participant_comptes_choisis'),
+					liste = filtre && filtre.form && filtre.form.querySelector('select.fictions_participant_comptes');
 				if (!liste) {
 					return;
 				}
+				var options = Array.prototype.filter.call(liste.options, function (o) {
+					return o.value !== '';
+				});
 				filtre.setAttribute('aria-controls', liste.id);
 				liste.parentNode.insertBefore(filtre, liste);
+				liste.parentNode.insertBefore(choisis, liste.nextSibling);
 				filtre.hidden = false;
+				choisis.hidden = false;
 				var norme = function (t) {
 					return t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 				};
-				filtre.addEventListener('input', function () {
-					var q = norme(filtre.value.trim()), visibles = 0, unique = null;
-					Array.prototype.forEach.call(liste.options, function (o) {
-						if (!o.value) {
-							return;
-						}
-						var ok = !q || norme(o.textContent).indexOf(q) !== -1;
-						o.hidden = !ok;
-						o.disabled = !ok;
-						if (ok) {
-							visibles++;
-							unique = o;
-						}
+				var rappel = function () {
+					var noms = options.filter(function (o) {
+						return o.selected;
+					}).map(function (o) {
+						return o.textContent.split(' — ').shift();
+					});
+					choisis.textContent = noms.length
+						? choisis.getAttribute('data-libelle') + ' ' + noms.join(', ')
+						: choisis.getAttribute('data-aucun');
+				};
+				var filtrer = function () {
+					var q = norme(filtre.value.trim());
+					options.forEach(function (o) {
+						o.hidden = !(o.selected || !q || norme(o.textContent).indexOf(q) !== -1);
 					});
 					Array.prototype.forEach.call(liste.getElementsByTagName('optgroup'), function (g) {
 						g.hidden = !Array.prototype.some.call(g.children, function (o) {
 							return !o.hidden;
 						});
 					});
-					if (q && visibles === 1) {
-						liste.value = unique.value;
-					} else if (liste.selectedIndex > 0 && liste.options.item(liste.selectedIndex).hidden) {
-						liste.value = '';
+				};
+				liste.addEventListener('mousedown', function (e) {
+					if (e.target.tagName !== 'OPTION' || e.target.disabled) {
+						return;
 					}
+					e.preventDefault();
+					var haut = liste.scrollTop;
+					e.target.selected = !e.target.selected;
+					liste.focus();
+					liste.scrollTop = haut;
+					rappel();
 				});
+				liste.addEventListener('change', rappel);
+				filtre.addEventListener('input', filtrer);
+				rappel();
 			})();
 			</script>
 			<p class="boutons">

@@ -80,7 +80,8 @@ function fictions_plan_anomalies(int $annee, array $plan): array {
 		$anomalies[] = ['code' => 'histoire_en_trop', 'params' => ['id_rubrique' => $id_rubrique]];
 	}
 	foreach ($participants as $id => $participant) {
-		if (!sql_countsel('spip_auteurs', 'id_auteur=' . intval($participant['id_auteur']) . " AND statut<>'5poubelle'")) {
+		$comptes = fictions_participant_comptes($participant);
+		if (!$comptes || fictions_comptes_invalides($comptes)) {
 			$anomalies[] = ['code' => 'compte_invalide', 'params' => ['participant' => $participant['nom']]];
 		}
 	}
@@ -249,7 +250,7 @@ function fictions_plan_valider(int $annee): string {
 
 /**
  * Applique le plan validé aux liens SPIP : chaque chapitre de rotation est lié
- * (spip_auteurs_liens) au compte du participant affecté, que les droits d'écriture
+ * (spip_auteurs_liens) aux comptes du participant affecté, que les droits d'écriture
  * reconnaissent (fictions_auteur_affecte_chapitre(), #AUTORISER{ecrirechapitre}) ;
  * les autres comptes sont retirés des chapitres non encore écrits. Un chapitre écrit
  * garde ses auteurs (historique). Prologue et chapitre 1 commun, hors rotation, ne sont
@@ -271,19 +272,22 @@ function fictions_plan_appliquer(int $annee): array {
 		$chapitres = fictions_chapitres_histoire((int) $id_rubrique);
 		foreach ($affectations as $chapitre => $id_participant) {
 			$id_article = (int) ($chapitres[$chapitre] ?? 0);
-			$id_auteur = $valide ? (int) ($participants[$id_participant]['id_auteur'] ?? 0) : 0;
-			if (!$id_article || ($valide && !$id_auteur)) {
+			$id_auteurs = $valide && isset($participants[$id_participant]) ? fictions_participant_comptes($participants[$id_participant]) : [];
+			if (!$id_article || ($valide && !$id_auteurs)) {
 				continue;
 			}
-			if ($id_auteur && !sql_countsel('spip_auteurs_liens', "objet='article' AND id_objet=$id_article AND id_auteur=$id_auteur")) {
+			$lies = array_map('intval', array_column(
+				sql_allfetsel('id_auteur', 'spip_auteurs_liens', "objet='article' AND id_objet=$id_article"),
+				'id_auteur'
+			));
+			foreach (array_diff($id_auteurs, $lies) as $id_auteur) {
 				objet_associer(['auteur' => $id_auteur], ['article' => $id_article]);
 				$resultat['lies']++;
 			}
 			if (fictions_chapitre_ecrit($id_article)) {
 				continue;
 			}
-			$autres = sql_allfetsel('id_auteur', 'spip_auteurs_liens', "objet='article' AND id_objet=$id_article AND id_auteur<>$id_auteur");
-			foreach (array_column($autres, 'id_auteur') as $id_autre) {
+			foreach (array_diff($lies, $id_auteurs) as $id_autre) {
 				objet_dissocier(['auteur' => (int) $id_autre], ['article' => $id_article]);
 				$resultat['retires']++;
 			}
@@ -324,10 +328,11 @@ function fictions_associations_donnees(int $annee): array {
 	$liste = [];
 	foreach ($participants as $id => $participant) {
 		$id_rubrique = (int) ($etat['attribuees'][$id] ?? 0);
+		$noms_comptes = array_map(fn($id_auteur) => $comptes[$id_auteur] ?? ('#' . $id_auteur), fictions_participant_comptes($participant));
 		$liste[] = $participant + [
 			'id' => $id,
 			'libelle' => fictions_participant_libelle($annee, $participant),
-			'compte' => $comptes[(int) $participant['id_auteur']] ?? ('#' . $participant['id_auteur']),
+			'compte' => implode(', ', $noms_comptes),
 			'histoire' => $id_rubrique,
 			'histoire_titre' => $titres[$id_rubrique] ?? '',
 		];

@@ -12,7 +12,7 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 
 /**
  * Champs du formulaire (plugin saisies). Saisies contrôle aussi, avant verifier(), les
- * champs obligatoires et que type et compte font partie des choix proposés : un POST
+ * champs obligatoires et que type et comptes font partie des choix proposés : un POST
  * forgé ne peut pas associer un visiteur (6forum), qui ne pourrait pas écrire.
  */
 function formulaires_fictions_participant_saisies_dist($annee, $id_participant = 0) {
@@ -68,12 +68,16 @@ function formulaires_fictions_participant_saisies_dist($annee, $id_participant =
 			],
 		],
 		[
-			'saisie' => 'selection',
+			'saisie' => 'selection_multiple',
 			'options' => [
-				'nom' => 'id_auteur',
-				'label' => _T('fictions:associations_compte'),
+				'nom' => 'id_auteurs',
+				'label' => _T('fictions:associations_comptes'),
 				'explication' => _T('fictions:associations_compte_explication'),
 				'obligatoire' => 'oui',
+				'cacher_option_intro' => 'oui',
+				'size' => 12,
+				// Repère du script de recherche (fictions_participant.html)
+				'class' => 'fictions_participant_comptes',
 				'data' => $data_comptes,
 			],
 		],
@@ -107,7 +111,7 @@ function formulaires_fictions_participant_charger_dist($annee, $id_participant =
 	$valeurs = [
 		'nom' => $participant['nom'] ?? '',
 		'type' => $participant['type'] ?? 'classe',
-		'id_auteur' => $participant['id_auteur'] ?? '',
+		'id_auteurs' => $participant ? fictions_participant_comptes($participant) : [],
 		'etablissement' => $participant['etablissement'] ?? '',
 		'annee' => $annee,
 		'_modification' => (bool) $participant,
@@ -131,7 +135,7 @@ function formulaires_fictions_participant_verifier_dist($annee, $id_participant 
 		$annee,
 		(string) _request('type'),
 		(string) _request('nom'),
-		intval(_request('id_auteur')),
+		fictions_participant_comptes_normaliser(_request('id_auteurs')),
 		$id_participant
 	);
 	if (!$code) {
@@ -142,7 +146,7 @@ function formulaires_fictions_participant_verifier_dist($annee, $id_participant 
 		'nom_obligatoire' => 'nom',
 		'participant_doublon' => 'nom',
 		'type_invalide' => 'type',
-		'auteur_invalide' => 'id_auteur',
+		'auteur_invalide' => 'id_auteurs',
 	];
 	$cle = 'fictions:erreur_' . $code;
 	$message = _T($cle);
@@ -159,15 +163,15 @@ function formulaires_fictions_participant_traiter_dist($annee, $id_participant =
 	$id_participant = intval($id_participant);
 	$type = (string) _request('type');
 	$nom = (string) _request('nom');
-	$id_auteur = intval(_request('id_auteur'));
+	$id_auteurs = fictions_participant_comptes_normaliser(_request('id_auteurs'));
 	// Champ masqué pour l'écrivain, qui n'affiche pas de collège
 	$etablissement = $type === 'classe' ? (string) _request('etablissement') : '';
 
 	if ($id_participant) {
-		$code = fictions_participant_modifier($annee, $id_participant, $type, $nom, $id_auteur, $etablissement);
+		$code = fictions_participant_modifier($annee, $id_participant, $type, $nom, $id_auteurs, $etablissement);
 		$ok = 'ok_modifier';
 	} else {
-		$code = fictions_participant_ajouter($annee, $type, $nom, $id_auteur, $etablissement)[1];
+		$code = fictions_participant_ajouter($annee, $type, $nom, $id_auteurs, $etablissement)[1];
 		$ok = 'ok_ajouter';
 	}
 	if ($code) {

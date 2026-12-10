@@ -9,11 +9,13 @@ if (!defined('_ECRIRE_INC_VERSION')) {
  *
  * Un participant est une classe ou l'écrivain : c'est lui, et non le compte SPIP, qui
  * écrit les chapitres et qui apparaît sur le site. Plusieurs classes peuvent partager
- * le même compte enseignant : chacune reste un participant distinct.
+ * le même compte enseignant : chacune reste un participant distinct. Une classe peut
+ * aussi avoir plusieurs comptes (co-enseignants) : chacun peut écrire ses chapitres.
  *
  * Stockage : une meta par année, fictions_annee_<annee>, tableau sérialisé :
  *   lancement, cloture, finalisation : dates Y-m-d (vides = non fixées)
- *   participants : [id_participant => [type, nom, id_auteur, actif, etablissement]]
+ *   participants : [id_participant => [type, nom, id_auteurs, actif, etablissement]]
+ *                  (id_auteur seul avant les comptes multiples, cf fictions_participant_comptes())
  *   etablissements : [id_auteur => collège du compte, noté à sa connexion SSO]
  *   prochain_id  : compteur des identifiants de participants (jamais réutilisés)
  *   histoires    : [id_participant => id_rubrique de son histoire]
@@ -139,7 +141,7 @@ function fictions_phase_ecriture(int $annee, string $jour = ''): string {
 /**
  * Participants de l'année, triés par identifiant (ordre de saisie).
  *
- * @return array<int, array{type: string, nom: string, id_auteur: int, actif: bool, etablissement?: string}>
+ * @return array<int, array{type: string, nom: string, id_auteurs: int[], actif: bool, etablissement?: string}>
  */
 function fictions_participants(int $annee, bool $actifs_seulement = true): array {
 	$participants = fictions_annee_config($annee)['participants'];
@@ -151,18 +153,46 @@ function fictions_participants(int $annee, bool $actifs_seulement = true): array
 }
 
 /**
+ * Comptes SPIP d'un participant, dans l'ordre de saisie. Lit aussi l'ancien format
+ * (un seul compte, clé id_auteur), réécrit au format id_auteurs à la prochaine
+ * modification du participant.
+ *
+ * @return int[]
+ */
+function fictions_participant_comptes(array $participant): array {
+	$ids = $participant['id_auteurs'] ?? [$participant['id_auteur'] ?? 0];
+	return array_values(array_unique(array_filter(array_map('intval', (array) $ids))));
+}
+
+/**
+ * Comptes d'un formulaire : entiers non nuls, sans doublon.
+ *
+ * @return int[]
+ */
+function fictions_participant_comptes_normaliser($id_auteurs): array {
+	return fictions_participant_comptes(['id_auteurs' => $id_auteurs]);
+}
+
+/**
  * Nom d'un participant tel qu'affiché sur le site : pour une classe, son nom suivi de
  * son collège (« 4ème B - Collège Jean Jaurès »), comme le nom des comptes des autres
- * CCN. Le collège est celui saisi sur le participant, à défaut celui du compte
- * enseignant noté à sa dernière connexion SSO. L'écrivain garde son nom seul.
+ * CCN. Le collège est celui saisi sur le participant, à défaut celui du premier de ses
+ * comptes noté à sa dernière connexion SSO. L'écrivain garde son nom seul.
  */
 function fictions_participant_libelle(int $annee, array $participant): string {
 	$nom = (string) ($participant['nom'] ?? '');
 	if (($participant['type'] ?? '') !== 'classe') {
 		return $nom;
 	}
-	$etablissement = trim((string) ($participant['etablissement'] ?? ''))
-		?: (string) (fictions_annee_config($annee)['etablissements'][(int) ($participant['id_auteur'] ?? 0)] ?? '');
+	$etablissement = trim((string) ($participant['etablissement'] ?? ''));
+	if ($etablissement === '') {
+		$etablissements = fictions_annee_config($annee)['etablissements'];
+		foreach (fictions_participant_comptes($participant) as $id_auteur) {
+			if ($etablissement = (string) ($etablissements[$id_auteur] ?? '')) {
+				break;
+			}
+		}
+	}
 	return $etablissement !== '' ? $nom . ' - ' . $etablissement : $nom;
 }
 
@@ -176,14 +206,14 @@ function fictions_participant_nom_normalise(string $nom): string {
  *
  * @return string '' si OK, sinon le code d'erreur
  */
-function fictions_participant_verifier(int $annee, string $type, string $nom, int $id_auteur, int $id_participant = 0): string {
+function fictions_participant_verifier(int $annee, string $type, string $nom, array $id_auteurs, int $id_participant = 0): string {
 	if (!in_array($type, FICTIONS_TYPES_PARTICIPANT, true)) {
 		return 'type_invalide';
 	}
 	if (trim($nom) === '') {
 		return 'nom_obligatoire';
 	}
-	if (!$id_auteur || !sql_countsel('spip_auteurs', 'id_auteur=' . $id_auteur . " AND statut<>'5poubelle'")) {
+	if (!$id_auteurs || fictions_comptes_invalides($id_auteurs)) {
 		return 'auteur_invalide';
 	}
 	// Pas de doublon : deux participants de même nom (casse, accents et ponctuation
@@ -198,16 +228,34 @@ function fictions_participant_verifier(int $annee, string $type, string $nom, in
 }
 
 /**
+ * Comptes absents ou à la poubelle parmi $id_auteurs.
+ *
+ * @param int[] $id_auteurs
+ * @return int[]
+ */
+function fictions_comptes_invalides(array $id_auteurs): array {
+	if (!$id_auteurs) {
+		return [];
+	}
+	$valides = array_map('intval', array_column(
+		sql_allfetsel('id_auteur', 'spip_auteurs', [sql_in('id_auteur', $id_auteurs), "statut<>'5poubelle'"]),
+		'id_auteur'
+	));
+	return array_values(array_diff($id_auteurs, $valides));
+}
+
+/**
  * Ajoute un participant. Refusé une fois le plan d'associations verrouillé :
  * pas de modification silencieuse d'une année déjà démarrée.
  *
  * @return array{0: int, 1: string} [id_participant (0 si refus), code d'erreur]
  */
-function fictions_participant_ajouter(int $annee, string $type, string $nom, int $id_auteur, string $etablissement = ''): array {
+function fictions_participant_ajouter(int $annee, string $type, string $nom, array $id_auteurs, string $etablissement = ''): array {
 	if (fictions_plan_verrouille($annee)) {
 		return [0, 'plan_verrouille'];
 	}
-	$erreur = fictions_participant_verifier($annee, $type, $nom, $id_auteur);
+	$id_auteurs = fictions_participant_comptes_normaliser($id_auteurs);
+	$erreur = fictions_participant_verifier($annee, $type, $nom, $id_auteurs);
 	if ($erreur) {
 		return [0, $erreur];
 	}
@@ -216,40 +264,43 @@ function fictions_participant_ajouter(int $annee, string $type, string $nom, int
 	$config['participants'][$id] = [
 		'type' => $type,
 		'nom' => trim($nom),
-		'id_auteur' => $id_auteur,
+		'id_auteurs' => $id_auteurs,
 		'actif' => true,
 		'etablissement' => trim($etablissement),
 	];
 	$config['prochain_id'] = $id + 1;
 	fictions_annee_config_ecrire($annee, $config);
-	spip_log("fictions associations $annee : participant #$id ajouté ($type, " . trim($nom) . ", auteur #$id_auteur)", 'fictions');
+	spip_log("fictions associations $annee : participant #$id ajouté ($type, " . trim($nom) . ', auteur(s) #' . implode(', #', $id_auteurs) . ')', 'fictions');
 	return [$id, ''];
 }
 
 /**
- * Modifie le nom, le type, le compte ou le collège d'un participant. Le changement de compte
- * (classe qui change d'enseignant) reste possible une fois l'année démarrée :
- * les liens de ses chapitres suivent à la prochaine application du plan.
+ * Modifie le nom, le type, les comptes ou le collège d'un participant. Le changement de
+ * comptes (classe qui change d'enseignant, co-enseignant ajouté ou retiré) reste possible
+ * une fois l'année démarrée : les liens de ses chapitres non écrits suivent aussitôt
+ * (fictions_plan_appliquer()).
  *
  * @return string '' si OK, sinon le code d'erreur
  */
-function fictions_participant_modifier(int $annee, int $id_participant, string $type, string $nom, int $id_auteur, string $etablissement = ''): string {
+function fictions_participant_modifier(int $annee, int $id_participant, string $type, string $nom, array $id_auteurs, string $etablissement = ''): string {
 	$config = fictions_annee_config($annee);
 	if (!isset($config['participants'][$id_participant])) {
 		return 'participant_inconnu';
 	}
-	$erreur = fictions_participant_verifier($annee, $type, $nom, $id_auteur, $id_participant);
+	$id_auteurs = fictions_participant_comptes_normaliser($id_auteurs);
+	$erreur = fictions_participant_verifier($annee, $type, $nom, $id_auteurs, $id_participant);
 	if ($erreur) {
 		return $erreur;
 	}
+	// Ancien format (id_auteur seul) remplacé par la liste des comptes
+	unset($config['participants'][$id_participant]['id_auteur']);
 	$config['participants'][$id_participant] = array_merge(
 		$config['participants'][$id_participant],
-		['type' => $type, 'nom' => trim($nom), 'id_auteur' => $id_auteur, 'etablissement' => trim($etablissement)]
+		['type' => $type, 'nom' => trim($nom), 'id_auteurs' => $id_auteurs, 'etablissement' => trim($etablissement)]
 	);
 	fictions_annee_config_ecrire($annee, $config);
-	spip_log("fictions associations $annee : participant #$id_participant modifié ($type, " . trim($nom) . ", auteur #$id_auteur)", 'fictions');
-	// Classe qui change d'enseignant : ses chapitres non écrits passent au
-	// nouveau compte si le plan est validé
+	spip_log("fictions associations $annee : participant #$id_participant modifié ($type, " . trim($nom) . ', auteur(s) #' . implode(', #', $id_auteurs) . ')', 'fictions');
+	// Comptes changés : les chapitres non écrits suivent si le plan est validé
 	include_spip('inc/fictions_plan');
 	fictions_plan_appliquer($annee);
 	return '';
@@ -276,16 +327,16 @@ function fictions_participant_retirer(int $annee, int $id_participant): string {
 }
 
 /**
- * Participants actifs gérés par un compte SPIP : un enseignant peut gérer
- * plusieurs classes, chacune reste un participant à part entière (sa propre histoire,
- * ses propres affectations de chapitres).
+ * Participants actifs gérés par un compte SPIP (seul ou avec d'autres) : un enseignant
+ * peut gérer plusieurs classes, chacune reste un participant à part entière (sa propre
+ * histoire, ses propres affectations de chapitres).
  *
  * @return array<int, array> [id_participant => participant]
  */
 function fictions_participants_auteur(int $annee, int $id_auteur): array {
 	return array_filter(
 		fictions_participants($annee),
-		fn($participant) => (int) $participant['id_auteur'] === $id_auteur
+		fn($participant) => in_array($id_auteur, fictions_participant_comptes($participant), true)
 	);
 }
 

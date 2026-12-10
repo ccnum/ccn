@@ -446,8 +446,8 @@ function fictions_forum_reserve($id_article, $statut = '', $id_forum = 0): bool 
 }
 
 /**
- * Emails des profs d'une année : comptes des participants actifs (classes,
- * écrivain) et profs inscrits au projet (groupe ENT, cf fictions_cioidc_userinfo),
+ * Emails des profs d'une année : comptes des participants actifs (tous ceux de chaque
+ * classe, écrivain) et profs inscrits au projet (groupe ENT, cf fictions_cioidc_userinfo),
  * rédacteurs ou admins, hors poubelle.
  *
  * @return string[]
@@ -456,8 +456,8 @@ function fictions_emails_profs_annee(int $annee): array {
 	include_spip('inc/fictions_participants');
 	$config = fictions_annee_config($annee);
 	$ids = array_merge(
-		array_column(fictions_participants($annee), 'id_auteur'),
-		array_keys($config['inscrits'])
+		array_keys($config['inscrits']),
+		...array_map('fictions_participant_comptes', array_values(fictions_participants($annee)))
 	);
 	$ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
 	if (!$ids) {
