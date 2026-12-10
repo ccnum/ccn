@@ -15,7 +15,7 @@
 		</div>
 		[(#AUTORISER{modifier, article, #ID_ARTICLE}|oui|et{#TEXTE|non|et{#GET{nb_doc}|=={0}|oui}}|et{#ADMIN|=={-1}|non}|et{#CONST{_ANNEE_SCOLAIRE}|=={#ANNEE_SCOLAIRE_REELLE}}|oui)
 			<div class="sidebar_bubble">
-				<div class="date" id="entete_publication" style="display: block;">
+				<div class="date" style="display: block;">
 					<:thematique:etape2_ajouter_contenu:><br />
 				</div>
 			</div>
@@ -39,7 +39,7 @@
 							<:thematique:contenu_lie:>
 						</a>
 						<span class="texte nettoyeur bloc_classe_iframe">
-							<p style="padding: 15px;" class="#EDIT{url_site}">[<a class="spip_doc_titre" href="[(#GET{url_site}|attribut_url)]">(#GET{url_site}|entites_html)</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]</p>
+							<p class="#EDIT{url_site}">[<a class="spip_doc_titre" href="[(#GET{url_site}|attribut_url)]">(#GET{url_site}|entites_html)</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;]</p>
 							<div class="nettoyeur"></div>
 							<iframe src="[(#GET{url_site}|attribut_url)]" width="100%" height="100%" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
 						</span>
@@ -89,18 +89,14 @@
 				<button class="bouton-lisere rempli"
 						onclick="[(#GET{id_reponse}|>{0}|oui)callModifierArticle( #GET{id_reponse}, 'travail_en_cours' )][(#GET{id_reponse}|=={0}|oui)createReponse( [(#ENV{id_article}|intval)], [(#GET{id_rubrique_classe}|intval)] )]"
 				>
-					<span class="icon icon-publier"
-						style="background-color: var(--color-default);
-								height: 1rem;
-								width: 1rem;"
-					></span>
+					<span class="icon icon-publier icon-repondre"></span>
 					<div><:thematique:repondre:></div>
 				</button>
 			</div>
-			<p style="margin-top: 1rem; overflow-wrap: anywhere;">
+			<p class="aide-reponse aide-reponse-premiere">
 				<strong><:thematique:besoin_dinspi:></strong> <:thematique:regardez_les_reponses:>
 			</p>
-			<p style="overflow-wrap: anywhere;">
+			<p class="aide-reponse">
 				<strong><:thematique:besoin_daide:></strong> <:thematique:nhesitez_pas:>
 			</p>
 		</div>

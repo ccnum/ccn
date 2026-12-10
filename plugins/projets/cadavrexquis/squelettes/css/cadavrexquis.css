@@ -1,3 +1,1053 @@
+@charset "UTF-8";
+
+/*
+ * Socle CSS commun à fictions et petitfablab (plugin cadavrexquis), chargé par
+ * inclure/head-commun.html AVANT le css/spip.css du site, qui complète ou
+ * surcharge ces règles.
+ *
+ * 1. Règles identiques dans les deux sites (reset, mise en page du livre,
+ *    grille, forum, lecture…) : ne les modifier ici que pour les deux sites ;
+ *    une variante propre à un site va dans son spip.css.
+ * 2. Images communes (plus bas) : déclarations url(../img/…) seulement.
+ */
+
+/* ==================================================================== */
+/* 1. RÈGLES COMMUNES                                                   */
+/* ==================================================================== */
+
+html,
+body,
+div,
+span,
+object,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+pre,
+abbr,
+address,
+cite,
+code,
+del,
+dfn,
+em,
+img,
+ins,
+kbd,
+q,
+samp,
+small,
+strong,
+sub,
+sup,
+var,
+b,
+i,
+dl,
+dt,
+dd,
+ol,
+ul,
+li,
+fieldset,
+form,
+label,
+legend,
+table,
+caption,
+tbody,
+tfoot,
+thead,
+tr,
+th,
+td,
+article,
+aside,
+canvas,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section,
+summary,
+time,
+mark,
+audio,
+video {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	font-size: 100%;
+	vertical-align: baseline;
+	background: transparent;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+	display: block;
+}
+
+nav ul {
+	list-style: none;
+}
+
+blockquote,
+q {
+	quotes: none;
+}
+
+blockquote:before,
+blockquote:after,
+q:before,
+q:after {
+	content: '';
+	content: none;
+}
+
+a {
+	margin: 0;
+	padding: 0;
+	font-size: 100%;
+	vertical-align: baseline;
+	background: transparent;
+	text-decoration: none;
+	color: #000;
+}
+
+ins {
+	background-color: #ff9;
+	color: #000;
+	text-decoration: none;
+}
+
+mark {
+	background-color: #ff9;
+	color: #000;
+	font-style: italic;
+	font-weight: bold;
+}
+
+del {
+	text-decoration: line-through;
+}
+
+abbr[title],
+dfn[title] {
+	border-bottom: 1px dotted;
+	cursor: help;
+}
+
+table {
+	border-collapse: collapse;
+	border-spacing: 0;
+}
+
+hr {
+	display: block;
+	height: 1px;
+	border: 0;
+	border-top: 1px solid #CCC;
+	padding: 0;
+	clear: both;
+}
+
+input,
+select {
+	vertical-align: middle;
+}
+
+body.mobile {
+	background-color: white;
+	height: 100%;
+	width: 100%;
+	text-align: center;
+	overflow: auto;
+}
+
+#global-ecriture {
+	margin-left: auto;
+	margin-right: auto;
+	width: 980px;
+	height: 100%;
+	min-height: 100%;
+	text-align: left;
+	background-repeat: no-repeat;
+	background-repeat: repeat-y;
+
+}
+
+#global-spacer {
+	width: 980px;
+	height: 20px;
+	background-color: #556270;
+}
+
+.global-content::-webkit-scrollbar { width: 6px; }
+
+.global-content::-webkit-scrollbar-track { background: transparent; }
+
+.content {
+	width: 960px;
+}
+
+.content-left {
+	width: 420px;
+	float: left;
+	margin: 0px 30px 0px 40px;
+}
+
+.content-right {
+	float: left;
+	width: 420px;
+	margin: 0px 20px 0px 30px;
+}
+
+.content-left-small {
+	width: 220px;
+	float: left;
+	margin: 0px 20px 0px 40px;
+}
+
+.content-right-large {
+	float: left;
+	width: 640px;
+	margin: 0px 20px 0px 0px;
+}
+
+.bleu {
+	color: #556270;
+}
+
+.bleu-opacity {
+	color: #ccd0d4;
+}
+
+.gris {
+	color: #CCC;
+}
+
+.nettoyeur {
+	clear: both;
+}
+
+#book-top-left {
+	position: absolute;
+	top: 20px;
+	left: 50%;
+	margin-left: -490px;
+	z-index: 100;
+}
+
+#book-top-right {
+	position: absolute;
+	top: 20px;
+	left: 50%;
+	margin-left: 476px;
+	z-index: 100;
+}
+
+#book-bottom-left {
+	position: absolute;
+	bottom: 40px;
+	left: 50%;
+	margin-left: -490px;
+	z-index: 100;
+}
+
+#book-bottom-right {
+	position: absolute;
+	bottom: 40px;
+	left: 50%;
+	margin-left: 476px;
+	z-index: 100;
+}
+
+#book-middle-top {
+	position: absolute;
+	width: 300px;
+	left: 50%;
+	top: 20px;
+	margin-left: -150px;
+	z-index: 20;
+}
+
+#book-middle-top-ecriture {
+	position: absolute;
+	width: 300px;
+	left: 50%;
+	top: 20px;
+	margin-left: -365px;
+	z-index: 20;
+}
+
+#book-middle-bottom {
+	position: absolute;
+	width: 300px;
+	left: 50%;
+	bottom: 40px;
+	margin-left: -150px;
+	z-index: 20;
+}
+
+#book-middle-bottom-ecriture {
+	position: absolute;
+	width: 300px;
+	left: 50%;
+	bottom: 40px;
+	margin-left: -365px;
+	z-index: 20;
+}
+
+.stitches {
+	position: absolute;
+	left: 50%;
+	margin-left: -2px;
+	margin-top: 20px;
+}
+
+.stitches-ecriture {
+	position: absolute;
+	left: 50%;
+	margin-left: -212px;
+	margin-top: 20px;
+}
+
+#bouton-retour {
+	width: 54px;
+	height: 54px;
+	position: absolute;
+	left: 50%;
+	top: 20px;
+	margin-left: -480px;
+	z-index: 100;
+}
+
+#bouton-connexion-texte {
+	float: left;
+	color: #FFF;
+	text-decoration: none;
+	margin: 11px 10px 0px 10px;
+	color: #FFF;
+}
+
+#bouton-connexion-picto {
+	float: left;
+	margin: 7px 10px 0px 0px;
+}
+
+#texte-presentation p,
+.texte-presentation {
+	padding: 0px 10px 0px 0px;
+}
+
+#countdown-blog div.set {
+	float: left;
+}
+
+#countdown-blog h2 {
+	text-align: center;
+	font-size: 12px;
+	font-weight: none;
+}
+
+#countdown-blog ul {
+	list-style-type: none;
+	height: 103px;
+	padding: 20px 0px 5px
+}
+
+#countdown-blog li {
+	float: left;
+	width: 53px;
+	height: 103px
+}
+
+#countdown-blog li.comma {
+	width: 12px;
+}
+
+#countdown-blog div.separator {
+	float: left;
+	font: 80px Arial, sans-serif;
+	height: 103px;
+	padding: 25px 0 0;
+}
+
+#liste-cadavres {
+	margin: 30px 0px 0px 80px;
+}
+
+.liste-colonnes {
+	float: left;
+	width: 50px;
+}
+
+.liste-link {
+	float: left;
+	position: relative;
+}
+
+.liste-link-spacer-5 {
+	height: 5px;
+	width: 25px;
+	float: left;
+	clear: both;
+}
+
+.liste-tooltip-content {
+	display: none;
+}
+
+.liste-tooltip-num-cadavre {
+	font-size: 12px;
+	font-weight: bold;
+	line-height: 16px;
+	color: #c1c1c1;
+	width: 190px;
+	padding: 10px 20px 0px 20px;
+	float: left;
+}
+
+.liste-tooltip-num-chapitre {
+	font-size: 16px;
+	font-weight: bold;
+	text-transform: uppercase;
+	width: 190px;
+	padding: 10px 20px 0px 20px;
+	float: left;
+}
+
+.liste-tooltip-titre-chapitre {
+	font-family: Georgia, "Times New Roman", Times, serif;
+	font-size: 17px;
+	width: 190px;
+	padding: 0px 20px 0px 20px;
+	float: left;
+}
+
+.liste-tooltip-photo {
+	width: 42px;
+	height: 42px;
+	margin: 15px 15px 0px 20px;
+	float: left;
+	padding-bottom: 20px;
+}
+
+.liste-colonnes-small {
+	float: left;
+	width: 20px;
+}
+
+.liste-link-small {
+	float: left;
+	position: relative;
+}
+
+.liste-link-spacer-3 {
+	height: 3px;
+	width: 18px;
+	float: left;
+	clear: both;
+}
+
+#ecriture {
+	padding: 50px 0px 0px 30px;
+}
+
+.ecriture-chapitre-picto {
+	width: 50px;
+	height: 50px;
+	float: left;
+	margin-right: 10px;
+}
+
+.ecriture-chapitre-texte {
+	width: 340px;
+	margin-right: 10px;
+	float: left;
+}
+
+.ecriture-chapitre-auteur {
+	width: 200px;
+	float: left;
+}
+
+.ecriture-chapitre-avatar {
+	float: left;
+	margin: 0px 10px 0px 0px;
+}
+
+.lecture-chapitre-auteur {
+	width: 180px;
+	float: right;
+}
+
+.texte-masque {
+	background-color: #CCC;
+	color: #CCC;
+}
+
+#open_prologue {
+	cursor: pointer;
+	padding: 15px 0px 0px 10px;
+}
+
+#close_prologue {
+	display: none;
+	cursor: pointer;
+	padding: 15px 0px 0px 10px;
+}
+
+.script-forum-fleche {
+	width: 470px;
+	float: left;
+	margin-top: 20px;
+	padding-left: 60px;
+}
+
+.script-ecrivain img {
+	margin: 5px;
+}
+
+.script-ecrivain p {
+	float: left;
+	clear: both;
+	margin: 10px 0px 0px 0px;
+}
+
+.spip_documents {
+	float: left;
+}
+
+.script-college p {
+	margin: 10px 0px 0px 0px;
+}
+
+.script-college-edit {
+	margin-bottom: 30px;
+}
+
+a:hover.spip_out {
+	text-decoration: none;
+}
+
+.script-titre {
+	font-size: 16px;
+	font-weight: bold;
+}
+
+.script-open-close:hover {
+	background-color: #000;
+}
+
+.forum_bt:hover {
+	background-color: #66717e;
+}
+
+.forum-titre {
+	font-size: 16px;
+	font-weight: bold;
+	float: left;
+	padding-top: 5px;
+}
+
+.forum-nb-message {
+	float: right;
+	font-size: 15px;
+	font-weight: bold;
+	padding: 3px 0px 0px 0px;
+	text-align: center;
+	width: 38px;
+}
+
+#ecriture-en-cours {
+	float: left;
+	clear: both;
+	margin: 20px 0px 20px 0px;
+}
+
+.ecriture-wip-bloc {
+	width: 220px;
+	float: left;
+	position: relative;
+}
+
+.ecriture-wip-bloc a:hover {
+	color: #000;
+}
+
+#ecriture-liste {
+	float: left;
+}
+
+#ecriture-navigation {
+	position: absolute;
+	right: 10px;
+	text-align: right;
+	z-index: 9020;
+	top: 130px;
+}
+
+.ecriture-edition {
+	border: 1px solid #F00;
+	padding: 10px;
+	margin: 20px 0px 10px 60px;
+	width: 497px;
+	min-height: 380px;
+}
+
+#page-type {
+	padding: 50px 0px 0px 90px;
+}
+
+.page-type-texte p {
+	padding: 0px 30px 0px 0px;
+	margin-bottom: 10px;
+}
+
+#forum::-webkit-scrollbar { width: 6px; }
+
+#forum::-webkit-scrollbar-track { background: transparent; }
+
+#forum::-webkit-scrollbar-thumb { background-color: #FFF; border-radius: 3px; }
+
+#forum hr {
+	border-color: #9fa6ae;
+}
+
+#forum-inner {
+	width: 730px;
+	background-color: #77818d;
+}
+
+.forum-img-profil {
+	float: left;
+	width: 42px;
+	height: 42px;
+	margin: 0px 15px 0px 40px;
+}
+
+.forum-texte {
+	float: left;
+	width: 590px;
+	text-align: left;
+	font-size: 13px;
+	line-height: 20px;
+	margin: 0px 0px 10px 0px;
+}
+
+.forum-reponse {
+	float: left;
+	width: 600px;
+	margin: 10px 0px 10px 98px;
+	text-align: left;
+	font-size: 13px;
+	line-height: 20px;
+	border-left: 5px solid #556270;
+}
+
+.forum-reponse-img {
+	width: 42px;
+	height: 42px;
+	float: left;
+	margin: 0px 15px 0px 10px;
+}
+
+.forum-reponse-texte {
+	float: left;
+	width: 500px;
+}
+
+.forum-repondre-link {
+	float: left;
+	text-align: left;
+	font-size: 13px;
+	color: #FFF;
+	line-height: 20px;
+	margin: 10px 0px 20px 98px;
+}
+
+.forum-repondre-link a:hover {
+	color: #FFF;
+	text-decoration: none;
+}
+
+.ariaformprop {
+	background-color: #aab0b7;
+	float: left;
+	clear: both;
+	width: 400px;
+}
+
+#formulaire_forum {
+	margin: 0px 0px 20px 0px;
+}
+
+#formulaire_forum .explication {
+	display: none;
+}
+
+#formulaire_forum .comment-titre {
+	display: none;
+}
+
+#formulaire_forum li {
+	text-align: left;
+	list-style-type: none;
+	font-size: 13px;
+}
+
+#formulaire_forum fieldset {
+	width: 600px;
+	margin: 0px 0px 0px 40px;
+}
+
+.boutons {
+	text-align: left;
+	margin: 0px 0px 0px 40px;
+}
+
+.previsu .boutons {
+	margin: 15px 0px 15px 0px;
+}
+
+#formulaire_login {
+	width: 330px;
+}
+
+#formulaire_login ul {
+	float: left;
+}
+
+#formulaire_login li {
+	list-style-type: none;
+	color: #FFF;
+	font-size: 13px;
+	text-align: left;
+	float: left;
+	margin: 4px 0px 0px 30px;
+}
+
+#formulaire_login label {
+	margin: 0px 0px 10px 0px;
+	display: block;
+	float: left;
+}
+
+#formulaire_login input {
+	float: left;
+	margin: 0px 5px 0px 0px;
+}
+
+#formulaire_login input[type=text] {
+	float: left;
+	clear: both;
+	width: 240px;
+	border-radius: 3px;
+	height: 20px;
+	font-size: 13px;
+	padding: 5px;
+	border: 1px #bfbfbf solid;
+	margin: 0px 0px 20px 0px;
+}
+
+#formulaire_login input[type=password] {
+	float: left;
+	clear: both;
+	width: 240px;
+	border-radius: 3px;
+	height: 20px;
+	font-size: 13px;
+	padding: 5px;
+	border: 1px #bfbfbf solid;
+	margin: 0px 0px 20px 0px;
+}
+
+#formulaire_login input[type=submit] {
+	margin: 10px 0px 0px 0px;
+	padding: 5px 15px 5px 15px;
+	background-color: #000;
+	background-color: rgba(0, 0, 0, 0.4);
+	color: #FFF;
+	font-size: 13px;
+	border: 0;
+	border-radius: 20px;
+}
+
+#pass_securise {
+	margin-left: 5px;
+}
+
+.details {
+	float: left;
+	clear: both;
+}
+
+.details a:hover {
+	text-decoration: none;
+
+}
+
+.choix {
+	float: left;
+	font-size: 12px;
+	margin: 5px 0px 0px 0px;
+}
+
+#spip_logo_auteur {
+	margin-top: 15px;
+	margin-left: 30px;
+	float: left;
+	display: none;
+	width: 80px;
+}
+
+#formulaire-logged-texte {
+	color: #FFF;
+	text-align: left;
+	float: left;
+	clear: both;
+	padding: 24px 0px 0px 30px;
+	font-size: 13px;
+}
+
+h1.prologue {
+	margin-top: 14px;
+	width: 100%;
+	float: left;
+}
+
+.lecture-page h2 {
+	font-size: 22px;
+	color: #000;
+	font-family: Georgia, "Times New Roman", Times, serif;
+	font-weight: lighter;
+	margin: 0px 0px 20px 20px;
+}
+
+.lecture-page p {
+	font-size: 15px;
+	line-height: 25px;
+	margin: 0px 20px 0px 0px;
+	text-align: justify;
+}
+
+.texte-courant-lecture {
+	font-family: Georgia, "Times New Roman", Times, serif;
+	font-size: 15px;
+	line-height: 25px;
+	margin: 0px 20px 0px 20px;
+	font-weight: lighter;
+	text-align: justify;
+}
+
+.texte-prologue {
+	margin-top: 46px;
+	float: left;
+}
+
+.lecture-options {
+	text-align: right;
+	padding-right: 20px;
+}
+
+#script-ecrivain-lecture img {
+	margin: 5px;
+}
+
+#script-ecrivain-lecture p {
+	float: left;
+	clear: both;
+	margin-top: 10px;
+}
+
+#script-college-lecture p {
+	margin-top: 10px;
+}
+
+.bt-next-prev {
+	width: 54px;
+	height: 54px;
+	position: absolute;
+	top: 20px;
+	z-index: 9200;
+}
+
+#bt-prev {
+	left: 50%;
+	margin-left: -480px;
+}
+
+#bt-next {
+	left: 50%;
+	margin-left: 426px;
+}
+
+#retour-home {
+	position: absolute;
+	z-index: 9200;
+	left: 50%;
+	top: 50%;
+	margin-top: -30px;
+	margin-left: -530px;
+}
+
+#colorbox {
+	z-index: 9999;
+	border-radius: 5px;
+}
+
+#cboxContent {
+	margin-top: 0px;
+}
+
+.cboxIframe {
+	background: #556270;
+}
+
+#cboxLoadedContent {
+	background: #000;
+	padding: 0px;
+}
+
+#cboxLoadingOverlay {
+	background: #556270;
+}
+
+#cboxTitle {
+	position: absolute;
+	top: -22px;
+	left: 0;
+	color: #000;
+}
+
+#cboxCurrent {
+	position: absolute;
+	top: -22px;
+	right: 205px;
+	text-indent: -9999px;
+}
+
+#cboxSlideshow,
+#cboxPrevious,
+#cboxNext,
+#cboxClose {
+	text-indent: -9999px;
+	width: 20px;
+	height: 20px;
+	position: absolute;
+	top: -20px;
+}
+
+#cboxPrevious {
+	background-position: 0px 0px;
+	right: 44px;
+}
+
+#cboxPrevious:hover {
+	background-position: 0px -25px;
+}
+
+#cboxNext {
+	background-position: -25px 0px;
+	right: 22px;
+}
+
+#cboxNext:hover {
+	background-position: -25px -25px;
+}
+
+#cboxClose {
+	background-position: -50px 0px;
+	right: 0;
+}
+
+#cboxClose:hover {
+	background-position: -50px -25px;
+}
+
+.cboxSlideshow_on #cboxPrevious,
+.cboxSlideshow_off #cboxPrevious {
+	right: 66px;
+}
+
+.cboxSlideshow_on #cboxSlideshow {
+	background-position: -75px -25px;
+	right: 44px;
+}
+
+.cboxSlideshow_on #cboxSlideshow:hover {
+	background-position: -100px -25px;
+}
+
+.cboxSlideshow_off #cboxSlideshow {
+	background-position: -100px 0px;
+	right: 44px;
+}
+
+.cboxSlideshow_off #cboxSlideshow:hover {
+	background-position: -75px -25px;
+}
+
+#spip-admin {
+	display: none;
+}
+
+li.editer p.explication,
+.editer_pgp,
+.editer_bio,
+.editer_liens_sites,
+.saisie_session_nom,
+.saisie_session_email {
+	display: none;
+}
+
+div.socialtags {
+	float: right;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	margin-right: 30px;
+	position: relative;
+}
+
+/* Anciens styles en ligne, communs aux deux sites */
+.form-en-ligne {
+	display: inline;
+}
+
+.script-document {
+	clear: both;
+	padding: 5px;
+}
+
+div.texte-presentation.texte-presentation-sommaire {
+	position: relative;
+	margin: 60px 20px 0px 100px;
+}
+
+/* ==================================================================== */
+/* 2. IMAGES COMMUNES                                                   */
+/* ==================================================================== */
+
 /*
  * Images communes à fictions et petitfablab (socle cadavrexquis).
  *

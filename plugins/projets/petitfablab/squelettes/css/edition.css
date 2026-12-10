@@ -1,0 +1,12 @@
+/* Page edition.html (texte en clair de tous les chapitres, administrateurs) */
+form.formulaire_crayon {
+	width: 730px;
+}
+
+.edition {
+	background-color: #fff;
+}
+
+.edition-bloc {
+	clear: both;
+}

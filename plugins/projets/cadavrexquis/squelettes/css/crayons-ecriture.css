@@ -1,0 +1,26 @@
+/*
+ * Crayons de la page d'écriture d'une histoire, communs à fictions
+ * (rubrique.html) et petitfablab (inclure/rubrique.html), chargés par ces
+ * squelettes seulement ; chaque site complète avec son css/ecriture-crayons.css.
+ */
+.crayon-html {
+	background-image: url(../img/global/tooltip-background.png);
+	background-repeat: repeat;
+}
+
+.crayon-html .formulaire_spip textarea {
+	height: 300px;
+	background-color: #FFF;
+}
+
+.formulaire_crayon {
+	width: 500px;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 40px;
+	z-index: 9999;
+}
+
+.resizehandle {
+	display: none;
+}

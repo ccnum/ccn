@@ -13,10 +13,7 @@ affiché qu'aux admins, mais l'URL se devine. ]
 <title>[(#NOM_SITE_SPIP|textebrut)]</title>
 [<meta name="description" content="(#DESCRIPTIF_SITE_SPIP|couper{150}|textebrut)" />]
 #INSERT_HEAD
-<style>
-form.formulaire_crayon {  width: 730px; }
-.edition {background-color: #fff;}
-</style>
+[<link rel="stylesheet" href="(#CHEMIN{css/edition.css}|timestamp)" type="text/css" />]
 
 </head>
 
@@ -32,10 +29,10 @@ form.formulaire_crayon {  width: 730px; }
 </BOUCLE_article>
 
 <BOUCLE_lecture_gauche(ARTICLES){id_rubrique}{par date}{tout}>
-	<h2 class="#EDIT{titre}" style="clear:both;">#TITRE</h2>
-	<div class="#EDIT{surtitre}" style="clear:both;">#SURTITRE</div>
-	<div class="#EDIT{texte}" style="clear:both;">#TEXTE</div>
-	<div class="#EDIT{ps}" style="clear:both;">#PS</div>
+	<h2 class="edition-bloc #EDIT{titre}">#TITRE</h2>
+	<div class="edition-bloc #EDIT{surtitre}">#SURTITRE</div>
+	<div class="edition-bloc #EDIT{texte}">#TEXTE</div>
+	<div class="edition-bloc #EDIT{ps}">#PS</div>
 </BOUCLE_lecture_gauche>
 
 </body>

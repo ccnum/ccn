@@ -13,7 +13,7 @@
 			<div class="script-texte">#TEXTE</div>
 			<BOUCLE_doc(DOCUMENTS){id_article}{mode?}>
 			#SET{alt, #TITRE|sinon{#FICHIER|basename}}
-			<div style="clear: both; padding: 5px;">
+			<div class="script-document">
 				<a href="#URL_DOCUMENT" title="<:bouton_telecharger:>" type="#MIME_TYPE">
 					[(#LOGO_DOCUMENT|left|image_reduire{80,60}|inserer_attribut{alt,#GET{alt}})]
 				</a>
