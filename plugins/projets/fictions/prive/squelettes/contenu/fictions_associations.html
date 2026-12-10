@@ -81,7 +81,7 @@ ce qui manque à chaque histoire pour la vue lecture, tant que l'année est en �
 		#SET{cle_type, #VAL{fictions:participant_type_}|concat{#VALEUR{type}}}
 		#SET{arg_retirer, #GET{annee}|concat{-retirer-, #VALEUR{id}}}
 		<tr class="[(#COMPTEUR_BOUCLE|alterner{row_odd,row_even})][(#VALEUR{id}|=={#ENV{id_participant}}|oui) on]">
-			<td><strong>#VALEUR{nom}</strong></td>
+			<td><strong>#VALEUR{libelle}</strong></td>
 			<td>[(#GET{cle_type}|_T)]</td>
 			<td>#VALEUR{compte}</td>
 			<td>[<a href="[(#URL_ECRIRE{rubrique, id_rubrique=#VALEUR{histoire}})]">(#VALEUR{histoire_titre})</a>]</td>

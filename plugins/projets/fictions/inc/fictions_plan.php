@@ -326,6 +326,7 @@ function fictions_associations_donnees(int $annee): array {
 		$id_rubrique = (int) ($etat['attribuees'][$id] ?? 0);
 		$liste[] = $participant + [
 			'id' => $id,
+			'libelle' => fictions_participant_libelle($annee, $participant),
 			'compte' => $comptes[(int) $participant['id_auteur']] ?? ('#' . $participant['id_auteur']),
 			'histoire' => $id_rubrique,
 			'histoire_titre' => $titres[$id_rubrique] ?? '',

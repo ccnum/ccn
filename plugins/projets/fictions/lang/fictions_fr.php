@@ -41,6 +41,8 @@ return [
 	'associations_echeance'                 => 'Chapitre @chapitre@ : du @debut@ au @fin@',
 	'associations_echeances'                => 'Échéances indicatives :',
 	'associations_enregistrer'              => 'Enregistrer',
+	'associations_etablissement'            => 'Collège',
+	'associations_etablissement_explication' => 'Affiché après le nom de la classe sur le site. Laissé vide : collège du compte enseignant, connu dès sa connexion par l’ENT.',
 	'associations_enregistrer_affectations' => 'Enregistrer les affectations',
 	'associations_finalisation'             => 'Finalisation :',
 	'associations_finalisation_explication' => 'À cette date, l’accueil passe en lecture : couverture et PDF de chaque histoire. La bascule attend que toutes les histoires aient les deux.',

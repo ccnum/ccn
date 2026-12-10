@@ -80,7 +80,7 @@
 			<li>Une rubrique créée sous un ancien format de titre (nom brut, sans établissement) est renommée au format actuel à la connexion suivante, plutôt que dupliquée : son contenu et ses liens sont gardés.</li>
 		</ul>
 		<h3 id="nom-de-letablissement">Nom de l’établissement</h3>
-		<p>L’ENT n’envoie que l’UAI (<code>ENTAllUai</code>, ou <code>group_structure_id</code> pour une classe). Le nom est demandé à l’annuaire de l’Éducation nationale (API data.education.gouv.fr) par <code>thematique_cioidc_nom_etablissement()</code>, avec un cache de 30 jours. Si l’API ne répond pas ou que l’UAI est inconnu (cas de <code>00000CCN</code>), l’établissement est simplement omis du nom.</p>
+		<p>L’ENT n’envoie que l’UAI (<code>ENTAllUai</code>, ou <code>group_structure_id</code> pour une classe). Le nom est demandé à l’annuaire de l’Éducation nationale (API data.education.gouv.fr) par <code>ccn_cioidc_nom_etablissement()</code> (socle <code>ccn</code>), avec un cache de 30 jours. Si l’API ne répond pas ou que l’UAI est inconnu (cas de <code>00000CCN</code>), l’établissement est simplement omis du nom.</p>
 		<h3 id="numero-couleur-et-animal-dune-classe">Numéro, couleur et animal d’une classe</h3>
 		<p>Chaque classe de l’année reçoit un rang selon son ordre d’affichage sur l’accueil (<code>thematique_classes_rangs()</code>). Ce rang, modulo 10, donne son numéro (<code>classe_numero()</code>), donc sa couleur (<code>thematique_couleur_classe()</code>, aussi utilisée dans les e-mails) et son animal (<code>classe_icone()</code> : 🐝 🦩 🦉 🦔 🐟 🐙 🐜 🦁 🦋 🦊). L’animal sert d’avatar aux profs et aux élèves dans le menu du haut, à la place de la photo ENT. Une classe ajoutée en cours d’année peut décaler le rang, donc la couleur, des suivantes.</p>
 

@@ -3,8 +3,8 @@
 /**
  * Connexion SSO (pipeline cioidc_userinfo), commun aux plugins thematique et fictions :
  * lecture des attributs ENT, profil enseignant/intervenant (mémorisé dans
- * spip_auteurs.ent_statut, champ extra déclaré par ccn) et traces écrites dans
- * tmp/log/cioidc.log.
+ * spip_auteurs.ent_statut, champ extra déclaré par ccn), nom de l'établissement
+ * (annuaire de l'Éducation nationale) et traces écrites dans tmp/log/cioidc.log.
  */
 
 if (!defined('_ECRIRE_INC_VERSION')) {
@@ -116,4 +116,50 @@ function ccn_cioidc_profil_ent(string $profils, bool $is_webmestre, bool $is_int
 		return 'eleve';
 	}
 	return '';
+}
+
+/**
+ * Nom d'un établissement depuis son UAI (ex: "0440001A", cf ENTAllUai/
+ * _THEMATIQUE_RNE_WEBMESTRES de thematique), via l'API publique "Annuaire de l'éducation"
+ * (data.education.gouv.fr, sans clé). Passe par
+ * recuperer_url_cache() (cache fichier SPIP, cf ecrire/inc/distant.php)
+ * plutôt qu'un appel direct à chaque connexion SSO : un nom d'établissement
+ * change quasiment jamais, un aller-retour réseau au login serait une
+ * dépendance externe synchrone inutile — et recuperer_url_cache() réutilise
+ * le dernier résultat en cache si l'API est temporairement indisponible,
+ * plutôt que de faire échouer la résolution (et donc perdre l'info) le temps
+ * d'un incident réseau.
+ *
+ * @param string $uai UAI de l'établissement
+ * @return string Nom de l'établissement, '' si inconnu
+ */
+function ccn_cioidc_nom_etablissement($uai) {
+	$uai = trim((string) $uai);
+	if (!preg_match('/^[0-9]{7}[A-Za-z]$/', $uai)) {
+		return '';
+	}
+
+	include_spip('inc/distant');
+	$url = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records'
+		. '?where=' . urlencode('identifiant_de_l_etablissement="' . $uai . '"')
+		. '&select=nom_etablissement&limit=1';
+
+	// 30 jours : cf commentaire ci-dessus, inutile de retaper l'API plus souvent.
+	$reponse = recuperer_url_cache($url, ['delai_cache' => 30 * 86400]);
+	if (!$reponse || empty($reponse['page'])) {
+		spip_log("userinfo échec résolution établissement uai=$uai", 'cioidc' . _LOG_ERREUR);
+		return '';
+	}
+
+	$donnees = json_decode($reponse['page'], true);
+	$nom_etablissement = $donnees['results'][0]['nom_etablissement'] ?? '';
+	spip_log("userinfo résolution établissement uai=$uai => " . ($nom_etablissement ?: '(introuvable)'), 'cioidc');
+	return $nom_etablissement;
+}
+
+// UAI d'un compte, dans l'ordre où citer leur établissement : celui de la première
+// classe d'abord (un prof peut enseigner dans plusieurs), ceux du compte (ENTAllUai) à
+// défaut. Sert au nom affiché par thematique et au collège des classes de fictions.
+function ccn_cioidc_uai_du_nom(array $classes, array $uai_liste = []): array {
+	return array_values(array_filter(array_merge([(string) ($classes[0]->group_structure_id ?? '')], $uai_liste)));
 }

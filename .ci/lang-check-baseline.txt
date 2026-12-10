@@ -17,7 +17,7 @@ plugins/projets/fictions/inc/fictions_autorisation.php:143: auteur non affecté 
 plugins/projets/fictions/inc/fictions_autorisation.php:146: hors période (année
 plugins/projets/fictions/inc/fictions_finalisation.php:54: aucune histoire publiée
 plugins/projets/fictions/inc/fictions_finalisation.php:59: année_en_ecriture
-plugins/projets/fictions/inc/fictions_participants.php:80: année_en_ecriture
+plugins/projets/fictions/inc/fictions_participants.php:83: année_en_ecriture
 plugins/projets/fictions/inc/fictions_rentree.php:75: année_en_ecriture
 plugins/projets/thematique/formulaires/public_publier_article.php:157: Pédagogie
 plugins/projets/thematique/inc/thematique_migration_archives.php:74: articles datés surtout de

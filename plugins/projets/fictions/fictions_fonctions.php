@@ -323,8 +323,9 @@ function fictions_animal_chapitre($id_article): string {
 }
 
 /**
- * Nom du participant (classe ou écrivain) affecté à un chapitre, '' si aucun : c'est
- * lui, et non le compte SPIP, qui apparaît sur le site. Filtre :
+ * Nom du participant (classe suivie de son collège, ou écrivain, cf
+ * fictions_participant_libelle()) affecté à un chapitre, '' si aucun : c'est lui, et
+ * non le compte SPIP, qui apparaît sur le site. Filtre :
  * [(#ID_ARTICLE|fictions_nom_participant_chapitre|sinon{#NOM})]
  */
 function fictions_nom_participant_chapitre($id_article): string {
@@ -335,7 +336,8 @@ function fictions_nom_participant_chapitre($id_article): string {
 	}
 	$id_rubrique = (int) sql_getfetsel('id_rubrique', 'spip_articles', 'id_article=' . intval($id_article));
 	$annee = fictions_annee_histoire($id_rubrique);
-	return (string) (fictions_participants($annee, false)[$id_participant]['nom'] ?? '');
+	$participant = fictions_participants($annee, false)[$id_participant] ?? null;
+	return $participant ? fictions_participant_libelle($annee, $participant) : '';
 }
 
 /**

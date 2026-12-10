@@ -392,7 +392,7 @@ function thematique_cioidc_userinfo($flux) {
 	$nom = thematique_cioidc_nom_affiche(
 		$classes_nom,
 		$role_ent,
-		$is_prof ? thematique_cioidc_uai_du_nom($classes_nom, $uai_liste) : $uai_liste,
+		$is_prof ? ccn_cioidc_uai_du_nom($classes_nom, $uai_liste) : $uai_liste,
 		$sans_classe ? $nom_complet : ''
 	);
 	$auteur = thematique_cioidc_maj_champ($auteur, 'nom', $nom, 'du nom');

@@ -349,11 +349,25 @@ function fictions_cioidc_userinfo($flux) {
 	}
 
 	// Inscription notée dans la configuration de l'année : la page des associations
-	// propose ces comptes en premier pour créer les participants.
+	// propose ces comptes en premier pour créer les participants. Le collège du prof
+	// (celui de sa première classe ENT, sinon de son premier UAI) y est noté aussi : il
+	// suit le nom des classes qu'il gère sur le site (cf fictions_participant_libelle()).
+	// Établissement introuvable (UAI 00000CCN, API indisponible) : on garde le précédent.
 	if ($auteur) {
 		include_spip('inc/fictions_participants');
+		$id_auteur = intval($auteur['id_auteur']);
+		$etablissement = '';
+		foreach (ccn_cioidc_uai_du_nom($classes_reelles, array_map('strval', ccn_cioidc_normaliser_liste($flux['data']['ENTAllUai'] ?? []))) as $uai) {
+			if ($etablissement = ccn_cioidc_nom_etablissement($uai)) {
+				break;
+			}
+		}
+		spip_log("fictions uid=$uid auteur #$id_auteur établissement=" . ($etablissement ?: '(inconnu)'), 'cioidc');
 		$config = fictions_annee_config($annee);
-		$config['inscrits'][intval($auteur['id_auteur'])] = date('Y-m-d H:i:s');
+		$config['inscrits'][$id_auteur] = date('Y-m-d H:i:s');
+		if ($etablissement !== '') {
+			$config['etablissements'][$id_auteur] = $etablissement;
+		}
 		fictions_annee_config_ecrire($annee, $config);
 	}
 

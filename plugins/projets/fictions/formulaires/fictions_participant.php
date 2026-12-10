@@ -77,6 +77,15 @@ function formulaires_fictions_participant_saisies_dist($annee, $id_participant =
 				'data' => $data_comptes,
 			],
 		],
+		[
+			'saisie' => 'input',
+			'options' => [
+				'nom' => 'etablissement',
+				'label' => _T('fictions:associations_etablissement'),
+				'explication' => _T('fictions:associations_etablissement_explication'),
+				'afficher_si' => '@type@ == "classe"',
+			],
+		],
 		'options' => [
 			'verifier_valeurs_acceptables' => true,
 		],
@@ -99,6 +108,7 @@ function formulaires_fictions_participant_charger_dist($annee, $id_participant =
 		'nom' => $participant['nom'] ?? '',
 		'type' => $participant['type'] ?? 'classe',
 		'id_auteur' => $participant['id_auteur'] ?? '',
+		'etablissement' => $participant['etablissement'] ?? '',
 		'annee' => $annee,
 		'_modification' => (bool) $participant,
 	];
@@ -150,12 +160,14 @@ function formulaires_fictions_participant_traiter_dist($annee, $id_participant =
 	$type = (string) _request('type');
 	$nom = (string) _request('nom');
 	$id_auteur = intval(_request('id_auteur'));
+	// Champ masqué pour l'écrivain, qui n'affiche pas de collège
+	$etablissement = $type === 'classe' ? (string) _request('etablissement') : '';
 
 	if ($id_participant) {
-		$code = fictions_participant_modifier($annee, $id_participant, $type, $nom, $id_auteur);
+		$code = fictions_participant_modifier($annee, $id_participant, $type, $nom, $id_auteur, $etablissement);
 		$ok = 'ok_modifier';
 	} else {
-		$code = fictions_participant_ajouter($annee, $type, $nom, $id_auteur)[1];
+		$code = fictions_participant_ajouter($annee, $type, $nom, $id_auteur, $etablissement)[1];
 		$ok = 'ok_ajouter';
 	}
 	if ($code) {
