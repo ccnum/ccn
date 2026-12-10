@@ -264,10 +264,10 @@ function fictions_cioidc_userinfo($flux) {
 
 	$annee = intval(_ANNEE_ACTUELLE_CALCULEE);
 	$nom_site = $GLOBALS['meta']['nom_site'] ?? '';
-	$groupes_libres = fictions_cioidc_normaliser_liste($flux['data']['ENTGroupesLibres'] ?? []);
+	$groupes_libres = ccn_cioidc_normaliser_liste($flux['data']['ENTGroupesLibres'] ?? []);
 	spip_log(
 		"fictions userinfo uid=$uid groupes libres=" . json_encode(array_map(fn($g) => $g->name ?? '', $groupes_libres), JSON_UNESCAPED_UNICODE)
-			. " préfixe attendu=" . fictions_cioidc_normaliser_nom(explode('.', $nom_site)[0]) . $annee,
+			. " préfixe attendu=" . ccn_cioidc_normaliser_nom(explode('.', $nom_site)[0]) . $annee,
 		'cioidc'
 	);
 	if (!fictions_cioidc_est_inscrit($groupes_libres, $nom_site, $annee)) {
@@ -320,6 +320,32 @@ function fictions_cioidc_userinfo($flux) {
 		sql_updateq('spip_auteurs', ['nom' => $nom], 'id_auteur=' . intval($auteur['id_auteur']));
 		spip_log("fictions uid=$uid auteur #{$auteur['id_auteur']} nom « {$auteur['nom']} » => « $nom »", 'cioidc');
 		$auteur['nom'] = $nom;
+	}
+
+	// Profil ENT (enseignant ou intervenant, cf ccn_cioidc_profil_ent()) mémorisé dans
+	// ent_statut comme sur thematique : l'ENT envoie un intervenant avec le même profil
+	// ENS qu'un prof, seul le groupe des intervenants CCN, sans classe réelle, l'en
+	// distingue. Sans effet sur les droits ni sur les mails : un intervenant inscrit au
+	// projet est rédacteur et reçoit les mails de l'année comme un prof.
+	if ($auteur) {
+		$classes_reelles = ccn_cioidc_classes_reelles(ccn_cioidc_normaliser_liste($flux['data']['ENTClassesGroupes'] ?? []));
+		$is_webmestre = ($auteur['webmestre'] ?? '') === 'oui';
+		$is_intervenant = ccn_cioidc_est_intervenant(
+			$is_enseignant,
+			$is_webmestre,
+			ccn_cioidc_dans_groupe_intervenants($groupes_libres),
+			$classes_reelles
+		);
+		$profil_ent = ccn_cioidc_profil_ent($profils, $is_webmestre, $is_intervenant);
+		$profil_actuel = (string) sql_getfetsel('ent_statut', 'spip_auteurs', 'id_auteur=' . intval($auteur['id_auteur']));
+		if ($profil_actuel !== $profil_ent) {
+			sql_updateq('spip_auteurs', ['ent_statut' => $profil_ent], 'id_auteur=' . intval($auteur['id_auteur']));
+		}
+		spip_log(
+			"fictions uid=$uid auteur #{$auteur['id_auteur']} classes ENT=" . count($classes_reelles)
+				. " profil ENT=$profil_ent" . ($profil_actuel !== $profil_ent ? " (avant : « $profil_actuel »)" : ''),
+			'cioidc'
+		);
 	}
 
 	// Inscription notée dans la configuration de l'année : la page des associations

@@ -48,7 +48,6 @@ return [
 	'champ_extra_classes_ent'                    => 'Classes ENT proposées',
 	'champ_extra_classes_ent_choisies'           => 'Classes choisies pour l’année',
 	'champ_extra_ent'                            => 'Identifiant ENT',
-	'champ_extra_ent_statut'                     => 'Statut ENT',
 	'champ_extra_id_consigne'                    => 'Consigne liée',
 	'champ_extra_id_rubrique_lien'               => 'Rubrique liée',
 	'champ_extra_nom_complet'                    => 'Prénom Nom',

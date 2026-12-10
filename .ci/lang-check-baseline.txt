@@ -1,3 +1,4 @@
+plugins/projets/ccn/ccn_options.php:16: CCN Intervenants, Médiateurs et Partenaires|CCN Intervenants & Médiateurs
 plugins/projets/ccn/ccn_pipelines.php:52: Compression vidéo document #
 plugins/projets/fictions/fictions_administrations.php:13: année_en_ecriture
 plugins/projets/fictions/fictions_pipelines.php:142: dépublié (prop) : dernier chapitre de l\'histoire, rien à remettre en attente
@@ -30,4 +31,3 @@ plugins/projets/thematique/thematique_administrations.php:182: Thématique
 plugins/projets/thematique/thematique_administrations.php:200: Pédagogie
 plugins/projets/thematique/thematique_administrations.php:411: Blog pédagogique
 plugins/projets/thematique/thematique_administrations.php:412: Contenu éditorial
-plugins/projets/thematique/thematique_options.php:32: CCN Intervenants, Médiateurs et Partenaires|CCN Intervenants & Médiateurs

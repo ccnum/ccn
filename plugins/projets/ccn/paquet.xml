@@ -1,7 +1,8 @@
 <paquet
 	prefix="ccn"
 	categorie="squelette"
-	version="1.0.0"
+	version="1.1.0"
+	schema="1.0.0"
 	etat="stable"
 	compatibilite="[4.3.2;4.*]"
 	documentation="http://www.laclasse.com"
@@ -9,10 +10,13 @@
 	<nom>CCN</nom>
 	<auteur>Erasme</auteur>
 	<licence>GNU/GPL</licence>
+	<!-- champ extra spip_auteurs.ent_statut (cf base/ccn_cextras.php) -->
+	<necessite nom="cextras" />
 	<!-- chargé après medias pour que modeles/video.html le surcharge -->
 	<utilise nom="medias" />
 	<!-- chargé après facteur pour que emails/texte.html (gabarit des mails) le surcharge -->
 	<utilise nom="facteur" />
+	<pipeline nom="declarer_champs_extras" inclure="base/ccn_cextras.php" />
 	<pipeline nom="boite_infos" inclure="ccn_pipelines.php" />
 	<pipeline nom="post_edition" inclure="ccn_pipelines.php" />
 	<pipeline nom="formulaire_verifier" inclure="ccn_pipelines.php" />

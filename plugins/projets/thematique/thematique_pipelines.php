@@ -356,8 +356,8 @@ function thematique_cioidc_userinfo($flux) {
 	$nom_complet = thematique_cioidc_nom_complet($flux['data']);
 	$auteur = thematique_cioidc_maj_champ($auteur, 'nom_complet', $nom_complet, 'du nom complet');
 
-	$classes_groupes = thematique_cioidc_normaliser_liste($flux['data']['ENTClassesGroupes'] ?? []);
-	$classes_reelles = thematique_cioidc_classes_reelles($classes_groupes);
+	$classes_groupes = ccn_cioidc_normaliser_liste($flux['data']['ENTClassesGroupes'] ?? []);
+	$classes_reelles = ccn_cioidc_classes_reelles($classes_groupes);
 
 	// ENTPersonProfils indique le rôle ENT du compte (ENS/TUT/ELV), utilisé ci-dessous
 	// pour affiner le nom affiché et plus bas pour déterminer le statut SPIP.
@@ -365,9 +365,9 @@ function thematique_cioidc_userinfo($flux) {
 	$is_enseignant = (strpos($profils, 'ENS') !== false);
 	spip_log('userinfo ENTPersonProfils=' . $profils . ' => enseignant:' . ($is_enseignant ? 'oui' : 'non'), 'cioidc');
 
-	$groupes_libres = thematique_cioidc_normaliser_liste($flux['data']['ENTGroupesLibres'] ?? []);
+	$groupes_libres = ccn_cioidc_normaliser_liste($flux['data']['ENTGroupesLibres'] ?? []);
 	$is_intervenant_ccn = thematique_cioidc_est_intervenant_ccn($groupes_libres, (string) $uid);
-	$uai_liste = thematique_cioidc_normaliser_liste($flux['data']['ENTAllUai'] ?? []);
+	$uai_liste = ccn_cioidc_normaliser_liste($flux['data']['ENTAllUai'] ?? []);
 	$is_webmestre = thematique_cioidc_est_webmestre(
 		$uai_liste,
 		$is_enseignant,
@@ -377,7 +377,7 @@ function thematique_cioidc_userinfo($flux) {
 	);
 	$is_eleve = (strpos($profils, 'ELV') !== false);
 	// Intervenant : groupe des intervenants CCN, sans classe réelle.
-	$is_intervenant = thematique_cioidc_est_intervenant(
+	$is_intervenant = ccn_cioidc_est_intervenant(
 		$is_enseignant,
 		$is_webmestre,
 		$is_intervenant_ccn,
@@ -399,7 +399,7 @@ function thematique_cioidc_userinfo($flux) {
 	$auteur = thematique_cioidc_maj_champ(
 		$auteur,
 		'ent_statut',
-		thematique_cioidc_profil_ent($profils, $is_webmestre, $is_intervenant),
+		ccn_cioidc_profil_ent($profils, $is_webmestre, $is_intervenant),
 		'du profil ENT'
 	);
 

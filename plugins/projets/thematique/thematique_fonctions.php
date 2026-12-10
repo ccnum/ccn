@@ -346,7 +346,7 @@ function thematique_donner_role($id_auteur) {
 	// INTERVENANT : idem avec le mot "consignes" (un prof y est aussi lié, à son
 	// projet : d'où le test prof d'abord). Un enseignant sans classe dans l'ENT,
 	// hors du groupe des intervenants CCN (ent_statut 'enseignant', mémorisé à la
-	// connexion SSO, cf thematique_cioidc_profil_ent()), reste prof. Les comptes
+	// connexion SSO, cf ccn_cioidc_profil_ent()), reste prof. Les comptes
 	// hors ENT ou pas reconnectés depuis (ent_statut vide ou ancienne valeur)
 	// gardent la règle d'origine.
 	if (thematique_auteur_a_mot_dans_hierarchie($id_auteur, 'consignes', $id_secteur)) {
@@ -1551,7 +1551,7 @@ function thematique_assurer_structure_annee() {
  *
  * Les profs sont eux aussi liés à leur projet sous « Consignes » : un compte
  * que l'ENT a identifié comme enseignant (spip_auteurs.ent_statut, cf
- * thematique_cioidc_profil_ent()) est écarté, sinon il recevait les jalons et
+ * ccn_cioidc_profil_ent()) est écarté, sinon il recevait les jalons et
  * la fiche de l'intervenant.
  *
  * @param int $id_rubrique

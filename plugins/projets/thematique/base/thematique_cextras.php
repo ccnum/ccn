@@ -53,11 +53,8 @@ function thematique_declarer_champs_extras($champs = []) {
 		"varchar(255) NOT NULL DEFAULT ''",
 		'webmestre'
 	);
-	$champs['spip_auteurs']['ent_statut'] = thematique_champ_extra_simple(
-		'ent_statut',
-		'thematique:champ_extra_ent_statut',
-		"varchar(255) NOT NULL DEFAULT ''"
-	);
+	// ent_statut (profil ENT enseignant/intervenant) : déclaré par ccn
+	// (base/ccn_cextras.php), commun à thematique et fictions.
 	// Prénom + nom réels (ex: "Intervenant CCN"), alimenté depuis l'ENT (attribut
 	// 'name') — distinct du champ 'nom' qui affiche rôle/classe/collège :
 	// utilisé là où on veut identifier la personne plutôt que sa fonction (menu haut).

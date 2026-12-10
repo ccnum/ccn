@@ -5,6 +5,9 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 }
 
 return [
+	// C
+	'champ_extra_ent_statut' => 'Statut ENT',
+
 	// E
 	'ccn_extension_non_autorisee' => 'Extension non autorisée : .@ext@. Formats acceptés : @formats@',
 	'erreur_extension_document' => 'Format de fichier ".@extension@" non accepté (formats acceptés : @extensions@).',

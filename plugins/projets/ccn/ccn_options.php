@@ -9,6 +9,13 @@ if (!defined('_CCN_ANNEE_MIN')) {
 	define('_CCN_ANNEE_MIN', 2009);
 }
 
+// Groupe libre ENT des intervenants CCN (profil ENS comme un prof, cf
+// ccn_cioidc_est_intervenant()). Plusieurs noms acceptés, séparés par | (le nom peut
+// contenir une virgule) : l'ancien nom reste reconnu le temps du renommage dans l'ENT.
+if (!defined('_CCN_GROUPE_INTERVENANTS')) {
+	define('_CCN_GROUPE_INTERVENANTS', 'CCN Intervenants, Médiateurs et Partenaires|CCN Intervenants & Médiateurs');
+}
+
 // Calcul de l'année scolaire — cookie partagé entre tous les plugins CCN
 $_annee_cookie = isset($_COOKIE['laclasse_annee_scolaire']) ? intval($_COOKIE['laclasse_annee_scolaire']) : 0;
 if ($_annee_cookie >= _CCN_ANNEE_MIN && $_annee_cookie < 2100) {

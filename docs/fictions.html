@@ -186,6 +186,7 @@
 			<li>Seuls les comptes enseignants (<code>ENS</code>) sont traités.</li>
 			<li>Un enseignant est <strong>inscrit</strong> s’il appartient à un groupe libre ENT dont le nom commence par « &lt;site&gt; &lt;année&gt; » (ex. « Fictions 2026 »), avec l’année calendaire réelle (<code>_ANNEE_ACTUELLE_CALCULEE</code>), pas celle du sélecteur.</li>
 			<li>Un inscrit devient rédacteur (<code>1comite</code>), est créé ou réactivé si besoin, voit son nom et son e-mail resynchronisés, et est noté comme inscrit dans la configuration de l’année. Un admin n’est jamais rétrogradé.</li>
+			<li>Son <strong>profil ENT</strong> est mémorisé dans <code>spip_auteurs.ent_statut</code>, avec la même règle que thematique (socle <code>ccn</code>, <code>ccn_cioidc_profil_ent()</code>) : <code>intervenant</code> s’il est dans le groupe « CCN Intervenants, Médiateurs et Partenaires » sans classe réelle dans l’ENT, <code>enseignant</code> sinon, <code>admin</code> pour un webmestre. L’ENT envoie un intervenant avec le même profil <code>ENS</code> qu’un prof. Ce profil ne change ni les droits ni les e-mails : un intervenant inscrit est rédacteur et reçoit les e-mails de l’année (salle des profs, chapitre à écrire) comme un prof.</li>
 			<li>Les participants et les droits d’écriture ne viennent pas de l’ENT : c’est l’admin qui les attribue dans la page Associations.</li>
 		</ul>
 
