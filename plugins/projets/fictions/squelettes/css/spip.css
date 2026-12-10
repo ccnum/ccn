@@ -2,18 +2,9 @@
 
 /*
  * Couleurs et police du thème (maquettes des CCN) : bleu CCN du logo, lavande,
- * jaune du bouton de connexion. Poppins est auto-hébergée (font/poppins), comme
- * dans thematique : pas de police chargée depuis un service tiers.
+ * jaune du bouton de connexion. La police Poppins est déclarée dans
+ * ccn/css/poppins.css (chargée par inclure/head.html).
  */
-@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 300; font-display: swap; src: url(../font/poppins/poppins-300.woff2) format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 300; font-display: swap; src: url(../font/poppins/poppins-300italic.woff2) format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url(../font/poppins/poppins-500.woff2) format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 500; font-display: swap; src: url(../font/poppins/poppins-500italic.woff2) format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url(../font/poppins/poppins-600.woff2) format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 600; font-display: swap; src: url(../font/poppins/poppins-600italic.woff2) format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url(../font/poppins/poppins-700.woff2) format('woff2'); }
-@font-face { font-family: 'Poppins'; font-style: italic; font-weight: 700; font-display: swap; src: url(../font/poppins/poppins-700italic.woff2) format('woff2'); }
-
 :root {
 	--fictions-accent: #4d54ff;
 	--fictions-accent-fonce: #3a40d9;
