@@ -498,7 +498,7 @@
   opacity: 1;
 }
 
-<BOUCLE_logos(DATA){liste consignes, blog, evenement, cible, ressource, doc}>
+<BOUCLE_logos(DATA){liste consignes, blog, evenement, ressource, doc}>
 	#menu_bas.zone-menu li a.logo_menu-#VALEUR:hover {
 		background-color: var(--color-tonic);
 	}
@@ -507,7 +507,8 @@
 	}
 	#menu_bas.zone-menu li a.logo_menu-#VALEUR::before {
 		background-size: 35px;
-		background-image: url(#ENV{chemin}/img/logo_#VALEUR.png);
+		[(#REM) seulement si l'image existe : un type sans image donnait un 404 ]
+		[background-image: url((#CHEMIN{img/logo_#VALEUR.png}));]
 	}
 	#menu_bas.zone-menu li.logo a.logo_menu-#VALEUR.selected::before,
 	#menu_bas.zone-menu li.logo a.logo_menu-#VALEUR:hover::before {

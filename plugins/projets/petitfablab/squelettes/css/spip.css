@@ -220,7 +220,6 @@ body {
 	margin-right: -450px;
 	z-index: 100;
 	border-radius: 0 0 4px 4px;
-	behavior: url(../js/PIE.php);
 }
 
 #bouton-connexion-texte a {
@@ -327,7 +326,6 @@ div.texte-presentation::after {
 	float: left;
 	position: relative;
 	border-radius: 2px 2px 2px 2px;
-	behavior: url(../js/PIE.php);
 	float: left;
 }
 
@@ -340,7 +338,6 @@ div.texte-presentation::after {
 	height: 25px;
 	float: left;
 	border-radius: 2px 2px 2px 2px;
-	behavior: url(../js/PIE.php);
 	float: left;
 	position: relative;
 }
@@ -395,7 +392,6 @@ a.webmestre.last-small {
 #liste-tooltip-content {
 	height: auto;
 	border-radius: 5px;
-	behavior: url(../js/PIE.php);
 	width: 230px;
 	float: left;
 }
@@ -466,7 +462,6 @@ a.webmestre.last-small {
 	height: 18px;
 	float: left;
 	border-radius: 2px 2px 2px 2px;
-	behavior: url(../js/PIE.php);
 	float: left;
 }
 
@@ -595,7 +590,6 @@ a.spip_out {
 	float: right;
 	display: block;
 	border-radius: 20px 20px 20px 20px;
-	behavior: url(../js/PIE.php);
 	cursor: pointer;
 	text-align: left;
 	background-repeat: no-repeat;
@@ -623,7 +617,6 @@ a.spip_out {
 	width: 110px;
 	color: #FFF;
 	border-radius: 4px 4px 4px 4px;
-	behavior: url(../js/PIE.php);
 	margin-bottom: 5px;
 	padding: 10px 60px 10px 50px;
 	font-size: 12px;
@@ -665,7 +658,6 @@ a.spip_out {
 	z-index: 10;
 	margin: 0px 0px 3px 0px;
 	border-radius: 20px 20px 20px;
-	behavior: url(../js/PIE.php);
 	color: #FFF;
 	font-size: 14px;
 	text-align: center;
@@ -739,7 +731,6 @@ a.spip_out {
 	float: right;
 	display: block;
 	border-radius: 20px 20px 20px 20px;
-	behavior: url(../js/PIE.php);
 	cursor: pointer;
 	text-align: left;
 	background-repeat: no-repeat;
@@ -821,7 +812,6 @@ a.spip_out {
 	font-size: 13px;
 	border: 0;
 	border-radius: 20px 20px 20px 20px;
-	behavior: url(../js/PIE.php);
 	float: left;
 	clear: both;
 }
