@@ -1,0 +1,138 @@
+/*
+ * Images communes à fictions et petitfablab (socle cadavrexquis).
+ *
+ * Les déclarations qui appellent ces images vivent ici, à côté des images
+ * (squelettes/img/), pour que leur chemin relatif url(../img/…) les trouve :
+ * dans le spip.css de chaque plugin, il pointerait vers son propre dossier.
+ * Le reste des règles (couleurs, tailles, positions au survol) reste dans le
+ * spip.css du plugin, chargé après cette feuille (inclure/head-commun.html).
+ */
+
+/* fictions et petitfablab */
+#global {
+	background-image: url(../img/global/bg-book.png);
+}
+
+/* fictions et petitfablab */
+#global-ecriture {
+	background-image: url(../img/global/bg-book-ecriture.png);
+}
+
+/* fictions et petitfablab */
+#countdown-blog li {
+	background: url(../img/countdown/filmstrip_countdown_9-0.png) 0 0 no-repeat;
+}
+
+/* fictions et petitfablab */
+#countdown-blog li#s0,
+li#m0 {
+	background: url(../img/countdown/filmstrip_countdown_5-0.png) 0 0 no-repeat;
+}
+
+/* fictions et petitfablab */
+#countdown-blog li#h0 {
+	background: url(../img/countdown/filmstrip_countdown_2-0.png) 0 0 no-repeat;
+}
+
+/* fictions et petitfablab */
+#countdown-blog li.comma {
+	background: url(../img/countdown/comma.png) 2px 75px no-repeat;
+}
+
+/* fictions */
+.liste-tooltip-inner {
+	background-image: url(../img/global/tooltip-background.png);
+}
+
+/* fictions */
+.liste-tooltip-bulle {
+	background-image: url(../img/global/tooltip-bulle.png);
+}
+
+/* fictions et petitfablab */
+.script-open-close {
+	background-image: url(../img/ecriture/bt-plus.png);
+}
+
+/* fictions */
+.script-open-close.is-open {
+	background-image: url('../img/ecriture/bt-moins.png');
+}
+
+/* fictions et petitfablab */
+.forum_bt {
+	background-image: url(../img/ecriture/forum-fond-pastille.png);
+}
+
+/* fictions et petitfablab */
+.ecriture-wip-bloc.strong a {
+	background-image: url(../img/global/liste-crayon.png);
+}
+
+/* fictions et petitfablab */
+.ecriture-wip-bloc.light a {
+	background-image: url(../img/global/liste-oeil.png);
+}
+
+/* fictions et petitfablab */
+.ecriture-wip-forum {
+	background-image: url(../img/global/wip-pastille.png);
+}
+
+/* fictions et petitfablab */
+#cboxLoadingGraphic {
+	background: url(../img/colorbox/loading.gif) no-repeat center center;
+}
+
+/* fictions et petitfablab */
+#cboxSlideshow,
+#cboxPrevious,
+#cboxNext,
+#cboxClose {
+	background: url(../img/colorbox/controls.png) no-repeat 0 0;
+}
+
+/* petitfablab */
+a.auteur.last {
+	background-image: url(../img/global/liste-crayon.png);
+}
+
+/* petitfablab */
+a.auteur.last-medium {
+	background-image: url(../img/global/liste-crayon-medium.png);
+}
+
+/* petitfablab */
+a.webmestre.last {
+	background-image: url(../img/global/liste-crayon.png);
+}
+
+/* petitfablab */
+a.webmestre.last-small {
+	background-image: url(../img/global/liste-crayon-small.png);
+}
+
+/* petitfablab */
+#liste-tooltip-content {
+	background-image: url(../img/global/tooltip-background.png);
+}
+
+/* petitfablab */
+#liste-tooltip-bulle {
+	background-image: url(../img/global/tooltip-bulle.png);
+}
+
+/* petitfablab */
+#liste-tooltip-bulle-top {
+	background-image: url(../img/global/tooltip-bulle-top.png);
+}
+
+/* petitfablab */
+a.auteur.last-small {
+	background-image: url(../img/global/liste-crayon-small.png);
+}
+
+/* petitfablab */
+#forum-inner-close {
+	background-image: url(../img/global/close.png);
+}

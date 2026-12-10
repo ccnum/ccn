@@ -259,7 +259,6 @@ body.mobile {
 	width: 980px;
 	height: 100%;
 	min-height: 100%;
-	background-image: url(../img/global/bg-book.png);
 	text-align: left;
 	/*background-repeat:no-repeat;*/
 	background-repeat: repeat-y;
@@ -272,7 +271,6 @@ body.mobile {
 	width: 980px;
 	height: 100%;
 	min-height: 100%;
-	background-image: url(../img/global/bg-book-ecriture.png);
 	text-align: left;
 	background-repeat: no-repeat;
 	background-repeat: repeat-y;
@@ -676,22 +674,11 @@ div.texte-presentation {
 
 #countdown-blog li {
 	float: left;
-	background: url(../img/countdown/filmstrip_countdown_9-0.png) 0 0 no-repeat;
 	width: 53px;
 	height: 103px
 }
 
-#countdown-blog li#s0,
-li#m0 {
-	background: url(../img/countdown/filmstrip_countdown_5-0.png) 0 0 no-repeat
-}
-
-#countdown-blog li#h0 {
-	background: url(../img/countdown/filmstrip_countdown_2-0.png) 0 0 no-repeat
-}
-
 #countdown-blog li.comma {
-	background: url(../img/countdown/comma.png) 2px 75px no-repeat;
 	width: 12px;
 }
 
@@ -839,7 +826,6 @@ li#m0 {
 
 .liste-tooltip-inner {
 	height: auto;
-	background-image: url(../img/global/tooltip-background.png);
 	border-radius: 5px;
 	width: 230px;
 	float: left;
@@ -849,7 +835,6 @@ li#m0 {
 	width: 230px;
 	height: 8px;
 	float: left;
-	background-image: url(../img/global/tooltip-bulle.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }
@@ -1268,7 +1253,6 @@ a:hover.spip_out {
 	padding: 0;
 	border-radius: 20px 20px 20px 20px;
 	cursor: pointer;
-	background-image: url(../img/ecriture/bt-plus.png);
 	text-align: left;
 	background-repeat: no-repeat;
 	background-position: center;
@@ -1281,10 +1265,6 @@ a:hover.spip_out {
 	background-color: #000;
 }
 
-.script-open-close.is-open {
-	background-image: url('../img/ecriture/bt-moins.png');
-}
-
 .forum_bt {
 	margin: 0px 30px 30px 60px;
 	width: 475px;
@@ -1295,7 +1275,6 @@ a:hover.spip_out {
 	font-family: var(--fictions-police);
 	float: left;
 	font-size: 12px;
-	background-image: url(../img/ecriture/forum-fond-pastille.png);
 	background-repeat: no-repeat;
 	background-position: 460px 15px;
 }
@@ -1350,14 +1329,12 @@ a:hover.spip_out {
 
 .ecriture-wip-bloc.strong a {
 	background-color: var(--fictions-accent);
-	background-image: url(../img/global/liste-crayon.png);
 	background-repeat: no-repeat;
 	background-position: 8px 8px;
 }
 
 .ecriture-wip-bloc.light a {
 	background-color: var(--fictions-accent-clair);
-	background-image: url(../img/global/liste-oeil.png);
 	background-repeat: no-repeat;
 	background-position: 12px 16px;
 }
@@ -1374,7 +1351,6 @@ a:hover.spip_out {
 	font-family: var(--fictions-police);
 	font-size: 14px;
 	font-weight: bold;
-	background-image: url(../img/global/wip-pastille.png);
 	background-repeat: no-repeat;
 }
 
@@ -2087,10 +2063,6 @@ h1.prologue {
 	padding: 0px;
 }
 
-#cboxLoadingGraphic {
-	background: url(../img/colorbox/loading.gif) no-repeat center center;
-}
-
 #cboxLoadingOverlay {
 	background: #556270;
 }
@@ -2118,7 +2090,6 @@ h1.prologue {
 	height: 20px;
 	position: absolute;
 	top: -20px;
-	background: url(../img/colorbox/controls.png) no-repeat 0 0;
 }
 
 #cboxPrevious {

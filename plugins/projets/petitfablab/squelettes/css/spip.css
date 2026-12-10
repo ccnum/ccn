@@ -360,7 +360,6 @@ body.mobile {
 	width: 980px;
 	height: 100%;
 	min-height: 100%;
-	background-image: url(../img/global/bg-book.png);
 	text-align: left;
 	/*background-repeat:no-repeat;*/
 }
@@ -371,7 +370,6 @@ body.mobile {
 	width: 980px;
 	height: 100%;
 	min-height: 100%;
-	background-image: url(../img/global/bg-book-ecriture.png);
 	text-align: left;
 	background-repeat: no-repeat;
 	background-repeat: repeat-y;
@@ -683,22 +681,11 @@ div.texte-presentation::after {
 
 #countdown-blog li {
 	float: left;
-	background: url(../img/countdown/filmstrip_countdown_9-0.png) 0 0 no-repeat;
 	width: 53px;
 	height: 103px
 }
 
-#countdown-blog li#s0,
-li#m0 {
-	background: url(../img/countdown/filmstrip_countdown_5-0.png) 0 0 no-repeat
-}
-
-#countdown-blog li#h0 {
-	background: url(../img/countdown/filmstrip_countdown_2-0.png) 0 0 no-repeat
-}
-
 #countdown-blog li.comma {
-	background: url(../img/countdown/comma.png) 2px 75px no-repeat;
 	width: 12px;
 }
 
@@ -773,26 +760,22 @@ a.auteur {
 
 a.auteur.last {
 	background-color: #ff6b6b;
-	background-image: url(../img/global/liste-crayon.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }
 
 a.auteur.last-medium {
 	background-color: #ff6b6b;
-	background-image: url(../img/global/liste-crayon-medium.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }
 
 a.webmestre.last {
-	background-image: url(../img/global/liste-crayon.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }
 
 a.webmestre.last-small {
-	background-image: url(../img/global/liste-crayon-small.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }
@@ -819,7 +802,6 @@ a.webmestre.last-small {
 
 #liste-tooltip-content {
 	height: auto;
-	background-image: url(../img/global/tooltip-background.png);
 	border-radius: 5px;
 	behavior: url(../js/PIE.php);
 	width: 230px;
@@ -830,7 +812,6 @@ a.webmestre.last-small {
 	width: 230px;
 	height: 8px;
 	float: left;
-	background-image: url(../img/global/tooltip-bulle.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }
@@ -839,7 +820,6 @@ a.webmestre.last-small {
 	width: 230px;
 	height: 8px;
 	float: left;
-	background-image: url(../img/global/tooltip-bulle-top.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }
@@ -949,7 +929,6 @@ a.webmestre.last-small {
 
 a.auteur.last-small {
 	background-color: #ff6b6b;
-	background-image: url(../img/global/liste-crayon-small.png);
 	background-repeat: no-repeat;
 	background-position: center;
 }
@@ -1168,7 +1147,6 @@ a:hover.spip_out {
 	border-radius: 20px 20px 20px 20px;
 	behavior: url(../js/PIE.php);
 	cursor: pointer;
-	background-image: url(../img/ecriture/bt-plus.png);
 	text-align: left;
 	background-repeat: no-repeat;
 	background-position: center;
@@ -1190,7 +1168,6 @@ a:hover.spip_out {
 	color: #FFF;
 	float: left;
 	font-size: 12px;
-	background-image: url(../img/ecriture/forum-fond-pastille.png);
 	background-repeat: no-repeat;
 	background-position: 460px 15px;
 }
@@ -1246,14 +1223,12 @@ a:hover.spip_out {
 
 .ecriture-wip-bloc.strong a {
 	background-color: #ff6b6b;
-	background-image: url(../img/global/liste-crayon.png);
 	background-repeat: no-repeat;
 	background-position: 8px 8px;
 }
 
 .ecriture-wip-bloc.light a {
 	background-color: #ffc4c4;
-	background-image: url(../img/global/liste-oeil.png);
 	background-repeat: no-repeat;
 	background-position: 12px 16px;
 }
@@ -1269,7 +1244,6 @@ a:hover.spip_out {
 	color: #FFF;
 	font-size: 14px;
 	font-weight: bold;
-	background-image: url(../img/global/wip-pastille.png);
 	background-repeat: no-repeat;
 }
 
@@ -1400,7 +1374,6 @@ a:hover.spip_out {
 	border-radius: 20px 20px 20px 20px;
 	behavior: url(../js/PIE.php);
 	cursor: pointer;
-	background-image: url(../img/global/close.png);
 	text-align: left;
 	background-repeat: no-repeat;
 	background-position: center;
@@ -1935,10 +1908,6 @@ h1.prologue {
 	padding: 0px;
 }
 
-#cboxLoadingGraphic {
-	background: url(../img/colorbox/loading.gif) no-repeat center center;
-}
-
 #cboxLoadingOverlay {
 	background: #556270;
 }
@@ -1966,7 +1935,6 @@ h1.prologue {
 	height: 20px;
 	position: absolute;
 	top: -20px;
-	background: url(../img/colorbox/controls.png) no-repeat 0 0;
 }
 
 #cboxPrevious {
