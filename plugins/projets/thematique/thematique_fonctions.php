@@ -1120,14 +1120,15 @@ function classe_numero($id_rubrique) {
 }
 
 /**
- * Icône (emoji) d'une classe, dérivée de son id_rubrique via classe_numero().
+ * Icône (emoji) d'une classe, dérivée de son id_rubrique via classe_numero()
+ * (liste commune aux CCN : ccn_animal()).
  *
  * @param int $id_rubrique
  * @return string
  */
 function classe_icone($id_rubrique) {
-	$icones = ['🐝', '🦩', '🦉', '🦔', '🐟', '🐙', '🐜', '🦁', '🦋', '🦊'];
-	return $icones[classe_numero($id_rubrique)] ?? '';
+	include_spip('inc/ccn_animaux');
+	return ccn_animal(classe_numero($id_rubrique));
 }
 
 /**
