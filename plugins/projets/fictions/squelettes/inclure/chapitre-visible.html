@@ -5,7 +5,7 @@ RUBRIQUE.HTML > CHAPITRE-VISIBLE.HTML
 <BOUCLE_article_verrouille(ARTICLES){id_article}>
 <div class="ecriture-chapitre">
 	<div class="ecriture-chapitre-picto">
-		<img src="#CHEMIN{img/ecriture/picto-oeil.png}" alt="<:fictions:chapitre_visible:>" width="50" height="50" />
+		<span class="picto-en-cours" role="img" aria-label="<:fictions:chapitre_visible:>">[(#CHEMIN{img/ecriture/picto-oeil.svg}|balise_svg)]</span>
 	</div>
 	<INCLURE{fond=inclure/chapitre-titre, id_article} />
 	<div class="ecriture-chapitre-auteur">
@@ -24,7 +24,7 @@ RUBRIQUE.HTML > CHAPITRE-VISIBLE.HTML
 </div>
 <!-- SCRIPT  -->
 <div class="script-forum-fleche">
-	<img src="#CHEMIN{img/ecriture/fleche_script_ecrivain.png}" alt="" width="44" height="17" />
+	[(#CHEMIN{img/ecriture/fleche-script.svg}|balise_svg)]
 </div>
 <div class="script-ecrivain">
 	<button type="button" class="script-open-close open-script-ecrivain" aria-expanded="false" aria-controls="slideup-script-ecrivain-#ID_ARTICLE" aria-label="<:fictions:afficher_le_script:>"></button>

@@ -5,7 +5,7 @@ RUBRIQUE.HTML > CHAPITRE-ECRITURE.HTML
 <BOUCLE_article(ARTICLES){id_article}{statut=prop}>
 <div class="ecriture-chapitre">
 	<div class="ecriture-chapitre-picto">
-		<img src="#CHEMIN{img/ecriture/picto-crayon.png}" alt="<:fictions:edition_en_cours:>" width="50" height="50" />
+		<span class="picto-en-cours" role="img" aria-label="<:fictions:edition_en_cours:>">[(#CHEMIN{img/ecriture/picto-crayon.svg}|balise_svg)]</span>
 	</div>
 	<INCLURE{fond=inclure/chapitre-titre, id_article} />
 	<div class="ecriture-chapitre-auteur">

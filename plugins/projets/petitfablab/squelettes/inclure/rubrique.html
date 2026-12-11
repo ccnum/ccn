@@ -100,7 +100,7 @@
 		</B_cadavres>
 		[(#GET{total_boucle}|=={5}|non)
 			<div class="ecriture-chapitre-picto">
-				<img src="#CHEMIN{img/ecriture/picto-crayon.png}" width="50" height="50" />
+				<span class="rouge3">[(#CHEMIN{img/ecriture/picto-crayon.svg}|balise_svg)]</span>
 			</div>
 			#FORMULAIRE_EDITER_ARTICLE{oui, #ID_RUBRIQUE, #SELF|parametre_url{var_mode,recalcul}}
 		]
@@ -179,13 +179,6 @@
 		}, 200);
 
 		// ROLLOVER
-		$('.script-ecrivain-edit').mouseover(function() {
-			$(this).prev().find('img').attr('src','#CHEMIN{img/ecriture/fleche_script_ecrivain_hover.png}');
-		});
-		$('.script-ecrivain-edit').mouseout(function() {
-			$(this).prev().find('img').attr('src','#CHEMIN{img/ecriture/fleche_script_ecrivain.png}');
-		});
-
 		$('.forum_bt').mouseover(function() {
 			$('#script-forum-fleche-roll').find('img').attr('src','#CHEMIN{img/ecriture/fleche_forum_hover.png}');
 		});

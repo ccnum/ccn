@@ -100,23 +100,4 @@ $(document).ready(function() {
 		$('.crayon-html:not(.crayon-en-place) .crayon-active').css({'background-color':'#FFF', color:'#000', height:'300px', 'font-size':'13px', 'line-height':'18px', width:'516px'});
 		$('.crayon-html:not(.crayon-en-place) .formulaire_crayon').css({position:'absolute', width:'520px', height:'500px', top:'50%', left:'50%', 'margin-left':'-250px', 'margin-top':'-150px'});
 	}, 200);
-
-	// Rollover flèche script écrivain : dérivé du nom de fichier _hover.
-	// Actif tant que le bloc est survolé ou contient le focus clavier.
-	$('.script-ecrivain-edit').each(function() {
-		var img = $(this).prev('.script-forum-fleche').find('img');
-		var normal = img.attr('src');
-		if (!normal) {
-			return;
-		}
-		var survol = false, focus = false;
-		function maj() {
-			img.attr('src', survol || focus ? normal.replace(/\.png$/, '_hover.png') : normal);
-		}
-		$(this)
-			.on('mouseenter', function() { survol = true; maj(); })
-			.on('mouseleave', function() { survol = false; maj(); })
-			.on('focusin', function() { focus = true; maj(); })
-			.on('focusout', function() { focus = false; maj(); });
-	});
 });
