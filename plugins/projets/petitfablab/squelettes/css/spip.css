@@ -612,8 +612,34 @@ a.spip_out {
 	color: #FFF;
 	float: left;
 	font-size: 12px;
-	background-repeat: no-repeat;
-	background-position: 460px 15px;
+}
+
+/* picto d'en-tête d'écriture (inclure/rubrique.html) */
+.ecriture-chapitre-picto .pastille-etoile {
+	display: block;
+	width: 50px;
+	height: 50px;
+	background: #ff6b6b;
+}
+
+/* picto script (inclure/logos-script-forum.html) : SVG en ligne (fill
+currentColor), estompé tant qu'il n'y a pas de script */
+.picto-lien {
+	display: inline-block;
+	color: #ff6b6b;
+}
+
+.picto-lien svg {
+	display: block;
+}
+
+.picto-lien.picto-vide {
+	color: rgb(0 0 0 / 0.2);
+}
+
+.picto-lien:hover,
+.picto-lien:focus-visible {
+	color: #ff6b6b;
 }
 
 .ecriture-wip-bloc a {

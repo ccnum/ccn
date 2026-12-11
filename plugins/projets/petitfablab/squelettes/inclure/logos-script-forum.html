@@ -8,31 +8,11 @@
 	[(#CLASS|=={nodiv}|non)
 	<div class="#CLASS">
 	]
-		<!-- SCRIPT -->
-		<a href="[(#URL_PAGE{lecture-script,id_article=#ID_ARTICLE})]" class="mediabox boxIframe boxWidth-520px boxHeight-80pc">
-			[(#GET{script}|oui)
-				<img src="[(#CHEMIN{img/lecture/bt_script_hover.png})]"
-					onmouseover="this.src='#CHEMIN{img/lecture/bt_script_hover.png}';"
-					onmouseout="this.src='[(#CHEMIN{img/lecture/bt_script_hover.png})]';"
-					width="30" height="30" title="<:petitfablab:acceder_a_la_fiche_script:>"
-				/>
-			]
-			[(#GET{script}|non)
-				<img src="[(#CHEMIN{img/lecture/bt_script.png})]"
-					onmouseover="this.src='#CHEMIN{img/lecture/bt_script_hover.png}';"
-					onmouseout="this.src='[(#CHEMIN{img/lecture/bt_script.png})]';"
-					width="30" height="30" title="fiche script vide"
-				/>
-			]
+		<!-- SCRIPT : picto SVG du socle en currentColor (css/spip.css, .picto-lien) -->
+		<a href="[(#URL_PAGE{lecture-script,id_article=#ID_ARTICLE})]" class="mediabox boxIframe boxWidth-520px boxHeight-80pc picto-lien[ (#GET{script}|non)picto-vide]"
+			title="[(#GET{script}|?{'petitfablab:acceder_a_la_fiche_script','petitfablab:fiche_script_vide'}|_T|attribut_html)]">
+			[(#CHEMIN{img/lecture/picto-script.svg}|balise_svg)]
 		</a>
-	<!-- FORUM
-		[(#GET{forum}|oui)
-		<a href="#URL_SITE_SPIP/?page=[(#SESSION{id_auteur}|non|?{'lecture-',''})]forum&id_article=#ID_ARTICLE" class="mediabox boxIframe boxWidth-730px boxHeight-97pc"><img src="[(#CHEMIN{img/lecture/bt_forum_hover.png})]" onmouseover="this.src='#CHEMIN{img/lecture/bt_forum_hover.png}';" onmouseout="this.src='[(#CHEMIN{img/lecture/bt_forum_hover.png})]';" width="30" height="30" title="voir le forum"/></a>
-		]
-		[(#GET{forum}|non)
-		<a href="#URL_SITE_SPIP/?page=[(#SESSION{id_auteur}|non|?{'lecture-',''})]forum&id_article=#ID_ARTICLE" class="mediabox boxIframe boxWidth-730px boxHeight-97pc"><img src="[(#CHEMIN{img/lecture/bt_forum.png})]" onmouseover="this.src='#CHEMIN{img/lecture/bt_forum_hover.png}';" onmouseout="this.src='[(#CHEMIN{img/lecture/bt_forum.png})]';" width="30" height="30" title="accéder au forum" /></a>
-		]
-	-->
 	[(#CLASS|=={nodiv}|non)
 	</div>
 	]

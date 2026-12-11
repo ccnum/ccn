@@ -764,8 +764,37 @@ a.spip_out {
 	font-family: var(--fictions-police);
 	float: left;
 	font-size: 12px;
-	background-repeat: no-repeat;
-	background-position: 460px 15px;
+}
+
+/* pastille du nombre de messages (.pastille-etoile), à la place de l'ancienne
+image de fond de .forum_bt */
+.forum_bt .forum-nb-message {
+	width: 42px;
+	height: 42px;
+	line-height: 42px;
+	padding: 0;
+	margin: -8px -2px -10px 0;
+	background: var(--grille-moi);
+}
+
+/* pictos script / forum (inclure/logos-script-forum.html) : SVG en ligne
+(fill currentColor), estompés tant qu'il n'y a ni script ni message */
+.picto-lien {
+	display: inline-block;
+	color: var(--grille-moi);
+}
+
+.picto-lien svg {
+	display: block;
+}
+
+.picto-lien.picto-vide {
+	color: rgb(0 0 0 / 0.2);
+}
+
+.picto-lien:hover,
+.picto-lien:focus-visible {
+	color: var(--grille-moi-fonce);
 }
 
 .ecriture-wip-bloc a {
@@ -1183,12 +1212,3 @@ a.spip_out {
 /* -------------------- */
 
 /* ------------------- */
-
-/* Pictogramme du lien « Salle des profs » du pied de page (masqué) */
-.footer-forum-picto {
-	height: 20px;
-	line-height: 20px;
-	vertical-align: middle;
-	padding-left: 5px;
-	display: none;
-}

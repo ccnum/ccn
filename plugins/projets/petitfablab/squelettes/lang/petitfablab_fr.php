@@ -17,6 +17,9 @@ return [
 	'ecrire'                            => 'écrire',
 	'et_les_histoires_terminees'        => 'Et les histoires terminées :',
 
+	// F
+	'fiche_script_vide'                 => 'fiche script vide',
+
 	// G
 	'grille_histoires_en_cours'         => 'Voici la grille des histoires en cours d’écriture :',
 

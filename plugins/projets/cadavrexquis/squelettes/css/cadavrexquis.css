@@ -1109,9 +1109,11 @@ li#m0 {
 	background-image: url('../img/ecriture/bt-moins.png');
 }
 
-/* fictions et petitfablab */
-.forum_bt {
-	background-image: url(../img/ecriture/forum-fond-pastille.png);
+/* pastille en étoile (nombre de messages du forum de fictions, picto
+d'en-tête d'écriture de petitfablab) : sa taille et sa couleur de fond sont
+données par chaque site */
+.pastille-etoile {
+	clip-path: polygon(50% 0%, 56.6% 8.5%, 65.5% 2.4%, 69.1% 12.6%, 79.4% 9.5%, 79.7% 20.3%, 90.5% 20.6%, 87.4% 30.9%, 97.6% 34.5%, 91.5% 43.4%, 100% 50%, 91.5% 56.6%, 97.6% 65.5%, 87.4% 69.1%, 90.5% 79.4%, 79.7% 79.7%, 79.4% 90.5%, 69.1% 87.4%, 65.5% 97.6%, 56.6% 91.5%, 50% 100%, 43.4% 91.5%, 34.5% 97.6%, 30.9% 87.4%, 20.6% 90.5%, 20.3% 79.7%, 9.5% 79.4%, 12.6% 69.1%, 2.4% 65.5%, 8.5% 56.6%, 0% 50%, 8.5% 43.4%, 2.4% 34.5%, 12.6% 30.9%, 9.5% 20.6%, 20.3% 20.3%, 20.6% 9.5%, 30.9% 12.6%, 34.5% 2.4%, 43.4% 8.5%);
 }
 
 /* fictions et petitfablab */
