@@ -56,7 +56,8 @@ function afficher_tooltip_liste(el, decalage_gauche) {
 }
 
 function resize_global_content() {
-    var h = $(window).height() - 61;
+    // hauteur du livre (#global) : fenêtre - 20px de marge haute - 40px de footer
+    var h = $(window).height() - 60;
     $('.global-content').height(h);
     var stitches_margin = ((h - 60) - 258) / 4;
     $('.stitches-inner').css({'margin-top': stitches_margin});

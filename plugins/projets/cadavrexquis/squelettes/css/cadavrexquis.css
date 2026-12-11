@@ -183,22 +183,66 @@ body.mobile {
 	overflow: auto;
 }
 
+/* Le livre : boîte de 980px entre la marge haute (20px) et le footer (40px),
+dessinée par des couches de fond (la première au-dessus) :
+- le pli de la reliure (--reliure : au milieu en lecture, décalé à gauche sur
+  les pages à grille) ;
+- l'ombre de chaque page sur celle du dessous, sur les côtés ;
+- trois pages empilées, chacune plus large de 5px de chaque côté et plus
+  courte de 7px puis 5px en haut et en bas : leurs marches font les coins,
+  arrondis par un quart de cercle de la couleur du fond de page (--coin-*).
+La hauteur de .global-content (resize_global_content) est celle de cette boîte. */
+#global,
 #global-ecriture {
-	margin-left: auto;
-	margin-right: auto;
+	--reliure: 490px;
+	--ombre-gauche: linear-gradient(to right, #fafafa 0 1px, #efefef 1px 2px, #dedede 2px);
+	--ombre-droite: linear-gradient(to right, #dedede 0 1px, #efefef 1px 2px, #fafafa 2px);
+	--page: linear-gradient(#fff, #fff);
+	--coin-hg: radial-gradient(circle at 100% 100%, rgb(85 98 112 / 0) 2.5px, #556270 3px);
+	--coin-hd: radial-gradient(circle at 0 100%, rgb(85 98 112 / 0) 2.5px, #556270 3px);
+	--coin-bg: radial-gradient(circle at 100% 0, rgb(85 98 112 / 0) 2.5px, #556270 3px);
+	--coin-bd: radial-gradient(circle at 0 0, rgb(85 98 112 / 0) 2.5px, #556270 3px);
+	box-sizing: border-box;
 	width: 980px;
-	height: 100%;
-	min-height: 100%;
+	height: calc(100% - 60px);
+	margin: 0 auto;
+	/* décalé plutôt qu'une marge haute, qui fusionnerait avec celle du body
+	et ferait défiler la page de 20px */
+	position: relative;
+	top: 20px;
 	text-align: left;
+	background:
+		var(--coin-hg) 10px 0 / 3px 3px,
+		var(--coin-hd) 967px 0 / 3px 3px,
+		var(--coin-bg) 10px 100% / 3px 3px,
+		var(--coin-bd) 967px 100% / 3px 3px,
+		var(--coin-hg) 5px 7px / 3px 3px,
+		var(--coin-hd) 972px 7px / 3px 3px,
+		var(--coin-bg) 5px calc(100% - 7px) / 3px 3px,
+		var(--coin-bd) 972px calc(100% - 7px) / 3px 3px,
+		var(--coin-hg) 0 12px / 3px 3px,
+		var(--coin-hd) 977px 12px / 3px 3px,
+		var(--coin-bg) 0 calc(100% - 12px) / 3px 3px,
+		var(--coin-bd) 977px calc(100% - 12px) / 3px 3px,
+		linear-gradient(to right,
+			rgb(237 237 237 / 0) calc(var(--reliure) - 76px),
+			#ededed var(--reliure),
+			#cfcfcf var(--reliure) calc(var(--reliure) + 1px),
+			#e0e0e0 calc(var(--reliure) + 1px),
+			rgb(224 224 224 / 0) calc(var(--reliure) + 79px))
+			10px 0 / 960px 100%,
+		var(--ombre-gauche) 7px 7px / 3px calc(100% - 14px),
+		var(--ombre-droite) 970px 7px / 3px calc(100% - 14px),
+		var(--ombre-gauche) 2px 12px / 3px calc(100% - 24px),
+		var(--ombre-droite) 975px 12px / 3px calc(100% - 24px),
+		var(--page) 10px 0 / 960px 100%,
+		var(--page) 5px 7px / 970px calc(100% - 14px),
+		var(--page) 0 12px / 980px calc(100% - 24px);
 	background-repeat: no-repeat;
-	background-repeat: repeat-y;
-
 }
 
-#global-spacer {
-	width: 980px;
-	height: 20px;
-	background-color: #556270;
+#global-ecriture {
+	--reliure: 280px;
 }
 
 .global-content::-webkit-scrollbar { width: 6px; }
@@ -249,36 +293,10 @@ body.mobile {
 	clear: both;
 }
 
-#book-top-left {
-	position: absolute;
-	top: 20px;
-	left: 50%;
-	margin-left: -490px;
-	z-index: 100;
-}
-
-#book-top-right {
-	position: absolute;
-	top: 20px;
-	left: 50%;
-	margin-left: 476px;
-	z-index: 100;
-}
-
-#book-bottom-left {
-	position: absolute;
-	bottom: 40px;
-	left: 50%;
-	margin-left: -490px;
-	z-index: 100;
-}
-
-#book-bottom-right {
-	position: absolute;
-	bottom: 40px;
-	left: 50%;
-	margin-left: 476px;
-	z-index: 100;
+/* pointes de la reliure en haut et en bas du livre : images en bloc, sinon
+l'espace sous la ligne de base du texte les décolle du bord */
+[id^="book-middle-"] img {
+	display: block;
 }
 
 #book-middle-top {
@@ -1049,16 +1067,6 @@ div.texte-presentation.texte-presentation-sommaire {
  * Le reste des règles (couleurs, tailles, positions au survol) reste dans le
  * spip.css du plugin, chargé après cette feuille (inclure/head-commun.html).
  */
-
-/* fictions et petitfablab */
-#global {
-	background-image: url(../img/global/bg-book.png);
-}
-
-/* fictions et petitfablab */
-#global-ecriture {
-	background-image: url(../img/global/bg-book-ecriture.png);
-}
 
 /* fictions et petitfablab */
 #countdown-blog li {

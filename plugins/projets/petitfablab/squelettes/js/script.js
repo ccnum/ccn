@@ -3,7 +3,7 @@
 // RESIZE : hauteur du livre ajustée à la fenêtre
 function resize_global_content() {
 	h = $(window).height();
-	h -=61;
+	h -= 60; // hauteur du livre (#global) : fenêtre - 20px de marge haute - 40px de footer
 	$('.global-content').height(h);
 	stitches_margin = ((h-60) - 258)/4;
 	$(".stitches-inner").css({'margin-top':stitches_margin});
