@@ -120,6 +120,20 @@
 	color: #ff6b6b;
 }
 
+/* boutons du prologue en SVG en ligne (fill currentColor) : corail, noir au survol */
+.bt-prologue {
+	color: #ff6b6b;
+}
+
+.bt-prologue svg {
+	display: block;
+}
+
+#open_prologue:hover .bt-prologue,
+#close_prologue:hover .bt-prologue {
+	color: #050505;
+}
+
 .bleu2 {
 	border-color: #556270;
 }

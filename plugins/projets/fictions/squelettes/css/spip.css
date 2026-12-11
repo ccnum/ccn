@@ -600,6 +600,21 @@ après .texte_courant, dont il remplace le padding et la largeur */
 	border: 0;
 }
 
+/* boutons du prologue en SVG en ligne (fill currentColor), comme les pictos
+des chapitres ci-dessous */
+.bt-prologue {
+	color: var(--grille-moi);
+}
+
+.bt-prologue:hover,
+.bt-prologue:focus-visible {
+	color: var(--grille-moi-fonce);
+}
+
+.bt-prologue svg {
+	display: block;
+}
+
 /* pictos et flèche du script en SVG en ligne (img/ecriture/*.svg, filtre
 balise_svg) : leur couleur est celle du texte (fill currentColor) */
 .picto-en-cours,
