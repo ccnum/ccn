@@ -106,7 +106,3 @@ body.page_entravaux p.retour a {
 body.page_entravaux p.retour a:hover {
 	background-color: rgba(255, 255, 255, .3);
 }
-
-body.page_entravaux.page_login_sos #icone_travaux {
-
-}

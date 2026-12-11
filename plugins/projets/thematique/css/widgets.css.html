@@ -4,43 +4,6 @@
 /* Petits composants génériques et réutilisables (indépendants du
 menu, des cartes de contenu ou de la sidebar). */
 
-.char-counter-wrap {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	margin-top: 4px;
-}
-
-.char-counter-bar {
-	flex: 1;
-	height: 4px;
-	background: rgba(0, 0, 0, 0.1);
-	border-radius: 2px;
-	overflow: hidden;
-}
-
-.char-counter-fill {
-	height: 100%;
-	width: 0%;
-	background: var(--color-tonic);
-	border-radius: 2px;
-	transition: width 0.1s ease, background 0.2s ease;
-}
-
-.char-counter-fill.warn {
-	background: #f0a500;
-}
-
-.char-counter-fill.full {
-	background: #d9534f;
-}
-
-.char-counter {
-	flex-shrink: 0;
-	font-size: 11px;
-	color: var(--color-text-light, #888);
-}
-
 /*--- Notations ---*/
 .formulaire_jaime_flottant {
 	margin-bottom: -70px;
@@ -169,7 +132,6 @@ div.jaimeplus {
 	bottom: -20px;
 	top: auto;
 }
-
 
 /* -- SocialTags -- */
 div.socialtags {

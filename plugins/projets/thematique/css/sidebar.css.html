@@ -21,8 +21,7 @@
 	overflow: hidden;
 }
 
-.popup:has(.publier-article-container) .bloc_texte,
-.popup:has(.publier-article-container) #entete_contenu {
+.popup:has(.publier-article-container) .bloc_texte {
 	height: 100%;
 	min-height: 0;
 	box-sizing: border-box;
@@ -32,7 +31,7 @@
 	text-decoration: underline;
 }
 
-.popup .bloc_option_doc a, .popup .bloc_option_doc a:hover, .popup #menug a {
+.popup .bloc_option_doc a, .popup .bloc_option_doc a:hover {
 	text-decoration: none;
 }
 
@@ -49,15 +48,6 @@
 
 .hac img {
 	border: 0px;
-}
-
-.popup .bloc_publier_repondre .popup_titre {
-	margin-bottom: 0;
-}
-
-.popup .bloc_publier_repondre .bloc_texte {
-	padding-top: 0;
-	padding-bottom: 0;
 }
 
 /* Bloc de titre principal de la modalbox */
@@ -108,7 +98,6 @@
 	font-size: 11px;
 	line-height: 15px;
 }
-
 
 .popup .bloc_texte .spip_documents,
 .popup .bloc_documents .portfolio {
@@ -173,10 +162,6 @@
 	background: rgba(255,255,255,.4);
 	box-shadow: none;
 	height: 400px
-}
-
-#entete_contenu.popup_new_article {
-	margin-inline: -40px;
 }
 
 .popup_new_article .formulaire_spip {
@@ -268,7 +253,6 @@
 	display: block;
 }
 
-
 .popup .popup_titre_evenements {
 	margin: 0;
 	padding: 50px 40px 30px 40px;
@@ -308,7 +292,6 @@
 	line-height: 15px;
 	display: block;
 }
-
 
 .sidebar_bubble.separation_binome {
 	width: 100%;
@@ -421,22 +404,9 @@
 	order: 3;
 }
 
-.reponse_entete > .bouton_publier,
 .reponse_entete > .bouton_modifier {
 	margin-left: auto;
 	flex-shrink: 0;
-}
-
-.sidebar_publier {
-	display: flex;
-	align-items: center;
-    white-space: nowrap;
-	background-color: white;
-	padding: 10px;
-	height: 1.4rem;
-}
-.sidebar-texte-encadre {
-	width: fit-content;
 }
 
 .hasSidebarExpanded .call_sidebar_main {
@@ -455,14 +425,6 @@
 
 .hasLateralSidebarExpanded #sidebar_lateral_around {
 	width: var(--sidebar-lateral-width);
-}
-
-.sidebar_main_around_full {
-	width: 100% !important;
-}
-
-.sidebar_lateral_around_hide {
-	width: 0 !important;
 }
 
 #loading_feedback,
@@ -491,67 +453,6 @@
 	transform: translate(-50%, -50%) scale(1)
 }
 
-.ressources_classes_around {
-	padding: 10px;
-	background-color: white;
-}
-
-.ressources_no_color .ressources_classes {
-	background-color: #5c6a6f;
-}
-
-.ressources_classes {
-	padding: 0 0 15px 0;
-	border-radius: 3px;
-	margin-top: 0;
-	color: white;
-	text-decoration: none !important
-}
-
-.ressources_classes a {
-	text-decoration: none !important
-}
-
-.ressources_classe_nom {
-	color: white;
-    display: block;
-    padding: 8px 20px 8px 20px;
-    margin: 0px 0px;
-    border-radius: 1px;
-    line-height: 16px;
-    font-size: 13px;
-	text-decoration: none !important;
-}
-
-li > .ressources_classe_nom {
-	background-color: #5f6b6f;
-}
-
-.ressources_classe_nom:hover {
-	background: rgba(0,0,0,.2);
-	color: white;
-}
-
-.ressources_classes ul {
-	margin-top: 10px;
-}
-
-.ressources_classe_consignes {
-	margin-top: 0px;
-}
-.ressources_classe_consignes a {
-	color: white;
-	display: block;
-	padding: 8px 20px 8px 20px;
-	margin: 0px 0px;
-	border-radius: 1px;
-	line-height: 16px;
-	font-size: 13px;
-}
-.ressources_classe_consignes a:hover {
-	background: rgba(0,0,0,.2);
-}
-
 .edit_groupe_travail .bloc_option_doc .photo {
 	background: transparent;
 	float: right;
@@ -566,25 +467,6 @@ a.lien_ajouter { cursor: pointer; color: #58ab27; padding-right: 25px; font-weig
 a.liens_voir { cursor: pointer; color: #333; font-weight: normal;}
 a.lien_modifier { cursor: pointer; color: #333; font-weight: normal;}
 
-a.liens_supprimer { cursor: pointer; color: red; font-weight: normal;}
-a.liens_supprimer:hover { }
-
-a.liens_forum { color: #00a5db; font-weight: normal;}
-a.liens_forum:hover { }
-
-
-/* --- Silder d'aide --- */
-#slide1 p {
-	position: absolute;
-	text-align: center;
-	color: var(--color-default);
-	font-size: 1.7vw;
-	top: 50%;
-	transform: translateY(-50%);
-	width: 100%;
-	padding: 0 15px 0 15px;
-}
-
 .slider img {
 	width: 100%;
 }
@@ -593,20 +475,6 @@ a.liens_forum:hover { }
 
 .popup_consigne .formulaire_formidable .submit {display: none;}
 .popup_consigne .formulaire_formidable textarea { color: white; }
-
-.ombre_portee
-{	background-color: white;
-	border: 3px solid white;
-	box-shadow: 2px 2px 6px #ccc;
-}
-
-.ombre_portee_bande
-{	background-color: white;
-	border: 3px solid white;
-	box-shadow: 2px 2px 6px #ccc;
-	margin-left: 5px;
-	margin-right: 5px;
-}
 
 /* -------- Surcharges du classique ----------*/
 
@@ -702,12 +570,6 @@ li a, li a:hover {
 	background-position: 24px 50% !important;
 }
 
-.bloc_option_doc_reply {
-	background-image: url([(#CHEMIN{img/reply.svg}|image_reduire{25}|extraire_attribut{src})]);
-	background-size: 27px auto;
-	background-position: 22px 49% !important;
-}
-
 .bloc_option_doc_people {
 	background-image: url([(#CHEMIN{img/people.svg}|image_reduire{25}|extraire_attribut{src})]);
 	background-size: 27px auto;
@@ -770,29 +632,6 @@ li a, li a:hover {
 	background: transparent;
 }
 
-.portfolio_logo_around {
-	display: inline-block;
-	vertical-align: middle;
-	width: 45px;
-	height: 45px;
-	text-align: center;
-	margin-right: 10px;
-	padding-top: 9px;
-	box-sizing: border-box;
-	overflow: hidden;
-}
-
-.portfolio_logo {
-	height: 27px;
-	width: auto;
-}
-.portfolio_titre {
-	display: inline-block;
-	vertical-align: middle;
-	font-size: 14px;
-	width: 260px;
-	color: var(--color-default);
-}
 .portfolio {
 	> .spip_documents {
 		display: flex;
@@ -1118,7 +957,6 @@ les styles de composants). */
 	display: none;
 }
 
-
 /* * * * * * * * * * * * * * * * * * * * * */
 
 #timeline {
@@ -1232,7 +1070,6 @@ les styles de composants). */
 	-moz-user-select: none;
 	user-select: none;
 }
-
 
 #sidebar {
 	position: fixed;
@@ -1470,11 +1307,6 @@ coller juste après le texte. */
 	z-index: 105;
 }
 
-.show_livrables #livrables {
-	opacity: 1;
-	pointer-events: all;
-}
-
 .show_blogs .connecteur_timeline,
 .show_evenements .connecteur_timeline {
 				transition: opacity 300ms ease;
@@ -1522,7 +1354,6 @@ coller juste après le texte. */
     margin-top: 10px;
 	cursor: pointer;
 }
-
 
 .livrable .profil {
 	display: flex;
@@ -1678,13 +1509,6 @@ coller juste après le texte. */
 	grid-row: 1;
 }
 
-#header-reactions {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	white-space: nowrap;
-}
-
 #header-col-left .photo {
     width: 50px;
     height: 50px;
@@ -1829,7 +1653,6 @@ coller juste après le texte. */
     width: 100%;
 }
 
-
 .image-classe-dans-reponse > .logo > .logo_menu_classe {
 	background-color: inherit !important;
 }
@@ -1852,14 +1675,6 @@ ailleurs, ex: le menu du bas). */
 	outline: none;
 }
 
-#etape-1-container {
-
-}
-
-#etape-2-container {
-	display: none;
-}
-
 .compteur-caracteres {
 	display: flex;
 	justify-content: flex-end;
@@ -1868,34 +1683,10 @@ ailleurs, ex: le menu du bas). */
 	color: red;
 }
 
-.bouton-publication-article {
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	gap: 2px;
-	color: white;
-	font-family: Poppins;
-	font-size: 0.95rem;
-	font-weight: 500;
-	background-color: var(--color-tonic);
-	width: auto;
-	white-space: nowrap;
-	border-radius: 0.5rem;
-	padding: 12px 24px;
-	cursor: pointer;
-}
-
-.texte-etpae-suivante {
-	flex: 4;
-}
-
 .icon-left-arrow {
 	--svg: url("#CHEMIN{img/arrow-left.svg}");
 	flex: 1;
 	border: 0px solid black;
-}
-#titre_mission_publiee {
-	width: 100%;
 }
 
 #texte_mission_publiee {
@@ -1915,17 +1706,14 @@ ailleurs, ex: le menu du bas). */
 	position: relative;
 }
 
-
 .page-inner {
 	box-sizing: border-box;   /* le padding est inclus dans la hauteur */
 	padding: var(--marge-y) var(--marge-x);
 	height: 100%;             /* ou flex: 1 si le parent est en flex column */
 	min-height: 0;
 
-
 	flex: 1;
 }
-
 
 .publier-article-header > .page-inner {
   min-height: calc(var(--close-size) + 2 * var(--marge-y));

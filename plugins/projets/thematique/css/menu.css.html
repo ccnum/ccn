@@ -24,7 +24,6 @@
     align-items: center;
 }
 
-
 /* Select */
 .select {
 	position: relative;
@@ -85,7 +84,6 @@
 
 /* Arrow */
 
-
 /* Menu Bas */
 #menu_bas.zone-menu ul {
 	width: 100%;
@@ -137,10 +135,6 @@
 #menu_bas .col {
 	display: inline-block;
 	vertical-align: top;
-}
-
-#zone_bas, #zone_bas a {
-	font-size: var(--font-size1-bas);
 }
 
 /* ================================================================ */
@@ -426,12 +420,9 @@
 	background-color: var(--background-color-hover);
 }
 
-
-
 .tooltip::after,
 .tooltip_bottom::after,
-.tooltip_bottom_left::after,
-.tooltip_left::after {
+.tooltip_bottom_left::after {
   content: attr(data-tip);
   position: absolute;
   background: #3C3C4A;
@@ -446,7 +437,6 @@
   pointer-events: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
-
 
 /* TOOLTIP TOP */
 .tooltip::after {
@@ -482,19 +472,6 @@
 }
 .tooltip_bottom_left:hover::after {
   transform: scale(1);
-  opacity: 1;
-}
-
-/* TOOLTIP LEFT */
-.tooltip_left::after {
-  top: 50%;
-  right: calc(100%);
-  transform: translate(0, -50%) scale(0);
-  transform-origin: center right;
-  padding: 10px;
-}
-.tooltip_left:hover::after {
-  transform: translate(0, -50%) scale(1);
   opacity: 1;
 }
 
@@ -552,32 +529,10 @@
 	}
 </BOUCLE_vue>
 
-/* Pictos haut */
-<BOUCLE_vue2(DATA){liste presentation,connecter1,connecter2,prive,ecrire,mdpperdu,inscription,profil-publication}>
-	#SET{file,#CHEMIN{img/logo_#NOM_SITE_SPIP_#VALEUR.png}|sinon{#CHEMIN{img/logo_#VALEUR.svg}}|sinon{#CHEMIN{img/logo_#VALEUR.png}}|sinon{#CHEMIN{prive/vignettes/#VALEUR.png}}|sinon{#CHEMIN{img/logo_voir.png}}}
-	[(#SET{img, #GET{file}|image_sepia{#CFCFCF}|extraire_attribut{src}})]
-	[(#SET{img2, #GET{file}|image_gamma{255}|extraire_attribut{src}})]
-	[(#SET{col1, #GET{file}|couleur_extraire})]
-	#SET{col,#CFCFCF}
-	#menu_haut.zone-menu li a.[logo_menu-(#VALEUR)]{background-color: white; background-image: url(#GET{img}); }
-	#menu_haut.zone-menu li a.[logo_menu-(#VALEUR)]:hover{background-color: #GET{col};background-image: url(#GET{img2}); }
-	[(#VALEUR|=={ecrire}|oui)
-	.zone-menu li a.[logo_menu-(#VALEUR)], .zone-menu li a.[logo_menu-(#VALEUR)]:hover{background-color: [#(#GET{col1})];}
-	]
-</BOUCLE_vue2>
-
 #menu_haut.zone-menu .icon-connecter {
 	height: 40px;
 	width: 23px;
 	vertical-align: middle;
-}
-#menu_haut.zone-menu li a.logo_menu-deconnecter {
-	background-color: white;
-	background-size: contain;
-	background-image: url(#CHEMIN{img/thumb-close.png});
-}
-#menu_haut.zone-menu li a.logo_menu-deconnecter:hover {
-	background-color: #7dd6de;
 }
 
 li.aide {
@@ -612,7 +567,3 @@ li.aide {
 	padding: 0px 11px;
 }
 
-.titre2 {
-	font-size: var(--font-size2);
-	line-height: var(--font-size2);
-}

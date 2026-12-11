@@ -67,7 +67,6 @@ option, select:not(#admin-intervenant-select), form {
 	border: 0px;
 }
 
-
 body {
 	background-color: transparent;
 	margin: 0px;
@@ -89,18 +88,6 @@ body {
 	position: relative;
 	margin: 0px;
 	float: left;
-}
-
-#zone_classe {
-	overflow: auto;
-	position: relative;
-	display: none;
-	top: 0px;
-	z-index: 200;
-	width: 98%;
-	margin: 1% 1% 0 1%;
-	float: left;
-	height: 80.2%;
 }
 
 #classes {
@@ -198,25 +185,6 @@ body {
 		.icon-connecter, .icon-down {
 			background-color: var(--color-hover);
 		}
-		.user-option {
-			display: flex;
-			align-items: center;
-			height: var(--header-height);
-		}
-	}
-	.user-option {
-		display: none;
-		padding: 0 1rem;
-		width: calc(100% - 2rem);
-	}
-	.user-option:hover {
-		.icon {
-			background-color: var(--color-default);
-		}
-		background-color: var(--color-gris-1);
-		a {
-			color: var(--color-default);
-		}
 	}
 	.connecter {
 		display: flex;
@@ -262,29 +230,6 @@ body {
 	font-weight: 500;
 }
 
-#menu_haut_ecrire {
-	background-color: var(--color-tonic);
-	width: 40px;
-	text-align: center;
-	a {
-		width: 100%;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		height: var(--header-height);
-	}
-	.icon-ecrire {
-		background-color: white;
-		width: 30px;
-	}
-	&:hover {
-	background-color: var(--background-color-hover);
-		.icon {
-			background-color: var(--color-hover) !important;
-		}
-	}
-}
-
 #menu_haut_logos,
 #menu_bas_logos {
 	display: flex;
@@ -317,7 +262,6 @@ body {
 		width: unset !important;
 	}
 }
-
 
 .logo_service_public {
 	margin: 0 auto;
@@ -354,7 +298,6 @@ body {
 	white-space: nowrap;
 }
 
-
 .logo_menu_classe_image {
 	width: 100%;
 	height: 100%;
@@ -388,7 +331,6 @@ body {
     container-type: size;
 }
 
-
 #menu_haut select label {
 	height: 22px;
 	line-height: 50px;
@@ -400,10 +342,6 @@ body {
 }
 #menu_haut_titre .selectbox .first_label {
 	color: var(--color-hover);
-}
-#menu_haut_ecrire .icon:hover {
-	background: var(--color-default);
-	color: white;
 }
 #menu_haut_titre .selectbox:hover .first_label {
 	background: var(--background-color-hover);
@@ -522,27 +460,6 @@ body {
 	margin-right: -12px;
 }
 
-#zone_bas {
-	width: 100%;
-	height: 160px;
-	padding-top: 10px;
-	z-index: 500;
-	position: absolute;
-	clear: both;
-	display: none;
-}
-.zone_bas_timeline {
-	position: absolute;
-	bottom: 10px;
-	left: auto;
-	width: 100%;
-}
-.zone_bas_classe {
-	position: absolute;
-	bottom: 83%;
-	width: 100%;
-}
-
 #connexion {
 	width: 90%;
 	margin: 4px 20px 5px;
@@ -587,7 +504,6 @@ a:hover {
 .fin { font-weight: normal; }
 .titre { font-weight: bold; }
 .petit {font-size: 0.94em;}
-#lien_public:hover, #lien_prive:hover { cursor: pointer; }
 
 .encadre-message {
 	display: flex;	
@@ -618,26 +534,9 @@ button.rempli {
 	gap: 0.4rem;
 }
 
-.sidebar_publier {
-	display: flex;
-	align-items: center;
-    white-space: nowrap;
-	background-color: white;
-	padding: 10px;
-	height: 1.4rem;
-}
-.sidebar-texte-encadre {
-	width: fit-content;
-}
-
 .sidebar-reaction-container {
 	display: flex;
 	justify-content: flex-end;
 	width: 100%;
 }
 
-.colonne-suivi-des-reponses {
-	display: flex;
-	flex-direction: column;
-	gap: 3px;
-}
