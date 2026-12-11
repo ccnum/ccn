@@ -12,11 +12,6 @@ function favoris_ccn_categories($dummy = '') {
 	];
 }
 
-/** Filtre SPIP : encode une valeur en JSON. */
-function favoris_ccn_json($val) {
-	return json_encode($val, JSON_HEX_TAG | JSON_UNESCAPED_UNICODE);
-}
-
 /**
  * Filtre SPIP : nom accessible d'un bouton de réaction, avec décompte
  * ("Réagir avec Feu, 3 réactions"). Fait en PHP plutôt qu'en assemblant

@@ -80,7 +80,7 @@ rôle de l'auteur en session, rubrique par mot-clé) sont des fonctions PHP dans
 `thematique_fonctions.php` avec un cache mémoire statique par requête (`static $cache = []`),
 appelées comme filtre SPIP (`#GET{x}|thematique_xxx`) plutôt que via un `#MODELE{}` — plus rapide
 (une requête par valeur distincte et par requête HTTP, pas par appel) et réutilisable entre
-squelettes. Exemples : `thematique_type_objet_rubrique/_article/_auteur`, `classe_numero`,
+squelettes. Exemples : `thematique_type_objet_rubrique/_article`, `classe_numero`,
 `classe_icone`, `classe_id_rubrique_forum`, `thematique_donner_role`,
 `thematique_id_rubrique_a_mot`. Si tu ajoutes une résolution répétée dans un `#MODELE{}` ou une
 boucle SPIP imbriquée non cachée, c'est probablement à migrer sur ce modèle plutôt qu'à optimiser
