@@ -30,8 +30,10 @@ function autoriser_associermots($faire, $type, $id, $qui, $opt) {
 }
 
 /**
- * #AUTORISER{lirechapitre,article,#ID_ARTICLE} : le chapitre est-il affiché à
- * l'auteur connecté (cf fictions_lecture_droits()).
+ * #AUTORISER{lirechapitre,article,#ID_ARTICLE} : l'auteur connecté peut-il lire
+ * le chapitre (cf fictions_lecture_droits()) : affiché en clair ou en écriture.
+ * Un chapitre verrouillé (en cours d'écriture par un autre, ou plus ancien que
+ * le précédent) est affiché grisé, sans son texte.
  *
  * Auparavant dans autoriser.php, que rien ne chargeait (seul ce fichier est
  * déclaré au pipeline autoriser), et nommées autoriser_<faire>_<type> alors que
@@ -39,7 +41,8 @@ function autoriser_associermots($faire, $type, $id, $qui, $opt) {
  */
 function autoriser_article_lirechapitre_dist($faire, $type, $id, $qui, $opt) {
 	include_spip('inc/fictions_autorisation');
-	return fictions_lecture_droits(intval($id), $qui)['montre'];
+	$droits = fictions_lecture_droits(intval($id), $qui);
+	return $droits['montre'] && in_array($droits['mode'], ['visible', 'ecriture'], true);
 }
 
 /**

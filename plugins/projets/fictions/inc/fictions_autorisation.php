@@ -113,7 +113,7 @@ function fictions_auteur_affecte_chapitre(int $id_auteur, int $id_article): bool
  *   N-1       : toujours visible en mode 'visible'
  *   N (dernier), auteur affecté au chapitre, période d'écriture ouverte : 'ecriture'
  *   N (dernier), autre auteur : 'verrouille'
- *   autres    : masqué
+ *   plus anciens : 'verrouille' (titre grisé, texte masqué)
  *
  * @param int $id_article ID de l'article concerné
  * @return array {montre: bool, mode: string}
@@ -160,8 +160,8 @@ function fictions_lecture_droits(int $id_article, ?array $qui = null): array {
 		return ['montre' => true, 'mode' => 'verrouille'];
 	}
 
-	// Hors de N : masqué
-	return ['montre' => false, 'mode' => ''];
+	// Plus anciens que N-1 : affichés grisés (titre, auteur), texte masqué
+	return ['montre' => true, 'mode' => 'verrouille'];
 }
 
 /**

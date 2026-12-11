@@ -1,6 +1,7 @@
 <!--
 RUBRIQUE.HTML > CHAPITRE-VERROUILLE.HTML
-(le chapitre n'est pas visible)
+(chapitre en cours d'écriture par un autre, ou plus ancien que le précédent :
+titre grisé, texte masqué, rien en clair)
  -->
 <BOUCLE_article_verrouille(ARTICLES){id_article}{statut=publie}>
 <div class="ecriture-chapitre">
@@ -19,7 +20,6 @@ RUBRIQUE.HTML > CHAPITRE-VERROUILLE.HTML
 		<INCLURE{fond=inclure/logos-script-forum,id_article,class=ecriture-chapitre-liens} />
 		<!-- LONGUEUR DE L' ARTICLE-->
 		<span class="texte-masque">[(#DESCRIPTIF|textebrut|masquerTexteChapitre{380})]</span>
-		[<div class="ecriture-chapitre-nom">(#DESCRIPTIF|textebrut|recupererDernieresLignesChapitres{380})</div>]
 	]
 
 </div>
