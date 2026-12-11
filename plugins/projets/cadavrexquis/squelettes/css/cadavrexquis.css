@@ -377,39 +377,6 @@ l'espace sous la ligne de base du texte les décolle du bord */
 	padding: 0px 10px 0px 0px;
 }
 
-#countdown-blog div.set {
-	float: left;
-}
-
-#countdown-blog h2 {
-	text-align: center;
-	font-size: 12px;
-	font-weight: none;
-}
-
-#countdown-blog ul {
-	list-style-type: none;
-	height: 103px;
-	padding: 20px 0px 5px
-}
-
-#countdown-blog li {
-	float: left;
-	width: 53px;
-	height: 103px
-}
-
-#countdown-blog li.comma {
-	width: 12px;
-}
-
-#countdown-blog div.separator {
-	float: left;
-	font: 80px Arial, sans-serif;
-	height: 103px;
-	padding: 25px 0 0;
-}
-
 #liste-cadavres {
 	margin: 30px 0px 0px 80px;
 }
@@ -556,14 +523,6 @@ l'espace sous la ligne de base du texte les décolle du bord */
 	float: left;
 }
 
-.script-college p {
-	margin: 10px 0px 0px 0px;
-}
-
-.script-college-edit {
-	margin-bottom: 30px;
-}
-
 a:hover.spip_out {
 	text-decoration: none;
 }
@@ -595,22 +554,6 @@ a:hover.spip_out {
 	padding: 3px 0px 0px 0px;
 	text-align: center;
 	width: 38px;
-}
-
-#ecriture-en-cours {
-	float: left;
-	clear: both;
-	margin: 20px 0px 20px 0px;
-}
-
-.ecriture-wip-bloc {
-	width: 220px;
-	float: left;
-	position: relative;
-}
-
-.ecriture-wip-bloc a:hover {
-	color: #000;
 }
 
 #ecriture-liste {
@@ -699,13 +642,6 @@ a:hover.spip_out {
 .forum-repondre-link a:hover {
 	color: #FFF;
 	text-decoration: none;
-}
-
-.ariaformprop {
-	background-color: #aab0b7;
-	float: left;
-	clear: both;
-	width: 400px;
 }
 
 #formulaire_forum {
@@ -807,16 +743,6 @@ a:hover.spip_out {
 	margin-left: 5px;
 }
 
-.details {
-	float: left;
-	clear: both;
-}
-
-.details a:hover {
-	text-decoration: none;
-
-}
-
 .choix {
 	float: left;
 	font-size: 12px;
@@ -829,15 +755,6 @@ a:hover.spip_out {
 	float: left;
 	display: none;
 	width: 80px;
-}
-
-#formulaire-logged-texte {
-	color: #FFF;
-	text-align: left;
-	float: left;
-	clear: both;
-	padding: 24px 0px 0px 30px;
-	font-size: 13px;
 }
 
 h1.prologue {
@@ -890,10 +807,6 @@ h1.prologue {
 	margin-top: 10px;
 }
 
-#script-college-lecture p {
-	margin-top: 10px;
-}
-
 .bt-next-prev {
 	width: 54px;
 	height: 54px;
@@ -919,103 +832,6 @@ h1.prologue {
 	top: 50%;
 	margin-top: -30px;
 	margin-left: -530px;
-}
-
-#colorbox {
-	z-index: 9999;
-	border-radius: 5px;
-}
-
-#cboxContent {
-	margin-top: 0px;
-}
-
-.cboxIframe {
-	background: #556270;
-}
-
-#cboxLoadedContent {
-	background: #000;
-	padding: 0px;
-}
-
-#cboxLoadingOverlay {
-	background: #556270;
-}
-
-#cboxTitle {
-	position: absolute;
-	top: -22px;
-	left: 0;
-	color: #000;
-}
-
-#cboxCurrent {
-	position: absolute;
-	top: -22px;
-	right: 205px;
-	text-indent: -9999px;
-}
-
-#cboxSlideshow,
-#cboxPrevious,
-#cboxNext,
-#cboxClose {
-	text-indent: -9999px;
-	width: 20px;
-	height: 20px;
-	position: absolute;
-	top: -20px;
-}
-
-#cboxPrevious {
-	background-position: 0px 0px;
-	right: 44px;
-}
-
-#cboxPrevious:hover {
-	background-position: 0px -25px;
-}
-
-#cboxNext {
-	background-position: -25px 0px;
-	right: 22px;
-}
-
-#cboxNext:hover {
-	background-position: -25px -25px;
-}
-
-#cboxClose {
-	background-position: -50px 0px;
-	right: 0;
-}
-
-#cboxClose:hover {
-	background-position: -50px -25px;
-}
-
-.cboxSlideshow_on #cboxPrevious,
-.cboxSlideshow_off #cboxPrevious {
-	right: 66px;
-}
-
-.cboxSlideshow_on #cboxSlideshow {
-	background-position: -75px -25px;
-	right: 44px;
-}
-
-.cboxSlideshow_on #cboxSlideshow:hover {
-	background-position: -100px -25px;
-}
-
-.cboxSlideshow_off #cboxSlideshow {
-	background-position: -100px 0px;
-	right: 44px;
-}
-
-.cboxSlideshow_off #cboxSlideshow:hover {
-	background-position: -75px -25px;
 }
 
 #spip-admin {
@@ -1068,27 +884,6 @@ div.texte-presentation.texte-presentation-sommaire {
  * spip.css du plugin, chargé après cette feuille (inclure/head-commun.html).
  */
 
-/* fictions et petitfablab */
-#countdown-blog li {
-	background: url(../img/countdown/filmstrip_countdown_9-0.png) 0 0 no-repeat;
-}
-
-/* fictions et petitfablab */
-#countdown-blog li#s0,
-li#m0 {
-	background: url(../img/countdown/filmstrip_countdown_5-0.png) 0 0 no-repeat;
-}
-
-/* fictions et petitfablab */
-#countdown-blog li#h0 {
-	background: url(../img/countdown/filmstrip_countdown_2-0.png) 0 0 no-repeat;
-}
-
-/* fictions et petitfablab */
-#countdown-blog li.comma {
-	background: url(../img/countdown/comma.png) 2px 75px no-repeat;
-}
-
 /* fictions */
 .liste-tooltip-inner {
 	background-image: url(../img/global/tooltip-background.png);
@@ -1116,52 +911,14 @@ données par chaque site */
 	clip-path: polygon(50% 0%, 56.6% 8.5%, 65.5% 2.4%, 69.1% 12.6%, 79.4% 9.5%, 79.7% 20.3%, 90.5% 20.6%, 87.4% 30.9%, 97.6% 34.5%, 91.5% 43.4%, 100% 50%, 91.5% 56.6%, 97.6% 65.5%, 87.4% 69.1%, 90.5% 79.4%, 79.7% 79.7%, 79.4% 90.5%, 69.1% 87.4%, 65.5% 97.6%, 56.6% 91.5%, 50% 100%, 43.4% 91.5%, 34.5% 97.6%, 30.9% 87.4%, 20.6% 90.5%, 20.3% 79.7%, 9.5% 79.4%, 12.6% 69.1%, 2.4% 65.5%, 8.5% 56.6%, 0% 50%, 8.5% 43.4%, 2.4% 34.5%, 12.6% 30.9%, 9.5% 20.6%, 20.3% 20.3%, 20.6% 9.5%, 30.9% 12.6%, 34.5% 2.4%, 43.4% 8.5%);
 }
 
-/* fictions et petitfablab */
-.ecriture-wip-bloc.strong a {
-	background-image: url(../img/global/liste-crayon.png);
-}
-
-/* fictions et petitfablab */
-.ecriture-wip-bloc.light a {
-	background-image: url(../img/global/liste-oeil.png);
-}
-
-/* fictions et petitfablab */
-.ecriture-wip-forum {
-	background-image: url(../img/global/wip-pastille.png);
-}
-
-/* fictions et petitfablab */
-#cboxLoadingGraphic {
-	background: url(../img/colorbox/loading.gif) no-repeat center center;
-}
-
-/* fictions et petitfablab */
-#cboxSlideshow,
-#cboxPrevious,
-#cboxNext,
-#cboxClose {
-	background: url(../img/colorbox/controls.png) no-repeat 0 0;
-}
-
 /* petitfablab */
 a.auteur.last {
 	background-image: url(../img/global/liste-crayon.png);
 }
 
 /* petitfablab */
-a.auteur.last-medium {
-	background-image: url(../img/global/liste-crayon-medium.png);
-}
-
-/* petitfablab */
 a.webmestre.last {
 	background-image: url(../img/global/liste-crayon.png);
-}
-
-/* petitfablab */
-a.webmestre.last-small {
-	background-image: url(../img/global/liste-crayon-small.png);
 }
 
 /* petitfablab */
@@ -1172,16 +929,6 @@ a.webmestre.last-small {
 /* petitfablab */
 #liste-tooltip-bulle {
 	background-image: url(../img/global/tooltip-bulle.png);
-}
-
-/* petitfablab */
-#liste-tooltip-bulle-top {
-	background-image: url(../img/global/tooltip-bulle-top.png);
-}
-
-/* petitfablab */
-a.auteur.last-small {
-	background-image: url(../img/global/liste-crayon-small.png);
 }
 
 /* petitfablab */

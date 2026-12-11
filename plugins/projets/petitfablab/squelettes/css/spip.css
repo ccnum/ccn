@@ -11,10 +11,6 @@
 	display: none;
 }
 
-.clear {
-	clear: both;
-}
-
 .droite {
 	float: right;
 }
@@ -55,17 +51,6 @@
 .formulaire_editer_article textarea {
 	width: 90%;
 	outline: none;
-}
-
-.cadre {
-	margin: 0px 0px 30px 10px;
-	width: 100%;
-	border-radius: 5px;
-	border: 0px;
-	padding: 23px;
-	color: #FFF;
-	float: left;
-	font-size: 12px;
 }
 
 .rouge {
@@ -155,11 +140,6 @@
 	color: #556270;
 }
 
-.bleu3 {
-	color: #556270;
-}
-
-.cadre_titre,
 .formulaire_editer_article label {
 	display: none;
 	color: #fff;
@@ -207,10 +187,6 @@ body {
 }
 
 /* -------------------- */
-/* BOOK GRAPHIQUES */
-/* -------------------- */
-
-/* -------------------- */
 /* BOUTON CONNEXION */
 /* -------------------- */
 
@@ -233,7 +209,6 @@ body {
 #bouton-connexion-texte a:hover {
 	color: #000;
 }
-
 
 /* -------------------- */
 /* SOMMAIRE */
@@ -302,17 +277,6 @@ div.texte-presentation::after {
 }
 
 /* -------------------- */
-/* COUNTDOWN */
-/* -------------------- */
-
-#countdown-blog {
-	color: #000;
-	height: 140px;
-	clear: both;
-	font-size: 12px;
-}
-
-/* -------------------- */
 /* LISTE DES CADAVRES */
 /* -------------------- */
 
@@ -333,19 +297,6 @@ div.texte-presentation::after {
 	float: left;
 }
 
-.liste-link-medium {
-	float: left;
-}
-
-.liste-link-medium a {
-	width: 25px;
-	height: 25px;
-	float: left;
-	border-radius: 2px 2px 2px 2px;
-	float: left;
-	position: relative;
-}
-
 a.verrouille {
 	background-color: #dde0e2;
 }
@@ -364,18 +315,7 @@ a.auteur.last {
 	background-position: center;
 }
 
-a.auteur.last-medium {
-	background-color: #ff6b6b;
-	background-repeat: no-repeat;
-	background-position: center;
-}
-
 a.webmestre.last {
-	background-repeat: no-repeat;
-	background-position: center;
-}
-
-a.webmestre.last-small {
 	background-repeat: no-repeat;
 	background-position: center;
 }
@@ -408,14 +348,6 @@ a.webmestre.last-small {
 	background-position: center;
 }
 
-#liste-tooltip-bulle-top {
-	width: 230px;
-	height: 8px;
-	float: left;
-	background-repeat: no-repeat;
-	background-position: center;
-}
-
 .liste-tooltip-auteur {
 	width: 120px;
 	float: left;
@@ -429,55 +361,9 @@ a.webmestre.last-small {
 /* LEGENDE CADAVRE */
 /* -------------------- */
 
-#legende-cadavre {
-	float: left;
-
-	margin: 40px 0px 0px 80px;
-}
-
-.legende-cadavre-single {
-	float: left;
-	clear: both;
-}
-
-.legende-cadavre-texte {
-	float: left;
-	font-style: italic;
-	float: left;
-	margin: 5px 0px 0px 10px;
-	font-size: 13px;
-}
-
 /* -------------------- */
 /* LISTE DES CADAVRES SMALL*/
 /* -------------------- */
-
-.liste-title-small {
-	color: #556270;
-	font-size: 11px;
-	margin: 0px 0px 2px 0px;
-	float: left;
-
-}
-
-.liste-link-small a {
-	position: relative;
-	width: 18px;
-	height: 18px;
-	float: left;
-	border-radius: 2px 2px 2px 2px;
-	float: left;
-}
-
-a.auteur.last-small {
-	background-color: #ff6b6b;
-	background-repeat: no-repeat;
-	background-position: center;
-}
-
-a.verrouille.last-small {
-	background-color: #556270;
-}
 
 /* -------------------- */
 /* PAGE ECRITURE */
@@ -557,25 +443,6 @@ hr {
 	position: relative;
 }
 
-.script-ecrivain-edit:hover {
-	background-color: #ff7a7a;
-}
-
-.script-college {
-	margin: 0px 30px 0px 60px;
-	width: 470px;
-	background-color: #ff9797;
-	border-radius: 5px 5px 5px 5px;
-	padding: 25px;
-	color: #FFF;
-	float: left;
-	position: relative;
-}
-
-.script-college-edit:hover {
-	background-color: #ffacac;
-}
-
 a.spip_out {
 	/*color:#FFF;*/
 	text-decoration: underline;
@@ -584,34 +451,6 @@ a.spip_out {
 .script-texte {
 	font-size: 13px;
 	line-height: 20px;
-}
-
-.script-open-close {
-	width: 25px;
-	height: 25px;
-	background-color: #692e2e;
-	background-color: rgba(0, 0, 0, 0.2);
-	float: right;
-	display: block;
-	border-radius: 20px 20px 20px 20px;
-	cursor: pointer;
-	text-align: left;
-	background-repeat: no-repeat;
-	background-position: center;
-	position: absolute;
-	top: 20px;
-	right: 25px;
-}
-
-.forum_bt {
-	margin: 0px 30px 30px 60px;
-	width: 475px;
-	background-color: #556270;
-	border-radius: 5px;
-	padding: 23px 18px 23px 25px;
-	color: #FFF;
-	float: left;
-	font-size: 12px;
 }
 
 /* picto d'en-tête d'écriture (inclure/rubrique.html) */
@@ -642,43 +481,6 @@ currentColor), estompé tant qu'il n'y a pas de script */
 	color: #ff6b6b;
 }
 
-.ecriture-wip-bloc a {
-	display: block;
-	width: 110px;
-	color: #FFF;
-	border-radius: 4px 4px 4px 4px;
-	margin-bottom: 5px;
-	padding: 10px 60px 10px 50px;
-	font-size: 12px;
-	position: relative;
-}
-
-.ecriture-wip-bloc.strong a {
-	background-color: #ff6b6b;
-	background-repeat: no-repeat;
-	background-position: 8px 8px;
-}
-
-.ecriture-wip-bloc.light a {
-	background-color: #ffc4c4;
-	background-repeat: no-repeat;
-	background-position: 12px 16px;
-}
-
-.ecriture-wip-forum {
-	position: absolute;
-	top: 10px;
-	right: 10px;
-	width: 32px;
-	height: 32px;
-	text-align: center;
-	padding: 8px 0px 0px 0px;
-	color: #FFF;
-	font-size: 14px;
-	font-weight: bold;
-	background-repeat: no-repeat;
-}
-
 #ecriture-navigation a {
 	float: right;
 	clear: both;
@@ -701,25 +503,6 @@ currentColor), estompé tant qu'il n'y a pas de script */
 
 /* PAGE TYPE */
 
-.page-type-titre {
-	width: 100%;
-	float: left;
-	clear: both;
-	font-family: "Arial Black", Gadget, sans-serif;
-	font-size: 22px;
-	margin: 0px 0px 0px 0px;
-	text-transform: uppercase;
-	line-height: 25px;
-	color: #FF6B6B;
-}
-
-.page-type-texte {
-	float: left;
-	font-size: 12px;
-	line-height: 17px;
-	margin-top: 20px;
-}
-
 /* -------------------- */
 /* FORUM */
 /* -------------------- */
@@ -733,68 +516,6 @@ currentColor), estompé tant qu'il n'y a pas de script */
 	background-color: #AAB0B7;
 	scrollbar-width: thin;
 	scrollbar-color: #FFF transparent;
-}
-#forum-lecture {
-	position: relative;
-	overflow: auto;
-	width: 730px;
-	height: 100%;
-	color: #FFF;
-	background-color: #77818d;
-}
-
-.forum-inner-titre {
-	font-size: 16px;
-	color: #FFF;
-	font-weight: bold;
-	float: left;
-	margin: 20px 20px 20px 40px;
-	width: 660px;
-	text-align: left;
-}
-
-#forum-inner-close {
-	position: relative;
-	width: 25px;
-	height: 25px;
-	background-color: #555c64;
-	float: right;
-	display: block;
-	border-radius: 20px 20px 20px 20px;
-	cursor: pointer;
-	text-align: left;
-	background-repeat: no-repeat;
-	background-position: center;
-}
-
-#forum-inner-close:hover {
-	background-color: #ff6b6b;
-}
-
-.forum-repondre-link a {
-	color: #FFF;
-	text-decoration: underline;
-}
-
-.session_qui {
-	display: none;
-}
-
-.saisie_titre {
-	display: none;
-}
-
-#forum-no-message {
-	float: left;
-	clear: both;
-
-	font-size: 16px;
-	color: #FFF;
-	float: left;
-	margin: 0px 20px 20px 40px;
-	width: 660px;
-	text-align: left;
-	font-style: italic;
 }
 
 /* -------------------- */
@@ -813,37 +534,6 @@ currentColor), estompé tant qu'il n'y a pas de script */
 	margin: 20px 0px 20px 30px;
 	float: left;
 	width: 180px;
-}
-
-.details a {
-	color: #FFF;
-	font-size: 12px;
-	margin: 0px 0px 5px 0px;
-	text-decoration: underline;
-
-}
-
-#formulaire-logged-title {
-	color: #ff6b6b;
-	font-weight: bold;
-	text-align: left;
-	padding: 20px 0px 0px 30px;
-	float: left;
-	clear: both;
-}
-
-#formulaire-logged-bt a {
-	position: relative;
-	margin: 15px 0px 0px 30px;
-	padding: 5px 15px 5px 15px;
-	background-color: rgba(0, 0, 0, 0.4);
-	background-color: #47494C;
-	color: #FFF;
-	font-size: 13px;
-	border: 0;
-	border-radius: 20px 20px 20px 20px;
-	float: left;
-	clear: both;
 }
 
 /* -------------------- */
@@ -885,18 +575,6 @@ currentColor), estompé tant qu'il n'y a pas de script */
 	text-align: left;
 }
 
-#script-college-lecture {
-	margin: 0px 0px 20px 0px;
-	width: 470px;
-	background-color: #ff9797;
-	padding: 25px;
-	color: #FFF;
-
-	float: left;
-	position: relative;
-	text-align: left;
-}
-
 .lecture-titre-cadavre {
 	float: left;
 
@@ -910,45 +588,6 @@ currentColor), estompé tant qu'il n'y a pas de script */
 /* -------------------- */
 /* FIN DU JEUX */
 /* -------------------- */
-
-.liste-fin-rubrique {
-	width: 175px;
-	float: left;
-	margin: 0px 10px 20px 0px;
-	min-height: 150px;
-}
-
-.liste-fin-book {
-	float: left;
-	border: 0px solid #CCC;
-}
-
-.liste-fin-book:hover {
-	border: 0px solid #000;
-}
-
-.liste-book-bt {
-	float: left;
-	margin: 5px 0px 0px 0px;
-	width: 100%;
-}
-
-.liste-book-bt a {
-	border-radius: 2px;
-	width: 100%;
-	height: 25px;
-	background-color: #ccc;
-	text-align: center;
-	display: block;
-
-	font-size: 11px;
-	padding: 2px 0px 2px 0px;
-	line-height: 25px;
-	margin: 0px 0px 5px 0px;
-	color: #FFF;
-	font-weight: bold;
-}
-
 
 /* -------------------- */
 /* FOOTER */

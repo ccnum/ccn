@@ -111,35 +111,9 @@
 
 	<script type="text/javascript">
 	$(document).ready(function() {
-		// TOOLTIP
-		tooltip_liste('.liste-link-small', 108);
-
-		// SCRIPT OPEN CLOSE
-		$('.script-texte-hide').hide();
-		$('#open-script-ecrivain').toggle(function() {
-			$('#slideup-script-ecrivain').show();
-			$(this).css('background-image','url(#CHEMIN{img/ecriture/bt-moins.png})');
-
-		}, function() {
-			$('#slideup-script-ecrivain').hide();
-			$(this).css('background-image','url(#CHEMIN{img/ecriture/bt-plus.png})');
-		});
-		$('#open-script-college').toggle(function() {
-			$('#slideup-script-college').show();
-			$(this).css('background-image','url(#CHEMIN{img/ecriture/bt-moins.png})');
-		}, function() {
-			$('#slideup-script-college').hide();
-			$(this).css('background-image','url(#CHEMIN{img/ecriture/bt-plus.png})');
-		});
-
-		// PROLOGUE OPEN CLOSE
-		[(#GET{id_cadavre_hidden}|>{0}|oui)
-			$('#texte_prologue').hide();
-		]
-		[(#GET{id_cadavre_hidden}|>{0}|non)
-			$('#close_prologue').show();
-			$('#open_prologue').hide();
-		]
+		// PROLOGUE OPEN CLOSE : ouvert au chargement
+		$('#close_prologue').show();
+		$('#open_prologue').hide();
 
 		$('#open_prologue').click(function() {
 			$('#texte_prologue').slideDown();
@@ -177,14 +151,6 @@
 			$('.formulaire_crayon').css('margin-top','-150px');
 
 		}, 200);
-
-		// ROLLOVER
-		$('.forum_bt').mouseover(function() {
-			$('#script-forum-fleche-roll').find('img').attr('src','#CHEMIN{img/ecriture/fleche_forum_hover.png}');
-		});
-		$('.forum_bt').mouseout(function() {
-			$('#script-forum-fleche-roll').find('img').attr('src','#CHEMIN{img/ecriture/fleche_forum.png}');
-		});
 
 	});
 	</script>

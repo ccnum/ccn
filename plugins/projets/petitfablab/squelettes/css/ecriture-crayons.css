@@ -5,11 +5,6 @@
 .markItUpFooter{display:none;}
 .crayon-html .crayon-boutons {position:relative;width: auto; padding: 10px 45px 0 0;margin:5px 0px 0px 0px; }
 .crayon-html .crayon-boutons button { width: auto; height: 32px; text-indent: 0; cursor: pointer; background: #ff6b6b; color: #FFF; border-radius: 5px; font-family:Arial, Helvetica, sans-serif; font-size:13px; margin:0px 0px 0px 10px; float:left;}
-.crayon-icones em.crayon-crayon {
-	background: url(../img/global/liste-crayon-noir.png) no-repeat scroll 20px 0 transparent;
-	height: 35px;
-	width: 55px;
-}
 .crayon-icones span, .crayon-icones em {
 	left: -15px;
 }

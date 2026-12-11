@@ -41,10 +41,10 @@ $(document).ready(function() {
 		$('#contenu-principal')[0].focus({preventScroll: true});
 	});
 
-	// Script écrivain (un bloc par chapitre visible) et script collège :
-	// bouton open/close, état porté par aria-expanded
+	// Script écrivain (un bloc par chapitre visible) : bouton open/close,
+	// état porté par aria-expanded
 	$('.slideup-script-ecrivain').hide();
-	$('.open-script-ecrivain, #open-script-college').click(function() {
+	$('.open-script-ecrivain').click(function() {
 		var ouvert = $(this).attr('aria-expanded') !== 'true';
 		$('#' + $(this).attr('aria-controls')).toggle(ouvert ? 'slow' : 'fast');
 		$(this).attr('aria-expanded', ouvert).toggleClass('is-open', ouvert);

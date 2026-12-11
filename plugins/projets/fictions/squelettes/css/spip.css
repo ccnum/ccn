@@ -110,10 +110,6 @@ body {
 }
 
 /* -------------------- */
-/* BOOK GRAPHIQUES */
-/* -------------------- */
-
-/* -------------------- */
 /* BOUTON CONNEXION */
 /* -------------------- */
 
@@ -139,14 +135,11 @@ body {
 	text-decoration: underline;
 }
 
-
 /* -------------------- */
 /* SUPPRIMER */
 /* -------------------- */
 
-.action_supprimer,
-.formulaire_editer_rubrique .action_supprimer,
-.action_supprimer_off {
+.action_supprimer {
 	border: none;
 	width: 20px;
 	height: 20px;
@@ -160,9 +153,7 @@ body {
 	z-index: 2;
 }
 
-.action_supprimer:hover,
-.formulaire_editer_rubrique .action_supprimer:hover,
-.action_supprimer_on {
+.action_supprimer:hover {
 	background: url(../img/ecriture/logo_supprimer_on_15.png) no-repeat scroll 0% 0%;
 	position: relative;
 	z-index: 2;
@@ -250,7 +241,6 @@ div.texte-presentation {
 	margin: 10px 20px 0px 100px;
 }
 
-
 /* -------------------- */
 /* CALENDRIER D'ÉCRITURE (inclure/calendrier-ecriture.html) */
 /* -------------------- */
@@ -286,18 +276,6 @@ div.texte-presentation {
 .calendrier-ecriture-echeances {
 	margin: 0;
 	padding-left: 18px;
-}
-
-/* -------------------- */
-/* COUNTDOWN */
-/* -------------------- */
-
-#countdown-blog {
-	color: #000;
-	height: 140px;
-	clear: both;
-	font-family: var(--fictions-police);
-	font-size: 12px;
 }
 
 /* -------------------- */
@@ -532,7 +510,6 @@ div.texte-presentation {
 	font-size: 22px;
 }
 
-
 .ecriture-chapitre-nom {
 	float: left;
 	font-family: var(--fictions-police);
@@ -708,22 +685,6 @@ balise_svg) : leur couleur est celle du texte (fill currentColor) */
 	display: none;
 }
 
-.script-college {
-	margin: 0px 30px 0px 60px;
-	width: 470px;
-	background-color: var(--fictions-accent-moyen);
-	border-radius: 5px 5px 5px 5px;
-	padding: 25px;
-	color: #FFF;
-	font-family: var(--fictions-police);
-	float: left;
-	position: relative;
-}
-
-.script-college-edit:hover {
-	background-color: var(--fictions-accent-moyen-survol);
-}
-
 a.spip_out {
 	color: black;
 	text-decoration: underline;
@@ -795,45 +756,6 @@ image de fond de .forum_bt */
 .picto-lien:hover,
 .picto-lien:focus-visible {
 	color: var(--grille-moi-fonce);
-}
-
-.ecriture-wip-bloc a {
-	display: block;
-	width: 110px;
-	color: #FFF;
-	border-radius: 4px 4px 4px 4px;
-	margin-bottom: 5px;
-	padding: 10px 60px 10px 50px;
-	font-family: var(--fictions-police);
-	font-size: 12px;
-	position: relative;
-}
-
-.ecriture-wip-bloc.strong a {
-	background-color: var(--fictions-accent);
-	background-repeat: no-repeat;
-	background-position: 8px 8px;
-}
-
-.ecriture-wip-bloc.light a {
-	background-color: var(--fictions-accent-clair);
-	background-repeat: no-repeat;
-	background-position: 12px 16px;
-}
-
-.ecriture-wip-forum {
-	position: absolute;
-	top: 10px;
-	right: 10px;
-	width: 32px;
-	height: 32px;
-	text-align: center;
-	padding: 8px 0px 0px 0px;
-	color: #FFF;
-	font-family: var(--fictions-police);
-	font-size: 14px;
-	font-weight: bold;
-	background-repeat: no-repeat;
 }
 
 #ecriture-navigation button {
@@ -986,37 +908,6 @@ image de fond de .forum_bt */
 	width: 180px;
 }
 
-.details a {
-	color: #FFF;
-	font-size: 12px;
-	margin: 0px 0px 5px 0px;
-	text-decoration: underline;
-
-}
-
-#formulaire-logged-title {
-	color: var(--fictions-accent);
-	font-weight: bold;
-	text-align: left;
-	padding: 20px 0px 0px 30px;
-	float: left;
-	clear: both;
-}
-
-#formulaire-logged-bt a {
-	position: relative;
-	margin: 15px 0px 0px 30px;
-	padding: 5px 15px 5px 15px;
-	background-color: rgba(0, 0, 0, 0.4);
-	background-color: #47494C;
-	color: #FFF;
-	font-size: 13px;
-	border: 0;
-	border-radius: 20px 20px 20px 20px;
-	float: left;
-	clear: both;
-}
-
 /* -------------------- */
 /* LECTURE */
 /* -------------------- */
@@ -1063,18 +954,6 @@ image de fond de .forum_bt */
 	text-align: left;
 }
 
-#script-college-lecture {
-	margin: 0px 0px 20px 0px;
-	width: 470px;
-	background-color: var(--fictions-accent-moyen);
-	padding: 25px;
-	color: #FFF;
-	font-family: var(--fictions-police);
-	float: left;
-	position: relative;
-	text-align: left;
-}
-
 .bt-next-prev button {
 	background: none;
 	border: 0;
@@ -1093,16 +972,9 @@ image de fond de .forum_bt */
 
 }
 
-
 /* -------------------- */
 /* FIN DU JEUX */
 /* -------------------- */
-
-#liste-fin {
-	width: 100%;
-	float: left;
-	margin-bottom: 50px;
-}
 
 .liste-fin-rubrique {
 	min-height: 21rem;
@@ -1138,7 +1010,6 @@ image de fond de .forum_bt */
 	color: #FFF;
 	font-weight: bold;
 }
-
 
 /* -------------------- */
 /* FOOTER */
@@ -1206,9 +1077,3 @@ image de fond de .forum_bt */
 #footer select {
 	font-size: 11px;
 }
-
-/* -------------------- */
-/* COLORBOX */
-/* -------------------- */
-
-/* ------------------- */
