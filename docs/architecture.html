@@ -79,7 +79,7 @@
 │   ├── petitfablab_fonctions.php   validation des chapitres, e-mails
 │   └── squelettes/         sommaire, ecriture, lecture, formulaires/, lang/
 ├── cadavrexquis/           images, en-tête HTML (tete-html, head-commun), pages du cœur en 404 et nettoyage des mots-clés, communs à fictions et petitfablab
-└── api_vimeo/  mesfavoris_ccn/  imports_utilisateurs/  reactions/</code></pre>
+└── api_vimeo/  mesfavoris_ccn/  imports_utilisateurs/</code></pre>
 
 		<h2 id="ccn">Socle commun : ccn</h2>
 		<p>Requis par tous les plugins « site ». Il ne crée aucune page : il fournit l’année scolaire, le contrôle des envois de fichiers et le gabarit des e-mails.</p>
@@ -254,7 +254,6 @@
 					<tr><td><code>mesfavoris_ccn</code></td><td>Réactions (feu, cœur, pouce) sur les contenus, bâties sur le plugin mesfavoris.</td><td>Toujours.</td></tr>
 					<tr><td><code>imports_utilisateurs</code></td><td>Import de comptes par CSV (voir <a href="sso.html#import">Import de comptes</a>).</td><td>Si <code>SPIP_PLUGINS_IMPORTS_UTILISATEURS=true</code>.</td></tr>
 					<tr><td><code>voir_motdepasse</code></td><td>Bouton pour afficher le mot de passe saisi dans le formulaire de connexion.</td><td>Si <code>SPIP_PLUGINS_VOIR_MOTDEPASSE=true</code>.</td></tr>
-					<tr><td><code>reactions</code></td><td>Autre système de réactions, avec sa propre table.</td><td>Pas activé par <code>docker-entrypoint.sh</code>.</td></tr>
 				</tbody>
 			</table>
 		</div>
