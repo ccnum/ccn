@@ -88,8 +88,9 @@
 		<ol>
 			<li>le paramètre <code>annee_scolaire</code> de l’URL, mémorisé 12 h dans le cookie <code>laclasse_annee_scolaire</code> (<code>_COOKIE_ANNEE_SCOLAIRE</code>) ;</li>
 			<li>sinon ce cookie ;</li>
-			<li>sinon l’année calendaire (bascule en septembre), ramenée à la dernière rubrique d’année qui existe vraiment sur le site, pour ne pas afficher une année encore vide juste après la rentrée.</li>
+			<li>sinon l’année calendaire (bascule en septembre), ramenée à la dernière année qui a du contenu sur le site (<code>ccn_annees_avec_contenu()</code>) : une année à la racine compte si son secteur a au moins un article publié, une année rangée sous une autre rubrique (fictions) compte toujours, et sur un projet actif (<code>_CCN_PROJET_ACTIVE</code>) l’année calendaire en cours compte même vide, puisque sa structure vient d’être créée à la rentrée. Sur un CCN archivé, une rubrique d’année vide laissée par une rentrée automatique est donc ignorée. Si aucune année n’a de contenu, c’est la dernière rubrique d’année existante qui est retenue.</li>
 		</ol>
+		<p>Le sélecteur d’année de thematique (<code>noisettes/menu_haut.html</code>) masque de même les années sans contenu (filtre <code>ccn_annee_avec_contenu</code>), sauf l’année affichée : une année vide choisie explicitement par l’URL reste affichée.</p>
 		<p><code>_ANNEE_ACTUELLE_CALCULEE</code> est l’année calendaire seule, sans cookie : c’est elle qu’utilisent la tâche de rentrée et l’inscription ENT de fictions (thematique a son équivalent, <code>thematique_annee_scolaire_reelle()</code>). <code>_DATE_DEBUT</code> et <code>_DATE_FIN</code> bornent l’année affichée (1er septembre au 1er septembre suivant). Côté squelettes : balises <code>#ANNEE_SCOLAIRE</code> et <code>#ANNEE_ACTUELLE</code>, filtres <code>annee_rub</code> et <code>afficher_options_date</code>.</p>
 		<h3 id="ccn-uploads">Envois de fichiers</h3>
 		<ul>

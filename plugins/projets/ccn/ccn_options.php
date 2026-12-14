@@ -16,6 +16,57 @@ if (!defined('_CCN_GROUPE_INTERVENANTS')) {
 	define('_CCN_GROUPE_INTERVENANTS', 'CCN Intervenants, Médiateurs et Partenaires|CCN Intervenants & Médiateurs');
 }
 
+/**
+ * Années scolaires (titres de rubrique « 2017 ») qui ont du contenu : année
+ * par défaut (repli de _ANNEE_SCOLAIRE ci-dessous) et sélecteur d'années
+ * (thematique, noisettes/menu_haut.html).
+ *
+ * - une année à la racine compte si son secteur a au moins un article publié ;
+ * - une année rangée sous une autre rubrique (fictions, anciens sites) compte
+ *   toujours : son contenu n'est pas dans son secteur, pas de test fiable ;
+ * - sur un projet actif (_CCN_PROJET_ACTIVE), l'année calendaire en cours
+ *   compte même vide : à la rentrée, sa structure vient d'être créée et rien
+ *   n'est encore publié.
+ *
+ * @return int[]
+ */
+function ccn_annees_avec_contenu(): array {
+	static $annees = null;
+	if ($annees === null) {
+		include_spip('base/abstract_sql');
+		$rubriques = sql_allfetsel(
+			'r.titre, r.id_parent, (SELECT COUNT(*) FROM spip_articles AS a WHERE a.id_secteur=r.id_rubrique AND a.statut=\'publie\') AS nb',
+			'spip_rubriques AS r',
+			'r.titre REGEXP ' . sql_quote('^[0-9]{4}$')
+		);
+		$annee_en_cours = intval(date('m')) >= 9 ? intval(date('Y')) : intval(date('Y')) - 1;
+		$projet_actif = !defined('_CCN_PROJET_ACTIVE') || _CCN_PROJET_ACTIVE;
+		$annees = [];
+		foreach ($rubriques ?: [] as $r) {
+			$annee = intval($r['titre']);
+			if (
+				intval($r['id_parent']) !== 0
+				|| intval($r['nb']) > 0
+				|| ($projet_actif && $annee === $annee_en_cours)
+			) {
+				$annees[$annee] = $annee;
+			}
+		}
+		$annees = array_values($annees);
+	}
+	return $annees;
+}
+
+/**
+ * Filtre : l'année a-t-elle du contenu ? (cf ccn_annees_avec_contenu())
+ *
+ * @param int|string $annee
+ * @return bool
+ */
+function ccn_annee_avec_contenu($annee): bool {
+	return in_array(intval($annee), ccn_annees_avec_contenu(), true);
+}
+
 // Calcul de l'année scolaire — cookie partagé entre tous les plugins CCN
 $_annee_cookie = isset($_COOKIE['laclasse_annee_scolaire']) ? intval($_COOKIE['laclasse_annee_scolaire']) : 0;
 if ($_annee_cookie >= _CCN_ANNEE_MIN && $_annee_cookie < 2100) {
@@ -74,22 +125,38 @@ if (isset($_GET['annee_scolaire'])) {
 // une année (via le sélecteur du footer), on conserve son choix même si
 // la rubrique n'existe pas — le site affichera alors simplement du vide
 // plutôt que de masquer le choix en pointant vers une autre année.
+//
+// Les années sans contenu sont ignorées (cf ccn_annees_avec_contenu()) : sur
+// un CCN archivé, une rentrée automatique passée a pu laisser une rubrique
+// d'année vide, plus récente que les années réellement travaillées.
 $_choix_explicite = isset($_COOKIE['laclasse_annee_scolaire'])
 	|| isset($_GET['annee_scolaire']);
 if (!$_choix_explicite) {
-	include_spip('base/abstract_sql');
-	$_annee_existante = sql_getfetsel(
-		'titre',
-		'spip_rubriques',
-		'titre REGEXP ' . sql_quote('^[0-9]{4}$') . ' AND titre<=' . sql_quote((string) $annee_scolaire),
-		'',
-		'titre DESC',
-		'0,1'
+	$_annees = array_filter(
+		ccn_annees_avec_contenu(),
+		function ($annee) use ($annee_scolaire) {
+			return $annee <= $annee_scolaire;
+		}
 	);
-	if ($_annee_existante !== null && $_annee_existante !== false && $_annee_existante !== '') {
-		$annee_scolaire = intval($_annee_existante);
+	if ($_annees) {
+		$annee_scolaire = max($_annees);
+	} else {
+		// Aucune année avec contenu : dernière rubrique d'année existante.
+		include_spip('base/abstract_sql');
+		$_annee_existante = sql_getfetsel(
+			'titre',
+			'spip_rubriques',
+			'titre REGEXP ' . sql_quote('^[0-9]{4}$') . ' AND titre<=' . sql_quote((string) $annee_scolaire),
+			'',
+			'titre DESC',
+			'0,1'
+		);
+		if ($_annee_existante !== null && $_annee_existante !== false && $_annee_existante !== '') {
+			$annee_scolaire = intval($_annee_existante);
+		}
+		unset($_annee_existante);
 	}
-	unset($_annee_existante);
+	unset($_annees);
 }
 unset($_choix_explicite);
 
