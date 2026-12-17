@@ -1,11 +1,11 @@
 <?php
 /**
- * Droit à la déconnexion : sur les sites thematique, les e-mails de
- * notification (publication d'un article, commentaire) produits la nuit
+ * Droit à la déconnexion : sur tous les sites (thematique, fictions,
+ * petitfablab), les e-mails de notification (publication d'un article,
+ * commentaire, chapitre à écrire ou publié) produits la nuit
  * (_CCN_DECONNEXION_HEURE_DEBUT -> _CCN_DECONNEXION_HEURE_FIN) ou le
  * week-end (du vendredi soir au lundi matin) partent au début de la
  * période ouvrée suivante. La publication elle-même n'est pas différée.
- * Les sites fictions/petitfablab ne sont pas concernés.
  *
  * Pas de table dédiée : la file d'attente de SPIP (spip_jobs) sait déjà
  * exécuter une tâche à une date donnée. notifications_envoyer_mails() (cœur)
@@ -20,6 +20,10 @@
  * (inc_notifications(), cf ccn_options.php) sont concernés : le cœur passe
  * aussi par notifications_envoyer_mails() pour le mot de passe oublié,
  * l'inscription ou le changement d'e-mail, qui doivent rester immédiats.
+ * Un envoi direct de notification s'encadre de
+ * ccn_deconnexion_notification_debut()/_fin() s'il passe par
+ * notifications_envoyer_mails(), ou passe par ccn_deconnexion_envoyer_mail()
+ * s'il appelle envoyer_mail (destinataire en copie cachée, expéditeur...).
  */
 
 if (!defined('_ECRIRE_INC_VERSION')) {
@@ -134,11 +138,6 @@ function ccn_deconnexion_notification_debut(): void {
  * @param array $envoi email, sujet, texte, from, headers
  */
 function ccn_deconnexion_noter_envoi(array $envoi): void {
-	// Sites thematique seulement (thematique_edifice compris, qui le nécessite) :
-	// les sites fictions/petitfablab gardent leurs envois immédiats.
-	if (!defined('_DIR_PLUGIN_THEMATIQUE')) {
-		return;
-	}
 	$etat = &ccn_deconnexion_etat();
 	if (!$etat['profondeur'] || !ccn_fin_deconnexion()) {
 		return;
@@ -187,4 +186,38 @@ function ccn_deconnexion_notification_fin(): void {
 		'date<' . sql_quote($date_reprise),
 	]);
 	spip_log(count($signatures) . " e-mail(s) de notification reporte(s) au $date_reprise (droit a la deconnexion)", 'ccn');
+}
+
+/**
+ * Envoie un e-mail de notification par la fonction envoyer_mail, comme
+ * $envoyer_mail($destinataire, $sujet, $corps), mais en période de repos le met
+ * en file d'attente pour la fin de celle-ci plutôt que de l'envoyer tout de
+ * suite. Pour les notifications qui ne passent pas par
+ * notifications_envoyer_mails() (corps HTML, copie cachée, nom d'expéditeur).
+ *
+ * Sujet et corps HTML passés par utf8_noplanes() comme dans
+ * ccn_notifications_envoyer_mails() : un caractère hors du plan de base (emoji)
+ * changerait les arguments une fois relus en base et invaliderait la tâche.
+ *
+ * @param string $destinataire
+ * @param string $sujet
+ * @param array $corps Corps au format de envoyer_mail (html, from, nom_envoyeur, bcc...)
+ */
+function ccn_deconnexion_envoyer_mail(string $destinataire, string $sujet, array $corps): void {
+	$reprise = ccn_fin_deconnexion();
+	if (!$reprise) {
+		$envoyer_mail = charger_fonction('envoyer_mail', 'inc');
+		$envoyer_mail($destinataire, $sujet, $corps);
+		return;
+	}
+
+	include_spip('inc/charsets');
+	$sujet = utf8_noplanes($sujet);
+	foreach (['html', 'texte'] as $champ) {
+		if (isset($corps[$champ]) && is_string($corps[$champ])) {
+			$corps[$champ] = utf8_noplanes($corps[$champ]);
+		}
+	}
+	job_queue_add('envoyer_mail', ">$destinataire : $sujet", [$destinataire, $sujet, $corps], 'inc/', false, $reprise);
+	spip_log("e-mail de notification a $destinataire reporte au " . date('Y-m-d H:i:s', $reprise) . ' (droit a la deconnexion)', 'ccn');
 }

@@ -210,8 +210,16 @@ function fictions_notifier_chapitre_a_ecrire(int $id_publie, int $id_suivant): v
 		return;
 	}
 	include_spip('inc/notifications');
+	include_spip('inc/ccn_deconnexion');
 	$texte = recuperer_fond('notifications/fictions_chapitre_a_ecrire', ['id_article' => $id_publie]);
-	notifications_envoyer_mails(array_column($destinataires, 'email'), $texte);
+	// Différé en période de repos (droit à la déconnexion, plugin ccn) : envoi
+	// borné comme un événement de notification.
+	ccn_deconnexion_notification_debut();
+	try {
+		notifications_envoyer_mails(array_column($destinataires, 'email'), $texte);
+	} finally {
+		ccn_deconnexion_notification_fin();
+	}
 	spip_log("fictions chapitre #$id_publie publié : chapitre suivant #$id_suivant notifié aux auteurs #" . implode(', #', array_column($destinataires, 'id_auteur')), 'fictions');
 }
 

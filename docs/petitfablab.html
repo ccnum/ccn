@@ -92,7 +92,7 @@
 		<p>Sur l’accueil, une histoire terminée apparaît avec sa couverture (logo de sa rubrique, à ajouter à la main, modifiable en place une fois connecté) et les documents joints à l’atelier.</p>
 
 		<h2 id="emails">E-mails</h2>
-		<p>Les messages partent par <code>petitfablab_envoyer_mail()</code>, au destinataire du dispositif, les participants étant en copie cachée. Les réglages sont dans <code>petitfablab_options.php</code>, surchargeables dans <code>config/mes_options.php</code> :</p>
+		<p>Les messages partent par <code>petitfablab_envoyer_mail()</code>, au destinataire du dispositif, les participants étant en copie cachée. La nuit et le week-end, ils partent au prochain jour ouvré à 7h (droit à la déconnexion, <code>ccn_deconnexion_envoyer_mail()</code> du socle <code>ccn</code>, voir <a href="architecture.html#ccn-divers">Architecture</a>). Les réglages sont dans <code>petitfablab_options.php</code>, surchargeables dans <code>config/mes_options.php</code> :</p>
 		<div class="table-wrap">
 			<table>
 				<thead><tr><th>Constante</th><th>Rôle</th></tr></thead>

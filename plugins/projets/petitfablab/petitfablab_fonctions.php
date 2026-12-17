@@ -92,7 +92,8 @@ function petitfablab_vider_emails_histoires(array $ids_rubrique): void {
 /**
  * Envoie un mail du dispositif : $html (début du message) complété de la
  * formule de fin commune, au destinataire du dispositif, $bcc en copie cachée
- * (avec _PETITFABLAB_MAIL_COPIE).
+ * (avec _PETITFABLAB_MAIL_COPIE). La nuit et le week-end, l'envoi part à la
+ * reprise suivante (droit à la déconnexion).
  */
 function petitfablab_envoyer_mail(string $sujet, string $html, array $bcc): void {
 	$html .= _T('petitfablab:mail_a_bientot');
@@ -100,8 +101,9 @@ function petitfablab_envoyer_mail(string $sujet, string $html, array $bcc): void
 	if (_PETITFABLAB_URL_BLOG) {
 		$html .= _T('petitfablab:mail_suivez_blog', ['url' => _PETITFABLAB_URL_BLOG]);
 	}
-	$envoyer_mail = charger_fonction('envoyer_mail', 'inc');
-	$envoyer_mail(_PETITFABLAB_MAIL_DESTINATAIRE, $sujet, [
+	// Différé en période de repos (droit à la déconnexion, plugin ccn)
+	include_spip('inc/ccn_deconnexion');
+	ccn_deconnexion_envoyer_mail(_PETITFABLAB_MAIL_DESTINATAIRE, $sujet, [
 		'html' => recuperer_fond('emails/texte', ['html' => $html]),
 		'from' => _PETITFABLAB_MAIL_FROM,
 		'nom_envoyeur' => _T('petitfablab:nom_envoyeur'),
