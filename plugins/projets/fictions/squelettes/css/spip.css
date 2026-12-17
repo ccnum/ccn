@@ -36,7 +36,7 @@
 	color: #000;
 	padding: 8px 16px;
 	font-family: var(--fictions-police);
-	font-size: 14px;
+	font-size: 12px;
 	text-decoration: underline;
 }
 
@@ -115,7 +115,7 @@ body {
 
 #bouton-connexion {
 	height: 36px;
-	font-size: 11px;
+	font-size: 9px;
 	position: absolute;
 	top: 20px;
 	background-color: var(--fictions-jaune);
@@ -168,7 +168,7 @@ body {
 	float: left;
 	font-family: var(--fictions-police);
 	/* tient dans les 220px de .content-left-small (24px débordait sur la reliure) */
-	font-size: 20px;
+	font-size: 18px;
 	white-space: nowrap;
 	margin: 50px 0px 0px 0px;
 }
@@ -203,7 +203,7 @@ body {
 	width: 100%;
 	float: left;
 	color: var(--fictions-texte);
-	font-size: 14px;
+	font-size: 12px;
 	line-height: 22px;
 	font-family: var(--fictions-police);
 	margin: 10px 0px 0px 0px;
@@ -232,7 +232,7 @@ body {
 .texte-presentation {
 	font-family: var(--fictions-police);
 	color: var(--fictions-texte);
-	font-size: 15px;
+	font-size: 13px;
 	line-height: 1.6;
 }
 
@@ -257,7 +257,7 @@ div.texte-presentation {
 	padding-left: 15px;
 	border-left: 5px var(--grille-en-cours) solid;
 	font-family: var(--fictions-police);
-	font-size: 14px;
+	font-size: 12px;
 }
 
 .content-left-small .calendrier-ecriture {
@@ -266,7 +266,7 @@ div.texte-presentation {
 
 .calendrier-ecriture-titre {
 	margin: 0 0 5px 0;
-	font-size: 16px;
+	font-size: 14px;
 }
 
 .calendrier-ecriture-phase {
@@ -301,7 +301,7 @@ div.texte-presentation {
 
 .liste-title {
 	color: var(--grille-en-cours);
-	font-size: 15px;
+	font-size: 13px;
 	font-weight: bold;
 	margin: 0px 0px 10px 0px;
 	float: left;
@@ -368,7 +368,7 @@ div.texte-presentation {
 	background-color: #fff;
 	overflow: hidden;
 	text-align: center;
-	font-size: 18px;
+	font-size: 16px;
 	line-height: 31px;
 }
 
@@ -415,7 +415,7 @@ div.texte-presentation {
 	width: 120px;
 	float: left;
 	margin: 15px 0px 0px 0px;
-	font-size: 12px;
+	font-size: 10px;
 	font-style: italic;
 	line-height: 14px;
 }
@@ -452,13 +452,13 @@ div.texte-presentation {
 	width: 17px;
 	height: 17px;
 	margin: -8.5px 0 0 -8.5px;
-	font-size: 10px;
+	font-size: 8px;
 	line-height: 17px;
 }
 
 .legende-cadavre-texte {
 	margin-left: 5px;
-	font-size: 13px;
+	font-size: 11px;
 }
 
 /* -------------------- */
@@ -467,7 +467,7 @@ div.texte-presentation {
 
 .liste-title-small {
 	color: var(--grille-en-cours);
-	font-size: 11px;
+	font-size: 9px;
 	font-weight: bold;
 	margin: 0px 0px 2px 0px;
 	float: left;
@@ -484,7 +484,7 @@ div.texte-presentation {
 	width: 14px;
 	height: 14px;
 	margin: -7px 0 0 -7px;
-	font-size: 9px;
+	font-size: 7px;
 	line-height: 14px;
 }
 
@@ -499,7 +499,7 @@ div.texte-presentation {
 }
 
 .ecriture-chapitre-surtitre {
-	font-size: 13px;
+	font-size: 11px;
 	font-weight: bold;
 	font-family: var(--fictions-police);
 	text-transform: uppercase;
@@ -507,13 +507,13 @@ div.texte-presentation {
 
 .ecriture-chapitre-titre {
 	font-family: Georgia, "Times New Roman", Times, serif;
-	font-size: 22px;
+	font-size: 20px;
 }
 
 .ecriture-chapitre-nom {
 	float: left;
 	font-family: var(--fictions-police);
-	font-size: 12px;
+	font-size: 10px;
 	font-style: italic;
 }
 
@@ -535,7 +535,7 @@ hr {
 
 .texte_courant {
 	font-family: Georgia, "Times New Roman", Times, serif;
-	font-size: 14px;
+	font-size: 12px;
 	line-height: 22px;
 	padding: 0px 30px 0px 60px;
 	float: left;
@@ -691,7 +691,7 @@ a.spip_out {
 }
 
 .script-texte {
-	font-size: 13px;
+	font-size: 11px;
 	line-height: 20px;
 	min-height: 50px;
 }
@@ -724,7 +724,7 @@ a.spip_out {
 	color: #FFF;
 	font-family: var(--fictions-police);
 	float: left;
-	font-size: 12px;
+	font-size: 10px;
 }
 
 /* pastille du nombre de messages (.pastille-etoile), à la place de l'ancienne
@@ -771,7 +771,7 @@ image de fond de .forum_bt */
 	border-radius: 20px 20px 20px;
 	color: #FFF;
 	font-family: var(--fictions-police);
-	font-size: 12px;
+	font-size: 10px;
 	text-align: center;
 	display: block;
 }
@@ -790,7 +790,7 @@ image de fond de .forum_bt */
 	clear: both;
 	font-family: var(--fictions-police);
 	font-weight: 700;
-	font-size: 22px;
+	font-size: 20px;
 	margin: 0px 0px 0px 0px;
 	text-transform: uppercase;
 	line-height: 25px;
@@ -799,7 +799,7 @@ image de fond de .forum_bt */
 
 .page-type-texte {
 	float: left;
-	font-size: 12px;
+	font-size: 10px;
 	font-family: var(--fictions-police);
 	line-height: 17px;
 	margin-top: 20px;
@@ -832,7 +832,7 @@ image de fond de .forum_bt */
 
 .forum-inner-titre {
 	font-family: var(--fictions-police);
-	font-size: 16px;
+	font-size: 14px;
 	color: #FFF;
 	font-weight: bold;
 	float: left;
@@ -868,7 +868,7 @@ image de fond de .forum_bt */
 }
 
 .boutons input[type=submit] {
-	font-size: 13px;
+	font-size: 11px;
 	padding: 5px;
 	background-color: #47494c;
 	border: 0;
@@ -881,7 +881,7 @@ image de fond de .forum_bt */
 	float: left;
 	clear: both;
 	font-family: var(--fictions-police);
-	font-size: 16px;
+	font-size: 14px;
 	color: #FFF;
 	float: left;
 	margin: 0px 20px 20px 40px;
@@ -919,7 +919,7 @@ image de fond de .forum_bt */
 }
 
 .lecture-page h1 {
-	font-size: 13px;
+	font-size: 11px;
 	color: var(--fictions-accent);
 	font-family: var(--fictions-police);
 	text-transform: uppercase;
@@ -964,7 +964,7 @@ image de fond de .forum_bt */
 .lecture-titre-cadavre {
 	float: left;
 	font-family: var(--fictions-police);
-	font-size: 12px;
+	font-size: 10px;
 	line-height: 16px;
 	color: #c1c1c1;
 	padding: 0px 20px 0px 0px;
@@ -1003,7 +1003,7 @@ image de fond de .forum_bt */
 	text-align: center;
 	display: block;
 	font-family: var(--fictions-police);
-	font-size: 11px;
+	font-size: 9px;
 	padding: 2px 0px 2px 0px;
 	line-height: 25px;
 	margin: 0px 0px 5px 0px;
@@ -1039,12 +1039,12 @@ image de fond de .forum_bt */
 }
 
 #footer-nav {
-	font-size: 11px;
+	font-size: 9px;
 	color: #FFF;
 }
 
 #footer-nav a {
-	font-size: 11px;
+	font-size: 9px;
 	text-decoration: underline;
 	color: #FFF;
 }
@@ -1054,12 +1054,12 @@ image de fond de .forum_bt */
 }
 
 #footer-nav-left {
-	font-size: 11px;
+	font-size: 9px;
 	color: #FFF;
 }
 
 #footer-nav-left a {
-	font-size: 11px;
+	font-size: 9px;
 	text-decoration: underline;
 	color: #FFF;
 }
@@ -1075,5 +1075,5 @@ image de fond de .forum_bt */
 
 #footer option,
 #footer select {
-	font-size: 11px;
+	font-size: 9px;
 }
