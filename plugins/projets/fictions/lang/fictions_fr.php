@@ -131,6 +131,7 @@ return [
 	'notif_salle_des_profs_titre'           => 'Un nouveau message a été posté dans la salle des profs',
 	'ouvrir_le_prologue'                    => 'Ouvrir le prologue',
 	'ok_affectations'                       => 'Affectations enregistrées.',
+	'numero_histoire'                       => 'n°@num@',
 	'ok_ajouter'                            => 'Participant ajouté.',
 	'ok_dates'                              => 'Calendrier enregistré.',
 	'ok_generer'                            => 'Proposition de répartition générée.',
