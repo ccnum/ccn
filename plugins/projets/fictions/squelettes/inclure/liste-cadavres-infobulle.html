@@ -1,28 +1,19 @@
 [(#REM)
 LISTE-CADAVRES-AUTEUR.HTML > LISTE-CADAVRES-INFOBULLE.HTML
-Infobulle d'un chapitre dans la grille des cadavres : numéro de l'histoire,
-titre du chapitre, participant et, sauf dans la petite grille (small), fin
-du texte. Cette fin n'est donnée que si l'histoire est terminée
-(fictions_texte_chapitre_lisible) ou si le visiteur peut lire le chapitre
-pendant l'écriture (autorisation lirechapitre) : la page est publique.
+Infobulle d'un chapitre dans la grille des cadavres : numéro de la nouvelle,
+titre du chapitre et participant. Jamais le texte du chapitre : la page est
+publique.
 
-Paramètres : id_article, numero (de l'histoire), small (non vide = petite grille)
+Paramètres : id_article, numero (de la nouvelle)
 ]
 <BOUCLE_chapitre(ARTICLES){id_article}{statut IN publie,prop}>
 <div class="liste-tooltip-content">
 	<div class="liste-tooltip-inner">
-		<div class="liste-tooltip-num-cadavre"><:fictions:histoire:>#ENV{numero}</div>
+		<div class="liste-tooltip-num-cadavre"><:fictions:histoire:> #ENV{numero}</div>
 		<div class="liste-tooltip-titre-chapitre">#TITRE</div>
 		<BOUCLE_auteur(AUTEURS){id_article}{0,1}>
-			<div class="liste-tooltip-photo">[(#LOGO_AUTEUR|image_reduire{42,42}|inserer_attribut{alt,#NOM})]</div>
+			[<div class="liste-tooltip-photo">(#LOGO_AUTEUR|image_reduire{42,42}|inserer_attribut{alt,#NOM})</div>]
 			<div class="liste-tooltip-auteur">[(#ID_ARTICLE|fictions_nom_participant_chapitre|sinon{#NOM})]</div>
-			#SET{extrait, #ID_ARTICLE|fictions_texte_chapitre_lisible{#SESSION{id_auteur}}}
-			[(#AUTORISER{lirechapitre,article,#ID_ARTICLE}|oui)#SET{extrait,oui}]
-			[(#ENV{small}|non)[(#GET{extrait}|oui)
-			<div class="liste-tooltip-extrait">
-				[(#DESCRIPTIF|textebrut|recupererDernieresLignesChapitres{380})]<br />
-			</div>
-			]]
 		</BOUCLE_auteur>
 	</div>
 	<div class="liste-tooltip-bulle">

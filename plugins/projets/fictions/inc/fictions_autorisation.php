@@ -52,7 +52,7 @@ function fictions_annee_ecriture_ouverte(int $annee): bool {
  * d'année, elle-même fille de la rubrique à mot rubrique-contenant-annees, hors
  * rubrique blog auteur.
  *
- * Reconnu par la position dans l'arborescence et non par les titres ("NN. Histoire NN"
+ * Reconnu par la position dans l'arborescence et non par les titres ("NN. Nouvelle NN"
  * sous "2026") : une histoire ou une année renommée (ou une histoire d'une ancienne
  * année titrée "histoire 3") n'était plus un chapitre, et le participant retrouvait
  * le droit natif de modifier son article hors période d'écriture. Règle par titres

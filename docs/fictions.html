@@ -71,11 +71,11 @@
     ├── Prologue                  mot prologue
     ├── 1/ Chapitre 1             mot chapitre1 : commun à toutes les histoires
     ├── footer-…                  liens du pied de page, recopiés de l’année précédente
-    ├── 01. Histoire 01
+    ├── 01. Nouvelle 01
     │   ├── Chapitre 2            à écrire (prop)
     │   ├── Chapitre 3            en attente (prepa)
     │   └── Chapitre 4            en attente (prepa)
-    └── 02. Histoire 02 …</code></pre>
+    └── 02. Nouvelle 02 …</code></pre>
 		<ul>
 			<li>La rubrique de l’année et ses articles sont créés par la tâche de fond <code>genie/fictions_rentree_annee.php</code>, ou dès qu’une rubrique est titrée par une année à la main sous la rubrique des années (<code>fictions_assurer_structure_annee()</code>).</li>
 			<li>Les histoires ne sont pas créées à la rentrée, mais depuis la liste des participants : une par participant actif (voir <a href="#fictions-histoires">Gestion des histoires</a>).</li>
@@ -95,7 +95,7 @@
 		</ol>
 
 		<h3 id="fictions-histoires">Gestion des histoires</h3>
-		<p>Une histoire est une rubrique « NN. Histoire NN » sous la rubrique de l’année (<code>inc/fictions_histoires.php</code>). Seules les rubriques dont le titre commence par un numéro sont des histoires : le blog pédagogique et les autres rubriques de l’année sont ignorés.</p>
+		<p>Une histoire est une rubrique « NN. Nouvelle NN » sous la rubrique de l’année (<code>inc/fictions_histoires.php</code>). Seules les rubriques dont le titre commence par un numéro sont des histoires : le blog pédagogique et les autres rubriques de l’année sont ignorés.</p>
 		<h4>Une histoire par participant</h4>
 		<p>Le bloc <strong>Histoires</strong> de la page Associations compare le nombre d’histoires attendues (une par participant actif) aux histoires existantes. Le bouton <strong>Synchroniser les histoires</strong> (<code>fictions_histoires_synchroniser()</code>), aussi lancé par « Générer une proposition de répartition », donne une histoire à chaque participant actif qui n’en a pas :</p>
 		<ol>
@@ -104,7 +104,7 @@
 		</ol>
 		<p>La synchronisation peut être relancée sans risque : elle ne crée pas de doublon, ne réattribue pas une histoire déjà attribuée et ne supprime rien. Un verrou MySQL empêche deux synchronisations simultanées de prendre le même numéro. L’attribution est gardée dans la meta de l’année (clé <code>histoires</code>).</p>
 		<h4>Contenu d’une histoire neuve</h4>
-<pre class="tree"><code>07. Histoire 07          publiée dès sa création
+<pre class="tree"><code>07. Nouvelle 07          publiée dès sa création
 ├── 2/ Chapitre          prop : à écrire
 ├── 3/ Chapitre          prepa : en attente
 └── 4/ Chapitre          prepa : en attente</code></pre>
@@ -116,7 +116,7 @@
 		<h4>Histoires en trop, participant retiré</h4>
 		<ul>
 			<li><strong>Retirer un participant</strong> retire aussi l’attribution de son histoire, mais la rubrique reste en place. Refusé une fois le plan verrouillé (validé et écriture lancée).</li>
-			<li>Une histoire attribuée à personne est signalée en anomalie (« Histoire #… attribuée à aucun participant ») et bloque la validation du plan. Elle sera reprise par le prochain participant ajouté ; sinon, un admin la supprime à la main dans <code>/ecrire</code>, après avoir vérifié qu’elle ne contient rien d’écrit.</li>
+			<li>Une histoire attribuée à personne est signalée en anomalie (« Nouvelle #… attribuée à aucun participant ») et bloque la validation du plan. Elle sera reprise par le prochain participant ajouté ; sinon, un admin la supprime à la main dans <code>/ecrire</code>, après avoir vérifié qu’elle ne contient rien d’écrit.</li>
 			<li>Le plan ne peut plus être régénéré une fois verrouillé, ni dès qu’un chapitre de rotation est écrit (publié ou texte non vide) : il réattribuerait des chapitres déjà écrits. Une affectation se corrige encore à la main, chapitre par chapitre, tant que ce chapitre n’est pas écrit.</li>
 		</ul>
 		<h4>Anomalies vérifiées avant validation</h4>
@@ -155,7 +155,7 @@
 				</tbody>
 			</table>
 		</div>
-		<p>Les pages publiques de lecture (<code>lecture</code>, <code>lecture-texte</code>, <code>textetravail</code>) suivent la même règle : le texte d’un chapitre n’y est en clair qu’une fois l’histoire terminée (année sans le mot <code>année_en_ecriture</code>, ou plus aucun chapitre à écrire ni en attente), sinon il est masqué comme un chapitre verrouillé (<code>fictions_texte_chapitre_lisible()</code>). De même, l’infobulle d’un chapitre dans la grille des histoires (<code>inclure/liste-cadavres-infobulle.html</code>) ne montre la fin du texte qu’une fois l’histoire terminée, ou au visiteur qui peut lire le chapitre (autorisation <code>lirechapitre</code>).</p>
+		<p>Les pages publiques de lecture (<code>lecture</code>, <code>lecture-texte</code>, <code>textetravail</code>) suivent la même règle : le texte d’un chapitre n’y est en clair qu’une fois l’histoire terminée (année sans le mot <code>année_en_ecriture</code>, ou plus aucun chapitre à écrire ni en attente), sinon il est masqué comme un chapitre verrouillé (<code>fictions_texte_chapitre_lisible()</code>). L’infobulle d’un chapitre dans la grille des histoires (<code>inclure/liste-cadavres-infobulle.html</code>) ne montre jamais le texte : seulement le numéro de la nouvelle, le titre du chapitre et le participant.</p>
 		<p>Un webmestre voit tout et peut écrire le chapitre en cours. La modification d’un chapitre est aussi contrôlée côté serveur : un participant ne modifie que le chapitre en cours, pendant la période d’écriture, y compris via les crayons ou <code>/ecrire</code>, et ne peut pas le déplacer vers une autre rubrique (réservé aux admins complets et webmestres, <code>fictions_pre_edition()</code>). Un chapitre est reconnu à sa place dans l’arborescence (sous-rubrique d’une année, sous la rubrique à mot <code>rubrique-contenant-annees</code>, rubrique blog auteur exclue), pas aux titres : renommer une histoire ou une année ne lève pas la restriction (<code>fictions_article_est_chapitre()</code>). Si l’année d’une histoire n’est plus lisible (rubrique d’année renommée), la période d’écriture est considérée comme fermée.</p>
 		<p>Exception pour le titre du chapitre, le script (champ <code>texte</code> de l’article, affiché sous le chapitre) et ses documents : une fois le chapitre publié, son auteur (compte lié à l’article) peut encore les modifier (crayons), pendant la période d’écriture, tant que le chapitre reste affiché en clair (chapitre précédent celui en cours). Cela vaut aussi pour le chapitre 1 commun de l’écrivain. Le texte du chapitre lui-même (<code>descriptif</code>) reste verrouillé (<code>fictions_script_droits()</code>, autorisations <code>joindredocument</code> et <code>dissocierdocuments</code>).</p>
 

@@ -45,7 +45,7 @@ session) — sans ça, la grille calculée pour le premier visiteur était servi
 		#SET{id_chapitre1, #ID_RUBRIQUE|fictions_id_chapitre1_histoire}
 		<BOUCLE_chapitre1(ARTICLES){id_article=#GET{id_chapitre1}}>
 			<div class="liste-link#GET{suffixe}">
-				<INCLURE{fond=inclure/liste-cadavres-infobulle, id_article, numero=#GET{i}, small=#GET{small}} />
+				<INCLURE{fond=inclure/liste-cadavres-infobulle, id_article, numero=#GET{i}} />
 				<a href="#_rubriques_toutes:URL_RUBRIQUE" class="liste-link-single publie[ (#ID_ARTICLE|EST_AUTEUR_DROITS|?{moi,''})]"><span class="visuellement-cache"><:fictions:histoire:> #GET{i} : #TITRE</span></a>
 			</div>
 			<div class="#GET{spacer}"></div>
@@ -56,7 +56,7 @@ session) — sans ça, la grille calculée pour le premier visiteur était servi
 			[(#STATUT|=={publie}|oui)#SET{etat, publie}]
 			#SET{moi, #ID_ARTICLE|EST_AUTEUR_DROITS|?{moi,''}}
 			<div class="liste-link#GET{suffixe}">
-				<INCLURE{fond=inclure/liste-cadavres-infobulle, id_article, numero=#GET{i}, small=#GET{small}} />
+				<INCLURE{fond=inclure/liste-cadavres-infobulle, id_article, numero=#GET{i}} />
 				[(#GET{etat}|=={a-venir}|oui)<span class="liste-link-single a-venir[ (#GET{moi})]"><span class="visuellement-cache"><:fictions:histoire:> #GET{i} : <:fictions:legende_chapitre_a_venir:></span></span>]
 				[(#GET{etat}|=={a-venir}|non)<a href="#_articles_tous:URL_RUBRIQUE" class="liste-link-single #GET{etat}[ (#GET{moi})]"><span class="visuellement-cache"><:fictions:histoire:> #GET{i} : #TITRE[(#GET{etat}|=={en-cours}|oui) (<:fictions:legende_chapitre_en_cours:>)]</span></a>]
 				[(#REM) Pion : animal du participant, photo du compte pour l'écrivain ]

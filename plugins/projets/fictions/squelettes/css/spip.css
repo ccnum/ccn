@@ -430,11 +430,32 @@ comme la bordure. */
 	text-align: left;
 }
 
+/* Même marge sur les quatre côtés : portée par le cadre, pas par son contenu */
 .liste-tooltip-inner {
-	height: auto;
-	border-radius: 5px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	box-sizing: border-box;
 	width: 230px;
+	padding: 15px;
+	border-radius: 5px;
 	float: left;
+}
+
+.liste-tooltip-num-cadavre,
+.liste-tooltip-titre-chapitre {
+	flex: 0 0 100%;
+	width: auto;
+	padding: 0;
+}
+
+.liste-tooltip-photo {
+	margin: 10px 10px 0 0;
+	padding: 0;
+}
+
+.liste-tooltip-photo img {
+	display: block;
 }
 
 .liste-tooltip-bulle {
@@ -449,11 +470,9 @@ comme la bordure. */
 	transform: rotate(180deg);
 }
 
-.liste-tooltip-auteur,
-.liste-tooltip-extrait {
-	width: 120px;
-	float: left;
-	margin: 15px 0px 0px 0px;
+.liste-tooltip-auteur {
+	flex: 1;
+	margin: 10px 0 0;
 	font-size: 10px;
 	font-style: italic;
 	line-height: 14px;
