@@ -7,7 +7,7 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 /**
  * Histoires d'une année : autant que de participants.
  *
- * Une histoire est une rubrique "NN. Histoire NN" sous la rubrique de l'année, avec
+ * Une histoire est une rubrique "NN. Nouvelle NN" sous la rubrique de l'année, avec
  * ses chapitres 2 à 4 (3 chapitres en plus du prologue et du chapitre 1 commun).
  * Chaque participant actif a son histoire attitrée (meta de l'année, clé histoires,
  * cf inc/fictions_participants.php), point de départ de la rotation.
@@ -26,7 +26,7 @@ const FICTIONS_CHAPITRES = [2, 3, 4];
 
 /**
  * Histoires de l'année : rubriques filles de la rubrique d'année dont le titre commence
- * par un numéro ("07. Histoire 07"), triées par ce numéro. Les autres rubriques (blog
+ * par un numéro ("07. Nouvelle 07"), triées par ce numéro. Les autres rubriques (blog
  * pédagogique...) sont ignorées.
  *
  * @return array<int, int> [id_rubrique => numero]
@@ -65,7 +65,7 @@ function fictions_histoire_a_contributions(int $id_rubrique): bool {
 }
 
 /**
- * Crée "NN. Histoire NN" et ses chapitres 2 à 4 vides : le chapitre 2 en prop (à écrire,
+ * Crée "NN. Nouvelle NN" et ses chapitres 2 à 4 vides : le chapitre 2 en prop (à écrire,
  * cf cascade prop->publie de fictions_post_edition()), les suivants en prepa. Le
  * chapitre 1 n'est pas créé : c'est l'article "chapitre1" commun de l'année.
  *

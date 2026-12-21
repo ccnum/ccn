@@ -262,13 +262,13 @@
 		<h2 id="etapes">Étapes de la connexion</h2>
 		<ol>
 			<li><strong>Compte</strong> : retrouvé par son login (= uid ENT), le seul critère de cioidc pour ouvrir la session. À défaut, un compte est créé (statut <code>6forum</code>). Il n’y a pas de repli par e-mail : il modifiait un compte historique au même e-mail sans jamais ouvrir la session dessus. Un compte passé à la poubelle à la rentrée retrouve ainsi son statut.</li>
-			<li><strong>Intervenant CCN ?</strong> Membre du groupe libre <code>_THEMATIQUE_GROUPE_INTERVENANTS</code> (« CCN Intervenants, Médiateurs et Partenaires »), sauf si son uid figure dans <code>_THEMATIQUE_UID_WEBMESTRES</code>.</li>
+			<li><strong>Intervenant CCN ?</strong> Membre du groupe libre <code>_CCN_GROUPE_INTERVENANTS</code> (« CCN Intervenants, Médiateurs et Partenaires », cf <code>ccn_cioidc_dans_groupe_intervenants()</code>, socle <code>ccn</code>), sauf si son uid figure dans <code>_THEMATIQUE_UID_WEBMESTRES</code>.</li>
 			<li><strong>Webmestre ?</strong> Profil <code>ENS</code>, rattaché à un établissement listé dans <code>_THEMATIQUE_RNE_WEBMESTRES</code> (<code>00000CCN</code>), pas intervenant CCN, et sans classe réelle (<code>CLS</code>) dans l’ENT sauf si son uid figure dans <code>_THEMATIQUE_UID_WEBMESTRES</code>. Les intervenants et les profs dont la classe est créée dans cette structure y sont rattachés avec le même profil <code>ENS</code> : sans ces exclusions, ils deviendraient tous webmestres. Un compte promu à tort par l’ancienne règle (UAI seul) perd le webmestre à sa connexion suivante.</li>
 			<li><strong>Groupe projet pertinent ?</strong> Un groupe libre dont le nom normalisé <strong>commence par</strong> « &lt;site&gt; &lt;année&gt; ». Le site est le premier segment de <code>nom_site</code>, et la comparaison ignore casse, accents, espaces et ponctuation : « On tourne 2026 » correspond au site <code>ontourne</code> en 2026, mais pas « CCN - On tourne 2026 » ni « Fictions 2026 ».</li>
 			<li><strong>Statut SPIP</strong> : webmestre → <code>0minirezo</code> ; <code>ELV</code> → <code>6forum</code> ; <code>ENS</code> → <code>1comite</code> s’il a un groupe projet pertinent, sinon <code>6forum</code>.</li>
 			<li><strong>Projet archivé</strong> (<code>CCN_PROJET_ACTIVE=false</code>) : la connexion est refusée à tout non-webmestre.</li>
 			<li><strong>Rubriques liées</strong> (voir le tableau ci-dessous). Un webmestre est délié de toute rubrique.</li>
-			<li><strong>Profil ENT</strong> mémorisé dans <code>spip_auteurs.ent_statut</code> (<code>admin</code>, <code>intervenant</code>, <code>enseignant</code> ou <code>eleve</code>, cf <code>thematique_cioidc_profil_ent()</code>), pour que <code>thematique_donner_role()</code> distingue un enseignant d’un intervenant hors connexion.</li>
+			<li><strong>Profil ENT</strong> mémorisé dans <code>spip_auteurs.ent_statut</code> (<code>admin</code>, <code>intervenant</code>, <code>enseignant</code> ou <code>eleve</code>, cf <code>ccn_cioidc_profil_ent()</code>, socle <code>ccn</code> qui déclare aussi ce champ extra), pour que <code>thematique_donner_role()</code> distingue un enseignant d’un intervenant hors connexion. fictions le mémorise de la même façon.</li>
 			<li><strong>Intervenant nouvellement lié</strong> : structure de l’année, jalons et fiche intervenant créés sans attendre le cron de rentrée (année réelle et projet actif seulement).</li>
 		</ol>
 
@@ -351,8 +351,8 @@
 				<thead><tr><th>Constante (<code>thematique_options.php</code>)</th><th>Rôle</th></tr></thead>
 				<tbody>
 					<tr><td><code>_THEMATIQUE_RNE_WEBMESTRES</code></td><td>UAI dont les comptes <code>ENS</code> deviennent webmestres, séparés par des virgules. Par défaut <code>00000CCN</code>, la structure de l’équipe projet.</td></tr>
-					<tr><td><code>_THEMATIQUE_GROUPE_INTERVENANTS</code></td><td>Nom(s) du groupe libre ENT des intervenants, séparés par <code>|</code> (par défaut « CCN Intervenants, Médiateurs et Partenaires » et l’ancien nom « CCN Intervenants &amp; Médiateurs »). Comparaison sans casse, accents ni ponctuation. Ses membres ne sont jamais webmestres.</td></tr>
 					<tr><td><code>_THEMATIQUE_UID_WEBMESTRES</code></td><td>uid ENT qui restent webmestres même membres du groupe intervenants ou avec une classe dans l’ENT (membres de l’équipe projet inscrits aussi comme intervenants ou profs).</td></tr>
+					<tr><td><code>_CCN_GROUPE_INTERVENANTS</code> (<code>ccn_options.php</code>, commun à thematique et fictions)</td><td>Nom(s) du groupe libre ENT des intervenants, séparés par <code>|</code> (par défaut « CCN Intervenants, Médiateurs et Partenaires » et l’ancien nom « CCN Intervenants &amp; Médiateurs »). Comparaison sans casse, accents ni ponctuation. Ses membres ne sont jamais webmestres.</td></tr>
 				</tbody>
 			</table>
 		</div>

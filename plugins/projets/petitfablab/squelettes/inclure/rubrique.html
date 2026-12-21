@@ -31,7 +31,7 @@
 		[(#INFO|oui)
 			<div class="ecriture-chapitre1" id="entete_publication" style="display: block;">
 				<div class="ecriture-chapitre-picto">
-					<img src="#CHEMIN{img/ecriture/forum-fond-pastille.png}" width="50" height="50" />
+					<span class="pastille-etoile"></span>
 				</div>
 				<div class="ecriture-chapitre-titre rouge3">
 					<strong>#INFO</strong>
@@ -47,7 +47,7 @@
 
 		<div class="ecriture-chapitre2" id="entete_publication1" style="display: none;">
 			<div class="ecriture-chapitre-picto">
-				<img src="#CHEMIN{img/ecriture/forum-fond-pastille.png}" width="50" height="50" />
+				<span class="pastille-etoile"></span>
 			</div>
 
 			<div class="ecriture-chapitre-titre rouge3">
@@ -64,11 +64,11 @@
 			<div class="ecriture-chapitre">
 				<div class="ecriture-chapitre-picto">
 					<div id="open_prologue">
-					   <img src="#CHEMIN{img/ecriture/bt-open-prologue.png}" onmouseover="this.src='#CHEMIN{img/ecriture/bt-open-prologue-hover.png}';" onmouseout="this.src='#CHEMIN{img/ecriture/bt-open-prologue.png}';" width="25" height="25" />
+					   <span class="bt-prologue">[(#CHEMIN{img/ecriture/bt-prologue-ouvrir.svg}|balise_svg)]</span>
 					</div>
 
 					<div id="close_prologue">
-					   <img src="#CHEMIN{img/ecriture/bt-close-prologue.png}" onmouseover="this.src='#CHEMIN{img/ecriture/bt-close-prologue_hover.png}';" onmouseout="this.src='#CHEMIN{img/ecriture/bt-close-prologue.png}';" width="25" height="25" />
+					   <span class="bt-prologue">[(#CHEMIN{img/ecriture/bt-prologue-fermer.svg}|balise_svg)]</span>
 					</div>
 				</div>
 
@@ -100,62 +100,20 @@
 		</B_cadavres>
 		[(#GET{total_boucle}|=={5}|non)
 			<div class="ecriture-chapitre-picto">
-				<img src="#CHEMIN{img/ecriture/picto-crayon.png}" width="50" height="50" />
+				<span class="rouge3">[(#CHEMIN{img/ecriture/picto-crayon.svg}|balise_svg)]</span>
 			</div>
 			#FORMULAIRE_EDITER_ARTICLE{oui, #ID_RUBRIQUE, #SELF|parametre_url{var_mode,recalcul}}
 		]
 
 	</div>
-	<style>
-		.crayon-html {background-image:url(#CHEMIN{img/global/tooltip-background.png});background-repeat:repeat;}
-		.crayon-html .formulaire_spip textarea {height:300px;background-color:#FFF;}
-		.formulaire_crayon {width:500px;margin-left:auto;margin-right:auto;margin-top:40px;z-index:9999}
-		.resizehandle{display:none;}
-		.markItUpFooter{display:none;}
-		.crayon-html .crayon-boutons {position:relative;width: auto; padding: 10px 45px 0 0;margin:5px 0px 0px 0px; }
-		.crayon-html .crayon-boutons button { width: auto; height: 32px; text-indent: 0; cursor: pointer; background: #ff6b6b; color: #FFF; border-radius: 5px; font-family:Arial, Helvetica, sans-serif; font-size:13px; margin:0px 0px 0px 10px; float:left;}
-		.crayon-icones em.crayon-crayon {
-			background: url('#CHEMIN{img/global/liste-crayon-noir.png}') no-repeat scroll 20px 0 transparent;
-			height: 35px;
-			width: 55px;
-		}
-		.crayon-icones span, .crayon-icones em {
-			left: -15px;
-		}
-
-	</style>
+	[<link rel="stylesheet" href="(#CHEMIN{css/crayons-ecriture.css}|timestamp)" type="text/css" />]
+	[<link rel="stylesheet" href="(#CHEMIN{css/ecriture-crayons.css}|timestamp)" type="text/css" />]
 
 	<script type="text/javascript">
 	$(document).ready(function() {
-		// TOOLTIP
-		tooltip_liste('.liste-link-small', 108);
-
-		// SCRIPT OPEN CLOSE
-		$('.script-texte-hide').hide();
-		$('#open-script-ecrivain').toggle(function() {
-			$('#slideup-script-ecrivain').show();
-			$(this).css('background-image','url(#CHEMIN{img/ecriture/bt-moins.png})');
-
-		}, function() {
-			$('#slideup-script-ecrivain').hide();
-			$(this).css('background-image','url(#CHEMIN{img/ecriture/bt-plus.png})');
-		});
-		$('#open-script-college').toggle(function() {
-			$('#slideup-script-college').show();
-			$(this).css('background-image','url(#CHEMIN{img/ecriture/bt-moins.png})');
-		}, function() {
-			$('#slideup-script-college').hide();
-			$(this).css('background-image','url(#CHEMIN{img/ecriture/bt-plus.png})');
-		});
-
-		// PROLOGUE OPEN CLOSE
-		[(#GET{id_cadavre_hidden}|>{0}|oui)
-			$('#texte_prologue').hide();
-		]
-		[(#GET{id_cadavre_hidden}|>{0}|non)
-			$('#close_prologue').show();
-			$('#open_prologue').hide();
-		]
+		// PROLOGUE OPEN CLOSE : ouvert au chargement
+		$('#close_prologue').show();
+		$('#open_prologue').hide();
 
 		$('#open_prologue').click(function() {
 			$('#texte_prologue').slideDown();
@@ -193,21 +151,6 @@
 			$('.formulaire_crayon').css('margin-top','-150px');
 
 		}, 200);
-
-		// ROLLOVER
-		$('.script-ecrivain-edit').mouseover(function() {
-			$(this).prev().find('img').attr('src','#CHEMIN{img/ecriture/fleche_script_ecrivain_hover.png}');
-		});
-		$('.script-ecrivain-edit').mouseout(function() {
-			$(this).prev().find('img').attr('src','#CHEMIN{img/ecriture/fleche_script_ecrivain.png}');
-		});
-
-		$('.forum_bt').mouseover(function() {
-			$('#script-forum-fleche-roll').find('img').attr('src','#CHEMIN{img/ecriture/fleche_forum_hover.png}');
-		});
-		$('.forum_bt').mouseout(function() {
-			$('#script-forum-fleche-roll').find('img').attr('src','#CHEMIN{img/ecriture/fleche_forum.png}');
-		});
 
 	});
 	</script>

@@ -71,11 +71,11 @@
     ├── Prologue                  mot prologue
     ├── 1/ Chapitre 1             mot chapitre1 : commun à toutes les histoires
     ├── footer-…                  liens du pied de page, recopiés de l’année précédente
-    ├── 01. Histoire 01
+    ├── 01. Nouvelle 01
     │   ├── Chapitre 2            à écrire (prop)
     │   ├── Chapitre 3            en attente (prepa)
     │   └── Chapitre 4            en attente (prepa)
-    └── 02. Histoire 02 …</code></pre>
+    └── 02. Nouvelle 02 …</code></pre>
 		<ul>
 			<li>La rubrique de l’année et ses articles sont créés par la tâche de fond <code>genie/fictions_rentree_annee.php</code>, ou dès qu’une rubrique est titrée par une année à la main sous la rubrique des années (<code>fictions_assurer_structure_annee()</code>).</li>
 			<li>Les histoires ne sont pas créées à la rentrée, mais depuis la liste des participants : une par participant actif (voir <a href="#fictions-histoires">Gestion des histoires</a>).</li>
@@ -88,14 +88,14 @@
 		<p>Tout se règle dans l’espace privé, page <strong>Associations</strong> (<code>ecrire/?exec=fictions_associations</code>, menu Édition, réservée aux admins). La configuration de chaque année est stockée dans la meta <code>fictions_annee_&lt;année&gt;</code>.</p>
 		<ol>
 			<li><strong>Calendrier</strong> : date de lancement, de clôture et de finalisation (passage de l’accueil en lecture, voir <a href="#fictions-fin">Fin d’année</a>). Avant le lancement, personne n’écrit ; après la clôture, les participants sont désactivés. Une date vide ne pose pas de limite. Tant que l’année est en écriture, les participants voient ce calendrier sur l’accueil et sur la page de chaque histoire (<code>inclure/calendrier-ecriture.html</code>, <code>fictions_calendrier_ecriture()</code>) : la phase du jour, la date de lancement ou de clôture et l’échéance indicative de chaque chapitre, celle en cours mise en avant.</li>
-			<li><strong>Participants</strong> : chaque classe ou l’écrivain, rattaché à un compte SPIP. Plusieurs classes peuvent partager le compte d’un même enseignant : ce sont des participants distincts. Les comptes inscrits via l’ENT sont proposés en premier.</li>
+			<li><strong>Participants</strong> : chaque classe ou l’écrivain, rattaché à un ou plusieurs comptes SPIP (co-enseignants d’une classe : chacun peut écrire ses chapitres et reçoit ses e-mails, <code>fictions_participant_comptes()</code>). Plusieurs classes peuvent partager le compte d’un même enseignant : ce sont des participants distincts. Les comptes inscrits via l’ENT sont proposés en premier ; dans la liste, un clic ajoute ou retire un compte. Ajouter ou retirer un compte reste possible une fois l’écriture lancée : seuls les chapitres pas encore écrits suivent. Sur le site, une classe est affichée avec son collège, comme les comptes des autres CCN (« 4ème B - Collège Jean Jaurès », <code>fictions_participant_libelle()</code>) : en signature des chapitres, en lecture, dans l’infobulle de la grille et dans l’e-mail « à vous d’écrire ». Le collège est celui saisi sur le participant ou, à défaut, celui du premier de ses comptes noté à sa dernière connexion ENT. L’écrivain garde son nom seul.</li>
 			<li><strong>Histoires</strong> : synchronisées avec les participants actifs, chaque participant a son histoire attitrée (voir <a href="#fictions-histoires">ci-dessous</a>).</li>
 			<li><strong>Plan d’associations</strong> : qui écrit quel chapitre de quelle histoire (<code>inc/fictions_plan.php</code>). La rotation est circulaire : le participant <em>i</em> écrit le chapitre 2 de l’histoire <em>i</em>, le chapitre 3 de l’histoire <em>i+1</em> et le chapitre 4 de l’histoire <em>i+2</em>. Il faut au moins trois participants. Le plan peut être retouché à la main, puis validé s’il ne présente pas d’anomalie.</li>
-			<li><strong>Application</strong> : le plan validé lie chaque chapitre au compte du participant affecté (<code>spip_auteurs_liens</code>). C’est ce lien qui donne le droit d’écrire. Une fois l’écriture lancée, le plan validé est verrouillé.</li>
+			<li><strong>Application</strong> : le plan validé lie chaque chapitre aux comptes du participant affecté (<code>spip_auteurs_liens</code>). C’est ce lien qui donne le droit d’écrire. Une fois l’écriture lancée, le plan validé est verrouillé.</li>
 		</ol>
 
 		<h3 id="fictions-histoires">Gestion des histoires</h3>
-		<p>Une histoire est une rubrique « NN. Histoire NN » sous la rubrique de l’année (<code>inc/fictions_histoires.php</code>). Seules les rubriques dont le titre commence par un numéro sont des histoires : le blog pédagogique et les autres rubriques de l’année sont ignorés.</p>
+		<p>Une histoire est une rubrique « NN. Nouvelle NN » sous la rubrique de l’année (<code>inc/fictions_histoires.php</code>). Seules les rubriques dont le titre commence par un numéro sont des histoires : le blog pédagogique et les autres rubriques de l’année sont ignorés.</p>
 		<h4>Une histoire par participant</h4>
 		<p>Le bloc <strong>Histoires</strong> de la page Associations compare le nombre d’histoires attendues (une par participant actif) aux histoires existantes. Le bouton <strong>Synchroniser les histoires</strong> (<code>fictions_histoires_synchroniser()</code>), aussi lancé par « Générer une proposition de répartition », donne une histoire à chaque participant actif qui n’en a pas :</p>
 		<ol>
@@ -104,7 +104,7 @@
 		</ol>
 		<p>La synchronisation peut être relancée sans risque : elle ne crée pas de doublon, ne réattribue pas une histoire déjà attribuée et ne supprime rien. Un verrou MySQL empêche deux synchronisations simultanées de prendre le même numéro. L’attribution est gardée dans la meta de l’année (clé <code>histoires</code>).</p>
 		<h4>Contenu d’une histoire neuve</h4>
-<pre class="tree"><code>07. Histoire 07          publiée dès sa création
+<pre class="tree"><code>07. Nouvelle 07          publiée dès sa création
 ├── 2/ Chapitre          prop : à écrire
 ├── 3/ Chapitre          prepa : en attente
 └── 4/ Chapitre          prepa : en attente</code></pre>
@@ -116,7 +116,7 @@
 		<h4>Histoires en trop, participant retiré</h4>
 		<ul>
 			<li><strong>Retirer un participant</strong> retire aussi l’attribution de son histoire, mais la rubrique reste en place. Refusé une fois le plan verrouillé (validé et écriture lancée).</li>
-			<li>Une histoire attribuée à personne est signalée en anomalie (« Histoire #… attribuée à aucun participant ») et bloque la validation du plan. Elle sera reprise par le prochain participant ajouté ; sinon, un admin la supprime à la main dans <code>/ecrire</code>, après avoir vérifié qu’elle ne contient rien d’écrit.</li>
+			<li>Une histoire attribuée à personne est signalée en anomalie (« Nouvelle #… attribuée à aucun participant ») et bloque la validation du plan. Elle sera reprise par le prochain participant ajouté ; sinon, un admin la supprime à la main dans <code>/ecrire</code>, après avoir vérifié qu’elle ne contient rien d’écrit.</li>
 			<li>Le plan ne peut plus être régénéré une fois verrouillé, ni dès qu’un chapitre de rotation est écrit (publié ou texte non vide) : il réattribuerait des chapitres déjà écrits. Une affectation se corrige encore à la main, chapitre par chapitre, tant que ce chapitre n’est pas écrit.</li>
 		</ul>
 		<h4>Anomalies vérifiées avant validation</h4>
@@ -126,7 +126,7 @@
 				<tbody>
 					<tr><td>Moins de trois participants actifs, ou un nombre d’écrivains différent de un.</td></tr>
 					<tr><td>Un participant sans histoire, ou une histoire sans participant.</td></tr>
-					<tr><td>Un participant dont le compte SPIP n’existe plus ou est à la poubelle.</td></tr>
+					<tr><td>Un participant sans compte, ou dont un compte SPIP n’existe plus ou est à la poubelle.</td></tr>
 					<tr><td>Un chapitre 2, 3 ou 4 absent d’une histoire, ou sans participant affecté.</td></tr>
 					<tr><td>Un participant affecté qui n’est plus actif, ou qui écrit deux chapitres de la même histoire.</td></tr>
 					<tr><td>Un participant qui n’écrit pas exactement trois chapitres au total.</td></tr>
@@ -139,7 +139,7 @@
 		<ol>
 			<li>le chapitre est publié ;</li>
 			<li>le chapitre suivant passe de « en attente » à « à écrire » ;</li>
-			<li>les comptes liés à ce chapitre suivant sont prévenus par e-mail (<code>notifications/fictions_chapitre_a_ecrire.html</code>).</li>
+			<li>les comptes liés à ce chapitre suivant sont prévenus par e-mail (<code>notifications/fictions_chapitre_a_ecrire.html</code>). Comme tous les e-mails de notification du site (salle des profs comprise), il est différé la nuit et le week-end au prochain jour ouvré à 7h (droit à la déconnexion, socle <code>ccn</code>, voir <a href="architecture.html#ccn-divers">Architecture</a>).</li>
 		</ol>
 		<p>Les changements de statut de cette cascade sont faits pour le compte du site, même quand le participant n’est que rédacteur (exception <code>publierdans</code> limitée à la rubrique de l’histoire). La cascade ne s’applique qu’aux chapitres (<code>fictions_article_est_chapitre()</code>) et au blog auteur : un autre article proposé reste en attente de validation par un admin. Le chapitre précédent n’est pas modifié en base : il est masqué à l’affichage, ses lettres remplacées par des X (<code>masquerTexteChapitre</code>) sauf sa fin, laissée en clair (<code>recupererDernieresLignesChapitres</code>). Son texte complet reste lisible une fois l’histoire terminée.</p>
 		<p>Marche arrière : un admin qui repasse un chapitre publié en « proposé » (dépublication) en refait le chapitre en cours, que son participant peut réécrire. Le chapitre suivant, ouvert par la publication, repasse « en attente » (<code>fictions_post_edition_depublication()</code>). Son participant a déjà reçu l’e-mail « à vous d’écrire » : il n’est pas prévenu de ce retour. Si le chapitre suivant est déjà publié, rien n’est changé automatiquement : la suite de l’histoire est à reprendre à la main. Les autres statuts (en rédaction, refusé, poubelle) ne déclenchent rien.</p>
@@ -151,13 +151,13 @@
 				<tbody>
 					<tr><td>En cours d’écriture</td><td>Peut l’écrire, pendant la période d’écriture</td><td>Verrouillé</td></tr>
 					<tr><td>Précédent</td><td colspan="2">Visible (seulement sa fin)</td></tr>
-					<tr><td>Plus anciens</td><td colspan="2">Masqués jusqu’à la fin de l’histoire</td></tr>
+					<tr><td>Plus anciens (dont le chapitre 1 commun)</td><td colspan="2">Grisés : titre et auteur, texte masqué jusqu’à la fin de l’histoire</td></tr>
 				</tbody>
 			</table>
 		</div>
-		<p>Les pages publiques de lecture (<code>lecture</code>, <code>lecture-texte</code>, <code>textetravail</code>) suivent la même règle : le texte d’un chapitre n’y est en clair qu’une fois l’histoire terminée (année sans le mot <code>année_en_ecriture</code>, ou plus aucun chapitre à écrire ni en attente), sinon il est masqué comme un chapitre verrouillé (<code>fictions_texte_chapitre_lisible()</code>). De même, l’infobulle d’un chapitre dans la grille des histoires (<code>inclure/liste-cadavres-infobulle.html</code>) ne montre la fin du texte qu’une fois l’histoire terminée, ou au visiteur qui peut lire le chapitre (autorisation <code>lirechapitre</code>).</p>
+		<p>Les pages publiques de lecture (<code>lecture</code>, <code>lecture-texte</code>, <code>textetravail</code>) suivent la même règle : le texte d’un chapitre n’y est en clair qu’une fois l’histoire terminée (année sans le mot <code>année_en_ecriture</code>, ou plus aucun chapitre à écrire ni en attente), sinon il est masqué comme un chapitre verrouillé (<code>fictions_texte_chapitre_lisible()</code>). L’infobulle d’un chapitre dans la grille des histoires (<code>inclure/liste-cadavres-infobulle.html</code>) ne montre jamais le texte : seulement le numéro de la nouvelle, le titre du chapitre et le participant.</p>
 		<p>Un webmestre voit tout et peut écrire le chapitre en cours. La modification d’un chapitre est aussi contrôlée côté serveur : un participant ne modifie que le chapitre en cours, pendant la période d’écriture, y compris via les crayons ou <code>/ecrire</code>, et ne peut pas le déplacer vers une autre rubrique (réservé aux admins complets et webmestres, <code>fictions_pre_edition()</code>). Un chapitre est reconnu à sa place dans l’arborescence (sous-rubrique d’une année, sous la rubrique à mot <code>rubrique-contenant-annees</code>, rubrique blog auteur exclue), pas aux titres : renommer une histoire ou une année ne lève pas la restriction (<code>fictions_article_est_chapitre()</code>). Si l’année d’une histoire n’est plus lisible (rubrique d’année renommée), la période d’écriture est considérée comme fermée.</p>
-		<p>Exception pour le script (champ <code>texte</code> de l’article, affiché sous le chapitre) et ses documents : une fois le chapitre publié, son auteur (compte lié à l’article) peut encore les modifier, pendant la période d’écriture. Cela vaut aussi pour le chapitre 1 commun de l’écrivain. Le texte du chapitre lui-même (<code>descriptif</code>) reste verrouillé (<code>fictions_script_droits()</code>, autorisations <code>joindredocument</code> et <code>dissocierdocuments</code>).</p>
+		<p>Exception pour le titre du chapitre, le script (champ <code>texte</code> de l’article, affiché sous le chapitre) et ses documents : une fois le chapitre publié, son auteur (compte lié à l’article) peut encore les modifier (crayons), pendant la période d’écriture, tant que le chapitre reste affiché en clair (chapitre précédent celui en cours). Cela vaut aussi pour le chapitre 1 commun de l’écrivain. Le texte du chapitre lui-même (<code>descriptif</code>) reste verrouillé (<code>fictions_script_droits()</code>, autorisations <code>joindredocument</code> et <code>dissocierdocuments</code>).</p>
 
 		<h3 id="fictions-salle-des-profs">Salle des profs</h3>
 		<p>Le lien « Salle des profs » du pied de page, réservé aux rédacteurs et aux admins, ouvre le forum de l’article à mot <code>footer-forum</code> de l’année (<code>agora</code> jusqu’en 2021). Le forum lui-même (pages <code>forum</code>, <code>forum_reponse</code>, <code>lecture-forum</code>) n’est lisible que par ces comptes : un élève ou un anonyme qui en devine l’URL voit un message de refus (<code>fictions_forum_reserve()</code>). Un message publié y est notifié par e-mail aux profs de l’année : comptes des participants actifs et profs inscrits via l’ENT (<code>fictions_notifications_destinataires()</code>, <code>fictions_emails_profs_annee()</code>), sauf son auteur. Le mail « Un nouveau message a été posté dans la salle des profs » (<code>notifications/fictions_salle_des_profs.html</code>) renvoie vers le forum. Tout autre message de forum garde le mail d’origine du plugin notifications (<code>notifications/forum_poste_defaut.html</code>, plugin <code>ccn</code>).</p>
@@ -173,6 +173,9 @@
 				</tbody>
 			</table>
 		</div>
+		<p>Dans la grille de fabrication (<code>inclure/liste-cadavres-auteur.html</code>, légende <code>sommaire-legende.html</code>), chaque colonne est une histoire. Une case par chapitre, puis une dernière case « Édition de la nouvelle », simple repère sans lien. Chaque chapitre a l’un des trois états suivants : <strong>publié</strong> (dont le chapitre 1 commun), <strong>en cours de rédaction</strong> (<code>prop</code>, avec un « pion » : l’animal du participant, tiré de son numéro dans la config de l’année et commun aux CCN (<code>fictions_animal_chapitre()</code>, <code>ccn_animal()</code>), ou la photo de l’écrivain) et <strong>à venir</strong> (<code>prepa</code>, case pointillée, sans lien ni infobulle). Les chapitres liés au visiteur connecté (<code>EST_AUTEUR_DROITS</code>) prennent une couleur propre, y compris ceux à venir : le plan validé lie déjà chaque participant à tous ses chapitres. Les couleurs (lavande, et vert pour les chapitres du visiteur) sont des variables CSS en tête du bloc de la grille dans <code>squelettes/css/spip.css</code>. La petite grille de la page d’une histoire (<code>taille=small</code>) suit les mêmes règles.</p>
+		<p>La photo d’un compte (<code>fictions_photo_auteur()</code> : infobulle, pion, chapitres, lecture, forum ; <code>fictions_avatar_auteur()</code> pour l’e-mail) est son logo SPIP. À défaut, pour un écrivain de l’année ou un intervenant ENT, c’est sa photo ENT (<code>spip_auteurs.avatar</code>), comme dans thematique, sinon un picto ✍️. La photo ENT d’un prof n’est jamais affichée : son compte représente une classe.</p>
+		<p>Les deux textes qui entourent la grille viennent de l’article de présentation de l’année : le texte dans la colonne de gauche, le descriptif au-dessus de la grille. Le nom de l’auteur s’affiche en petit titre bleu s’il est saisi en intertitre au début du texte (<code>{{{Prénom NOM}}}</code>). Le dernier paragraphe de chacun des deux textes est mis en gras automatiquement, dès qu’il y en a au moins deux.</p>
 		<p>Le mot-clé est posé une seule fois, à la création de l’année ; la tâche de rentrée ne le remet pas. Les anciennes années, qui ne l’ont jamais eu, s’affichent en visualisation.</p>
 		<p>À la date de <strong>finalisation</strong> du calendrier, la tâche quotidienne <code>genie/fictions_finalisation.php</code> retire le mot-clé (<code>fictions_finalisation_annee()</code>), à condition que chaque histoire publiée ait une couverture (logo de sa rubrique) et un PDF joint (<code>fictions_finalisation_etat()</code>). Sinon la bascule est reportée au lendemain, avec la liste des manques dans le journal <code>fictions</code>. La page Associations affiche, sous le calendrier, ce qui manque encore à chaque histoire. Un admin peut toujours retirer le mot-clé à la main avant cette date. Pour rouvrir une année déjà basculée, il faut repousser ou vider la date de finalisation avant de reposer le mot-clé : sinon la tâche le retire de nouveau.</p>
 		<div class="callout">
@@ -184,7 +187,9 @@
 		<ul>
 			<li>Seuls les comptes enseignants (<code>ENS</code>) sont traités.</li>
 			<li>Un enseignant est <strong>inscrit</strong> s’il appartient à un groupe libre ENT dont le nom commence par « &lt;site&gt; &lt;année&gt; » (ex. « Fictions 2026 »), avec l’année calendaire réelle (<code>_ANNEE_ACTUELLE_CALCULEE</code>), pas celle du sélecteur.</li>
-			<li>Un inscrit devient rédacteur (<code>1comite</code>), est créé ou réactivé si besoin, voit son nom et son e-mail resynchronisés, et est noté comme inscrit dans la configuration de l’année. Un admin n’est jamais rétrogradé.</li>
+			<li>Un inscrit devient rédacteur (<code>1comite</code>), est créé ou réactivé si besoin, voit son nom et son e-mail resynchronisés, et est noté comme inscrit dans la configuration de l’année avec son collège : celui de sa première classe ENT, sinon de son premier UAI (<code>ccn_cioidc_uai_du_nom()</code>, <code>ccn_cioidc_nom_etablissement()</code>, socle <code>ccn</code>). Un collège introuvable (<code>00000CCN</code>, annuaire indisponible) ne remplace pas celui déjà noté. Un admin n’est jamais rétrogradé.</li>
+			<li>Sa <strong>photo ENT</strong> est recopiée dans <code>spip_auteurs.avatar</code> à chaque connexion, même pour un compte existant non inscrit au projet (<code>fictions_cioidc_maj_avatar()</code>).</li>
+			<li>Son <strong>profil ENT</strong> est mémorisé dans <code>spip_auteurs.ent_statut</code>, avec la même règle que thematique (socle <code>ccn</code>, <code>ccn_cioidc_profil_ent()</code>) : <code>intervenant</code> s’il est dans le groupe « CCN Intervenants, Médiateurs et Partenaires » sans classe réelle dans l’ENT, <code>enseignant</code> sinon, <code>admin</code> pour un webmestre. L’ENT envoie un intervenant avec le même profil <code>ENS</code> qu’un prof. Ce profil ne change ni les droits ni les e-mails : un intervenant inscrit est rédacteur et reçoit les e-mails de l’année (salle des profs, chapitre à écrire) comme un prof.</li>
 			<li>Les participants et les droits d’écriture ne viennent pas de l’ENT : c’est l’admin qui les attribue dans la page Associations.</li>
 		</ul>
 

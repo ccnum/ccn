@@ -3,4 +3,6 @@ Titre du site en haut de la colonne gauche des pages au format livre.
 ]
 <div id="titre_site">
 	<a href="#URL_SITE_SPIP" title="<:fictions:accueil:>"><strong>fictions</strong></a><a href="https://www.laclasse.com" title="https://www.laclasse.com">.laclasse.com</a>
+	#SET{alt_ccn, #VAL{fictions:logo_ccn}|_T}
+	<span class="titre-site-ccn">[(#CHEMIN{img/logos/ccn_full.svg}|balise_img{#GET{alt_ccn}})]</span>
 </div>

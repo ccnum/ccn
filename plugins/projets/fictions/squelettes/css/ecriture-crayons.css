@@ -1,0 +1,16 @@
+/*
+ * Crayons de la page d'écriture (rubrique.html), en complément de
+ * css/crayons-ecriture.css (cadavrexquis).
+ */
+/* boutons des crayons : style par défaut du plugin, à droite, Annuler puis
+Enregistrer (crayons pose submit avant cancel dans le HTML) */
+.crayon-html .crayon-boutons {position:relative;width:auto;padding:10px 0 0 0;margin:5px 0 0 0;}
+.crayon-html .crayon-boutons > div {display:flex;justify-content:flex-end;gap:0.5rem;}
+.crayon-html .crayon-boutons .crayon-submit {float:none;margin:0;order:2;}
+/* crayons édités sur place dans le cadre du chapitre (js/rubrique.js) */
+.crayon-html.crayon-en-place {position:static !important;background:none;box-sizing:content-box;}
+.crayon-en-place .formulaire_spip {max-width:none;min-width:0;}
+.crayon-en-place .formulaire_spip:before {display:none;}
+.crayon-en-place .formulaire_crayon {width:auto;margin:0;padding-bottom:0;}
+.crayon-en-place .formulaire_crayon .crayon-active {width:100% !important;box-sizing:border-box;margin:0;padding:5px;border:0;background:#FFF !important;color:#000 !important;resize:vertical;}
+.crayon-en-place .formulaire_crayon input.crayon-active {border-bottom:1px dashed currentColor;}

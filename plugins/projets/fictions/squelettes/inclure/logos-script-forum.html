@@ -10,31 +10,17 @@
 	</B_forum>
 
 	[(#CLASS|=={nodiv}|non)<div class="#CLASS">]
+		[(#REM) Pictos SVG du socle en currentColor (css/spip.css, .picto-lien) :
+		pleins s'il y a un script / des messages, estompés sinon. ]
 		<!-- SCRIPT -->
-		[(#GET{script}|oui)
-			<a href="#URL_PAGE{lecture-script,id_article=#ID_ARTICLE}" class="mediabox boxIframe boxWidth-520px boxHeight-80pc">
-				<img src="[(#CHEMIN{img/lecture/bt_script_hover.png})]" width="30" height="30" alt="<:fictions:acceder_a_la_fiche_script:>" />
-			</a>
-		]
-		[(#GET{script}|non)
-			<a href="#URL_PAGE{lecture-script,id_article=#ID_ARTICLE}" class="mediabox boxIframe boxWidth-520px boxHeight-80pc">
-				<img src="[(#CHEMIN{img/lecture/bt_script.png})]"
-					class="btn-rollover" data-src-hover="#CHEMIN{img/lecture/bt_script_hover.png}"
-					width="30" height="30" 					alt="<:fictions:fiche_script_vide:>" />
-			</a>
-		]
+		<a href="#URL_PAGE{lecture-script,id_article=#ID_ARTICLE}" class="mediabox boxIframe boxWidth-520px boxHeight-80pc picto-lien[ (#GET{script}|non)picto-vide]"
+			aria-label="[(#GET{script}|?{'fictions:acceder_a_la_fiche_script','fictions:fiche_script_vide'}|_T|attribut_html)]">
+			[(#CHEMIN{img/lecture/picto-script.svg}|balise_svg)]
+		</a>
 		<!-- FORUM -->
-		[(#GET{forum}|oui)
-			<a href="#URL_SITE_SPIP/?page=[(#SESSION{id_auteur}|non|?{'lecture-',''})]forum&id_article=#ID_ARTICLE" class="mediabox boxIframe boxWidth-730px boxHeight-97pc">
-				<img src="[(#CHEMIN{img/lecture/bt_forum_hover.png})]" width="30" height="30" alt="<:fictions:voir_le_forum:>" />
-			</a>
-		]
-		[(#GET{forum}|non)
-			<a href="#URL_SITE_SPIP/?page=[(#SESSION{id_auteur}|non|?{'lecture-',''})]forum&id_article=#ID_ARTICLE" class="mediabox boxIframe boxWidth-730px boxHeight-97pc">
-				<img src="[(#CHEMIN{img/lecture/bt_forum.png})]"
-					class="btn-rollover" data-src-hover="#CHEMIN{img/lecture/bt_forum_hover.png}"
-					width="30" height="30" alt="<:fictions:acceder_au_forum:>" />
-			</a>
-		]
+		<a href="#URL_SITE_SPIP/?page=[(#SESSION{id_auteur}|non|?{'lecture-',''})]forum&id_article=#ID_ARTICLE" class="mediabox boxIframe boxWidth-730px boxHeight-97pc picto-lien[ (#GET{forum}|non)picto-vide]"
+			aria-label="[(#GET{forum}|?{'fictions:voir_le_forum','fictions:acceder_au_forum'}|_T|attribut_html)]">
+			[(#CHEMIN{img/lecture/picto-forum.svg}|balise_svg)]
+		</a>
 	[(#CLASS|=={nodiv}|non)</div>]
 </BOUCLE_art>

@@ -346,7 +346,7 @@ function thematique_donner_role($id_auteur) {
 	// INTERVENANT : idem avec le mot "consignes" (un prof y est aussi lié, à son
 	// projet : d'où le test prof d'abord). Un enseignant sans classe dans l'ENT,
 	// hors du groupe des intervenants CCN (ent_statut 'enseignant', mémorisé à la
-	// connexion SSO, cf thematique_cioidc_profil_ent()), reste prof. Les comptes
+	// connexion SSO, cf ccn_cioidc_profil_ent()), reste prof. Les comptes
 	// hors ENT ou pas reconnectés depuis (ent_statut vide ou ancienne valeur)
 	// gardent la règle d'origine.
 	if (thematique_auteur_a_mot_dans_hierarchie($id_auteur, 'consignes', $id_secteur)) {
@@ -847,44 +847,6 @@ function thematique_type_objet_syndic_article($id_syndic_article) {
 }
 
 /**
- * Type de contenu (blogs, evenements, consignes, travail_en_cours,
- * ressources, agora) porté par l'une des rubriques auxquelles l'auteur est
- * rattaché (spip_auteurs_liens), au sens de thematique_type_objet_rubrique
- * (mot-clé le plus proche l'emporte).
- *
- * Remplace l'ancien squelettes/modeles/type_objet.html (branche id_auteur :
- * BOUCLE auteurs_liens + BOUCLE HIERARCHIE + BOUCLE MOTS imbriquées,
- * #CACHE{0} donc relancées à chaque #MODELE{type_objet}{id_auteur} —
- * un appel par réponse dans un fil de forum).
- *
- * @param int $id_auteur
- * @return string|null
- */
-function thematique_type_objet_auteur($id_auteur) {
-	static $cache = [];
-
-	$id_auteur = intval($id_auteur);
-	if (!$id_auteur) {
-		return null;
-	}
-	if (array_key_exists($id_auteur, $cache)) {
-		return $cache[$id_auteur];
-	}
-
-	include_spip('base/abstract_sql');
-
-	$rubriques = sql_allfetsel('id_objet', 'spip_auteurs_liens', 'id_auteur=' . $id_auteur . " AND objet='rubrique'");
-	foreach ($rubriques as $r) {
-		$type = thematique_type_objet_rubrique($r['id_objet']);
-		if ($type) {
-			return $cache[$id_auteur] = $type;
-		}
-	}
-
-	return $cache[$id_auteur] = null;
-}
-
-/**
  * Type d'"espace" d'un auteur (travail_en_cours, ressources ou consignes)
  * porté par l'une des rubriques auxquelles il est rattaché, au sens le plus
  * proche dans la hiérarchie (rubrique elle-même incluse, puis parent, ...).
@@ -1120,14 +1082,15 @@ function classe_numero($id_rubrique) {
 }
 
 /**
- * Icône (emoji) d'une classe, dérivée de son id_rubrique via classe_numero().
+ * Icône (emoji) d'une classe, dérivée de son id_rubrique via classe_numero()
+ * (liste commune aux CCN : ccn_animal()).
  *
  * @param int $id_rubrique
  * @return string
  */
 function classe_icone($id_rubrique) {
-	$icones = ['🐝', '🦩', '🦉', '🦔', '🐟', '🐙', '🐜', '🦁', '🦋', '🦊'];
-	return $icones[classe_numero($id_rubrique)] ?? '';
+	include_spip('inc/ccn_animaux');
+	return ccn_animal(classe_numero($id_rubrique));
 }
 
 /**
@@ -1550,7 +1513,7 @@ function thematique_assurer_structure_annee() {
  *
  * Les profs sont eux aussi liés à leur projet sous « Consignes » : un compte
  * que l'ENT a identifié comme enseignant (spip_auteurs.ent_statut, cf
- * thematique_cioidc_profil_ent()) est écarté, sinon il recevait les jalons et
+ * ccn_cioidc_profil_ent()) est écarté, sinon il recevait les jalons et
  * la fiche de l'intervenant.
  *
  * @param int $id_rubrique

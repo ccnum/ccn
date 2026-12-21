@@ -8,14 +8,16 @@ Paramètre attendu : id_article ou id_rubrique.
 <BOUCLE_article_sidebar(ARTICLES){id_article}{tout}>
 <div id="header-col-left">
 	<div class="photo">[(#ID_ARTICLE|thematique_logo_carre{article})]</div>
-	<div class="auteur">
-		<BOUCLE_auteur_consigne(AUTEURS){id_article}{tout}>
-			[(#ID_AUTEUR|thematique_nom_public_auteur)]
-		</BOUCLE_auteur_consigne>
-	</div>
-	<div class="#EDIT{date} date">
-		<span><:thematique:publie_le:></span>
-		<span>[(#DATE|affdate)]</span>
+	<div class="header-col-left-content">
+		<div class="auteur">
+			<BOUCLE_auteur_consigne(AUTEURS){id_article}{tout}>
+				[(#ID_AUTEUR|thematique_nom_public_auteur)]
+			</BOUCLE_auteur_consigne>
+		</div>
+		<div class="#EDIT{date} date">
+			<span><:thematique:publie_le:></span>
+			<span>[(#DATE|affdate)]</span>
+		</div>
 	</div>
 </div>
 </BOUCLE_article_sidebar>
@@ -29,10 +31,14 @@ Paramètre attendu : id_article ou id_rubrique.
 		<div class="photo">
 			<img src="#GET{image}" alt="[(#GET{nom_auteur}|attribut_html)]" />
 		</div>
-		<div class="auteur">#GET{nom_auteur}</div>
+		<div class="header-col-left-content">
+			<div class="auteur">#GET{nom_auteur}</div>
+		</div>
 	</BOUCLE_auteur_rubrique>
 		<div class="photo">[(#ID_RUBRIQUE|thematique_logo_carre{rubrique})]</div>
-		<div>#TITRE</div>
+		<div class="header-col-left-content">
+			<div>#TITRE</div>
+		</div>
 	<//B_auteur_rubrique>
 </div>
 </BOUCLE_rubrique_sidebar>

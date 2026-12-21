@@ -17,6 +17,11 @@ updates:
     groups:
       mineures:
         update-types: [minor, patch]
+    ignore:
+      # jscpd 5 détecte bien plus de clones avec les mêmes seuils : les lints
+      # .ci/check_*_duplication.js échoueraient (PR #666). À reprendre à la main.
+      - dependency-name: jscpd
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /

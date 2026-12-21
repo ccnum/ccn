@@ -210,8 +210,16 @@ function fictions_notifier_chapitre_a_ecrire(int $id_publie, int $id_suivant): v
 		return;
 	}
 	include_spip('inc/notifications');
+	include_spip('inc/ccn_deconnexion');
 	$texte = recuperer_fond('notifications/fictions_chapitre_a_ecrire', ['id_article' => $id_publie]);
-	notifications_envoyer_mails(array_column($destinataires, 'email'), $texte);
+	// Différé en période de repos (droit à la déconnexion, plugin ccn) : envoi
+	// borné comme un événement de notification.
+	ccn_deconnexion_notification_debut();
+	try {
+		notifications_envoyer_mails(array_column($destinataires, 'email'), $texte);
+	} finally {
+		ccn_deconnexion_notification_fin();
+	}
 	spip_log("fictions chapitre #$id_publie publié : chapitre suivant #$id_suivant notifié aux auteurs #" . implode(', #', array_column($destinataires, 'id_auteur')), 'fictions');
 }
 
@@ -255,6 +263,9 @@ function fictions_cioidc_userinfo($flux) {
 	ccn_cioidc_log_userinfo($flux, 'fictions');
 
 	$uid = (string) (reset($flux['args']) ?: '');
+	$avatar = trim((string) ($flux['data']['avatar'] ?? ''));
+	// Avant le tri enseignant/inscrit : l'écrivain n'est pas forcément inscrit au projet
+	fictions_cioidc_maj_avatar($uid, $avatar);
 	$profils = (string) ($flux['data']['ENTPersonProfils [ENS|TUT|ELV]'] ?? '');
 	$is_enseignant = strpos($profils, 'ENS') !== false;
 	spip_log("fictions userinfo uid=$uid ENTPersonProfils=$profils => enseignant:" . ($is_enseignant ? 'oui' : 'non'), 'cioidc');
@@ -264,10 +275,10 @@ function fictions_cioidc_userinfo($flux) {
 
 	$annee = intval(_ANNEE_ACTUELLE_CALCULEE);
 	$nom_site = $GLOBALS['meta']['nom_site'] ?? '';
-	$groupes_libres = fictions_cioidc_normaliser_liste($flux['data']['ENTGroupesLibres'] ?? []);
+	$groupes_libres = ccn_cioidc_normaliser_liste($flux['data']['ENTGroupesLibres'] ?? []);
 	spip_log(
 		"fictions userinfo uid=$uid groupes libres=" . json_encode(array_map(fn($g) => $g->name ?? '', $groupes_libres), JSON_UNESCAPED_UNICODE)
-			. " préfixe attendu=" . fictions_cioidc_normaliser_nom(explode('.', $nom_site)[0]) . $annee,
+			. " préfixe attendu=" . ccn_cioidc_normaliser_nom(explode('.', $nom_site)[0]) . $annee,
 		'cioidc'
 	);
 	if (!fictions_cioidc_est_inscrit($groupes_libres, $nom_site, $annee)) {
@@ -295,6 +306,7 @@ function fictions_cioidc_userinfo($flux) {
 			'source' => 'oidc',
 		]);
 		spip_log("fictions uid=$uid compte créé en rédacteur (#$id_auteur)", 'cioidc');
+		fictions_cioidc_maj_avatar($uid, $avatar);
 		$auteur = $id_auteur ? sql_fetsel('id_auteur, nom, statut, webmestre', 'spip_auteurs', 'id_auteur=' . $id_auteur) : null;
 	} elseif (in_array($auteur['statut'], ['6forum', '5poubelle'], true)) {
 		sql_updateq('spip_auteurs', ['statut' => '1comite'], 'id_auteur=' . intval($auteur['id_auteur']));
@@ -322,12 +334,52 @@ function fictions_cioidc_userinfo($flux) {
 		$auteur['nom'] = $nom;
 	}
 
+	// Profil ENT (enseignant ou intervenant, cf ccn_cioidc_profil_ent()) mémorisé dans
+	// ent_statut comme sur thematique : l'ENT envoie un intervenant avec le même profil
+	// ENS qu'un prof, seul le groupe des intervenants CCN, sans classe réelle, l'en
+	// distingue. Sans effet sur les droits ni sur les mails : un intervenant inscrit au
+	// projet est rédacteur et reçoit les mails de l'année comme un prof.
+	if ($auteur) {
+		$classes_reelles = ccn_cioidc_classes_reelles(ccn_cioidc_normaliser_liste($flux['data']['ENTClassesGroupes'] ?? []));
+		$is_webmestre = ($auteur['webmestre'] ?? '') === 'oui';
+		$is_intervenant = ccn_cioidc_est_intervenant(
+			$is_enseignant,
+			$is_webmestre,
+			ccn_cioidc_dans_groupe_intervenants($groupes_libres),
+			$classes_reelles
+		);
+		$profil_ent = ccn_cioidc_profil_ent($profils, $is_webmestre, $is_intervenant);
+		$profil_actuel = (string) sql_getfetsel('ent_statut', 'spip_auteurs', 'id_auteur=' . intval($auteur['id_auteur']));
+		if ($profil_actuel !== $profil_ent) {
+			sql_updateq('spip_auteurs', ['ent_statut' => $profil_ent], 'id_auteur=' . intval($auteur['id_auteur']));
+		}
+		spip_log(
+			"fictions uid=$uid auteur #{$auteur['id_auteur']} classes ENT=" . count($classes_reelles)
+				. " profil ENT=$profil_ent" . ($profil_actuel !== $profil_ent ? " (avant : « $profil_actuel »)" : ''),
+			'cioidc'
+		);
+	}
+
 	// Inscription notée dans la configuration de l'année : la page des associations
-	// propose ces comptes en premier pour créer les participants.
+	// propose ces comptes en premier pour créer les participants. Le collège du prof
+	// (celui de sa première classe ENT, sinon de son premier UAI) y est noté aussi : il
+	// suit le nom des classes qu'il gère sur le site (cf fictions_participant_libelle()).
+	// Établissement introuvable (UAI 00000CCN, API indisponible) : on garde le précédent.
 	if ($auteur) {
 		include_spip('inc/fictions_participants');
+		$id_auteur = intval($auteur['id_auteur']);
+		$etablissement = '';
+		foreach (ccn_cioidc_uai_du_nom($classes_reelles, array_map('strval', ccn_cioidc_normaliser_liste($flux['data']['ENTAllUai'] ?? []))) as $uai) {
+			if ($etablissement = ccn_cioidc_nom_etablissement($uai)) {
+				break;
+			}
+		}
+		spip_log("fictions uid=$uid auteur #$id_auteur établissement=" . ($etablissement ?: '(inconnu)'), 'cioidc');
 		$config = fictions_annee_config($annee);
-		$config['inscrits'][intval($auteur['id_auteur'])] = date('Y-m-d H:i:s');
+		$config['inscrits'][$id_auteur] = date('Y-m-d H:i:s');
+		if ($etablissement !== '') {
+			$config['etablissements'][$id_auteur] = $etablissement;
+		}
 		fictions_annee_config_ecrire($annee, $config);
 	}
 

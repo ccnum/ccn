@@ -301,8 +301,96 @@ function fictions_noms_classes_auteur($id_auteur, $annee): string {
 }
 
 /**
- * Nom du participant (classe ou écrivain) affecté à un chapitre, '' si aucun : c'est
- * lui, et non le compte SPIP, qui apparaît sur le site. Filtre :
+ * Animal (emoji, cf ccn_animal()) du participant affecté à un chapitre, pion de la
+ * grille des histoires. Tiré du numéro du participant dans la config de l'année,
+ * fixe pour toute l'année. '' pour l'écrivain (il garde sa photo, comme les
+ * intervenants de thematique) ou un chapitre sans participant. Filtre :
+ * #SET{animal, #ID_ARTICLE|fictions_animal_chapitre}
+ */
+function fictions_animal_chapitre($id_article): string {
+	include_spip('inc/fictions_plan');
+	include_spip('inc/ccn_animaux');
+	$id_participant = fictions_participant_chapitre(intval($id_article));
+	if (!$id_participant) {
+		return '';
+	}
+	$id_rubrique = (int) sql_getfetsel('id_rubrique', 'spip_articles', 'id_article=' . intval($id_article));
+	$participant = fictions_participants(fictions_annee_histoire($id_rubrique), false)[$id_participant] ?? null;
+	if (!$participant || $participant['type'] === 'ecrivain') {
+		return '';
+	}
+	return ccn_animal($id_participant);
+}
+
+/**
+ * Un compte est-il celui d'un écrivain (participant de l'année affichée) ou d'un
+ * intervenant (profil ENT) ? Les autres comptes représentent des classes.
+ */
+function fictions_est_ecrivain(int $id_auteur): bool {
+	static $cache = [];
+	if (!isset($cache[$id_auteur])) {
+		include_spip('inc/fictions_participants');
+		$types = array_column(fictions_participants_auteur(intval(_ANNEE_SCOLAIRE), $id_auteur), 'type');
+		$cache[$id_auteur] = in_array('ecrivain', $types, true)
+			|| sql_getfetsel('ent_statut', 'spip_auteurs', 'id_auteur=' . $id_auteur) === 'intervenant';
+	}
+	return $cache[$id_auteur];
+}
+
+/**
+ * Photo d'un compte : son logo SPIP, sinon, pour un écrivain ou un intervenant, sa photo
+ * ENT (spip_auteurs.avatar), comme dans thematique. La photo ENT d'un prof n'est pas
+ * utilisée : son compte représente une classe. Les pictogrammes par défaut de l'ENT
+ * (blancs sans fond) ne comptent pas comme une photo.
+ *
+ * @return array{type: string, valeur: string} type 'logo' (chemin local), 'ent' (URL) ou
+ *   '' (aucune), au format attendu par notifications/inc_avatar.html de ccn
+ */
+function fictions_avatar_auteur($id_auteur): array {
+	static $cache = [];
+	$id_auteur = intval($id_auteur);
+	if (isset($cache[$id_auteur])) {
+		return $cache[$id_auteur];
+	}
+	$avatar = ['type' => '', 'valeur' => ''];
+	if ($id_auteur) {
+		include_spip('public/quete');
+		$logo = quete_logo_objet($id_auteur, 'auteur', 'on');
+		if ($logo) {
+			$avatar = ['type' => 'logo', 'valeur' => $logo['chemin']];
+		} elseif (fictions_est_ecrivain($id_auteur)) {
+			$url = (string) sql_getfetsel('avatar', 'spip_auteurs', 'id_auteur=' . $id_auteur);
+			if (preg_match('#^https?://#i', $url) && !preg_match('#/avatar_(masculin|feminin|neutre)\.svg(?:\?|$)#', $url)) {
+				$avatar = ['type' => 'ent', 'valeur' => $url];
+			}
+		}
+	}
+	return $cache[$id_auteur] = $avatar;
+}
+
+/**
+ * Balise de la photo d'un compte (cf fictions_avatar_auteur()). Sans photo : un picto pour
+ * un écrivain ou un intervenant, rien pour les autres. Filtre :
+ * [(#ID_AUTEUR|fictions_photo_auteur{42,#NOM})]
+ */
+function fictions_photo_auteur($id_auteur, $taille = 42, $alt = ''): string {
+	$taille = intval($taille);
+	$avatar = fictions_avatar_auteur($id_auteur);
+	if ($avatar['type'] === 'logo') {
+		include_spip('inc/filtres_images_mini');
+		return inserer_attribut(image_reduire($avatar['valeur'], $taille, $taille), 'alt', (string) $alt);
+	}
+	if ($avatar['type'] === 'ent') {
+		return '<img class="photo-ent" src="' . attribut_url($avatar['valeur']) . '" width="' . $taille . '" height="' . $taille
+			. '" alt="' . attribut_html((string) $alt) . '">';
+	}
+	return $id_auteur && fictions_est_ecrivain(intval($id_auteur)) ? '<span class="photo-secours" aria-hidden="true">✍️</span>' : '';
+}
+
+/**
+ * Nom du participant (classe suivie de son collège, ou écrivain, cf
+ * fictions_participant_libelle()) affecté à un chapitre, '' si aucun : c'est lui, et
+ * non le compte SPIP, qui apparaît sur le site. Filtre :
  * [(#ID_ARTICLE|fictions_nom_participant_chapitre|sinon{#NOM})]
  */
 function fictions_nom_participant_chapitre($id_article): string {
@@ -313,7 +401,8 @@ function fictions_nom_participant_chapitre($id_article): string {
 	}
 	$id_rubrique = (int) sql_getfetsel('id_rubrique', 'spip_articles', 'id_article=' . intval($id_article));
 	$annee = fictions_annee_histoire($id_rubrique);
-	return (string) (fictions_participants($annee, false)[$id_participant]['nom'] ?? '');
+	$participant = fictions_participants($annee, false)[$id_participant] ?? null;
+	return $participant ? fictions_participant_libelle($annee, $participant) : '';
 }
 
 /**
@@ -422,8 +511,8 @@ function fictions_forum_reserve($id_article, $statut = '', $id_forum = 0): bool 
 }
 
 /**
- * Emails des profs d'une année : comptes des participants actifs (classes,
- * écrivain) et profs inscrits au projet (groupe ENT, cf fictions_cioidc_userinfo),
+ * Emails des profs d'une année : comptes des participants actifs (tous ceux de chaque
+ * classe, écrivain) et profs inscrits au projet (groupe ENT, cf fictions_cioidc_userinfo),
  * rédacteurs ou admins, hors poubelle.
  *
  * @return string[]
@@ -432,8 +521,8 @@ function fictions_emails_profs_annee(int $annee): array {
 	include_spip('inc/fictions_participants');
 	$config = fictions_annee_config($annee);
 	$ids = array_merge(
-		array_column(fictions_participants($annee), 'id_auteur'),
-		array_keys($config['inscrits'])
+		array_keys($config['inscrits']),
+		...array_map('fictions_participant_comptes', array_values(fictions_participants($annee)))
 	);
 	$ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
 	if (!$ids) {

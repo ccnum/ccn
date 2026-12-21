@@ -15,35 +15,35 @@ if (!defined('_ECRIRE_INC_VERSION')) {
  **/
 
 include_spip('fictions_fonctions');
-
-// Normalise un attribut multivalué : arrive en objet unique (pas en tableau) quand il
-// n'y a qu'une seule valeur.
-function fictions_cioidc_normaliser_liste($valeur) {
-	if (is_object($valeur)) {
-		return [$valeur];
-	}
-	return is_array($valeur) ? $valeur : [];
-}
-
-// Minuscules sans accents, espaces ni ponctuation : "Fictions 2026" => "fictions2026".
-function fictions_cioidc_normaliser_nom(string $nom) {
-	include_spip('inc/charsets');
-	return preg_replace('/[^a-z0-9]/', '', strtolower(translitteration($nom)));
-}
+include_spip('inc/ccn_cioidc');
 
 // Inscrit au projet de CE site pour l'année : un groupe libre dont le nom COMMENCE par
 // "<site> <année>" (ex: "Fictions 2026" pour nom_site "fictions.laclasse.com"), même
 // règle que thematique_cioidc_groupes_libres_pertinents().
 function fictions_cioidc_est_inscrit(array $groupes_libres, string $nom_site, int $annee) {
-	$site = fictions_cioidc_normaliser_nom(explode('.', $nom_site)[0]);
+	$site = ccn_cioidc_normaliser_nom(explode('.', $nom_site)[0]);
 	if (!$site) {
 		return false;
 	}
 	$prefixe = $site . $annee;
 	foreach ($groupes_libres as $groupe) {
-		if (str_starts_with(fictions_cioidc_normaliser_nom($groupe->name ?? ''), $prefixe)) {
+		if (str_starts_with(ccn_cioidc_normaliser_nom($groupe->name ?? ''), $prefixe)) {
 			return true;
 		}
 	}
 	return false;
+}
+
+// Photo de profil ENT recopiée dans spip_auteurs.avatar (champ extra de ccn) à chaque
+// connexion, comme thematique : repli du logo SPIP pour l'écrivain et les intervenants
+// (cf fictions_avatar_auteur()). Sans effet si le compte n'existe pas encore.
+function fictions_cioidc_maj_avatar(string $uid, string $avatar): void {
+	if ($uid === '' || $avatar === '') {
+		return;
+	}
+	$auteur = sql_fetsel('id_auteur, avatar', 'spip_auteurs', 'login=' . sql_quote($uid));
+	if ($auteur && $auteur['avatar'] !== $avatar) {
+		sql_updateq('spip_auteurs', ['avatar' => $avatar], 'id_auteur=' . intval($auteur['id_auteur']));
+		spip_log("fictions uid=$uid auteur #{$auteur['id_auteur']} avatar => $avatar", 'cioidc');
+	}
 }

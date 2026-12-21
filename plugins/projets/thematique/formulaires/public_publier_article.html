@@ -25,7 +25,7 @@ renvoi suivant partait hors ajax et affichait la page brute.
 					#FORMULAIRE_CCN_JOINDRE_DOCUMENT{#GET{id_objet_document},article,#CONST{_THEMATIQUE_EXTENSIONS_DOCUMENT_MISSION},#GET{label_document_mission}}
 					<div class="publier-article-formats-autorises">
 						#SET{extensions_document_mission, #VAL{1}|thematique_extensions_document_mission_liste}
-						<div style="font-weight: 800;">
+						<div class="formats-autorises">
 							<:thematique:formats_autorises_document{extensions=#GET{extensions_document_mission}}:>
 						</div>
 						<div><:thematique:formats_autorises_document_texte_apres:></div>

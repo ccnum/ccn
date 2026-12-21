@@ -7,7 +7,6 @@ return [
 
 	// C
 	'confirmation_suppression_document' => 'Etes vous sûr de vouloir supprimer ce document ?',
-	'creer_histoire_nbr'                => 'Combien d’histoire souhaitez vous créer ?',
 	'creer_histoire_prologue'           => '<b>Créer une nouvelle histoire :</b> à partir de quel prologue souhaitez-vous commencer cette nouvelle histoire ?',
 
 	// D
@@ -16,6 +15,9 @@ return [
 	// E
 	'ecrire'                            => 'écrire',
 	'et_les_histoires_terminees'        => 'Et les histoires terminées :',
+
+	// F
+	'fiche_script_vide'                 => 'fiche script vide',
 
 	// G
 	'grille_histoires_en_cours'         => 'Voici la grille des histoires en cours d’écriture :',

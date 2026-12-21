@@ -26,11 +26,6 @@
 		width: 91px;
 	}
 
-	.zone-menu .titre3, .zone-menu .titre3 a {
-		font-size: var(--font-size2);
-		line-height: var(--font-size2);
-	}
-
 	#SET{lar_col,30}	/* 30*n - 3 */
 	#menu-vues {width: [(#GET{lar_col}|mult{2}|moins{3})]px;}
 	#menu-ressources {width: [(#GET{lar_col}|mult{6}|moins{3})]px;}
@@ -202,15 +197,6 @@ libellés (.menu_haut_libelle) restent dans le DOM pour les lecteurs d'écran. *
 	}
 }
 
-#header-col_left {
-	flex: 1;
-}
-#header-reactions {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	white-space: nowrap;
-}
 #header-sidebarexpand-container {
 	display: flex;
     align-items: center;

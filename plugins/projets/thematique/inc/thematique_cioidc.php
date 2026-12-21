@@ -7,8 +7,11 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 /**
  * Fonctions de résolution de compte et de droits pour le pipeline
  * cioidc_userinfo (SSO ENT), appelées depuis thematique_cioidc_userinfo()
- * dans thematique_pipelines.php.
+ * dans thematique_pipelines.php. Lecture des attributs ENT et profil
+ * enseignant/intervenant : socle commun dans ccn (inc/ccn_cioidc.php).
  **/
+
+include_spip('inc/ccn_cioidc');
 
 /**
  * cioidc_session() résout le compte qui recevra réellement la session par login=uid
@@ -66,37 +69,12 @@ function thematique_cioidc_maj_champ(array $auteur, string $champ, $valeur, stri
 }
 
 /**
- * Normalise un attribut CAS multivalué : arrive en objet unique (pas en tableau)
- * quand il n'y a qu'une seule valeur.
- *
- * @param mixed $valeur Attribut ENT (tableau, objet unique ou vide)
- * @return array
- */
-function thematique_cioidc_normaliser_liste($valeur) {
-	if (is_object($valeur)) {
-		return [$valeur];
-	}
-	return $valeur ?: [];
-}
-
-// ENTClassesGroupes (member_type=ENS, group_type=CLS) : la/les classe(s) réellement
-// enseignée(s) par ce prof, utilisée pour affiner son nom affiché et pour le lien
-// "Travail des classes". Absent chez un intervenant qui n'a pas de classe en charge,
-// seulement un groupe projet (ENTGroupesLibres).
-function thematique_cioidc_classes_reelles(array $classes_groupes) {
-	return array_values(array_filter(
-		$classes_groupes,
-		fn ($groupe) => ($groupe->group_type ?? '') === 'CLS' && !empty($groupe->group_name)
-	));
-}
-
-/**
  * Les comptes ENS rattachés à un établissement listé dans _THEMATIQUE_RNE_WEBMESTRES
  * (ex: établissement pilote de l'équipe projet) restent administrateurs complets
  * plutôt que rédacteurs, sans restriction de rubrique. ENTAllUai liste tous les UAI
  * de rattachement (pas seulement le principal).
  * Les intervenants sont rattachés à cette même structure avec le même profil ENS :
- * un membre du groupe libre _THEMATIQUE_GROUPE_INTERVENANTS n'est jamais webmestre
+ * un membre du groupe libre _CCN_GROUPE_INTERVENANTS n'est jamais webmestre
  * (sinon "Admin", sans lien vers son projet sous "Consignes").
  * Des classes réelles sont aussi créées dans cette structure : un enseignant qui y
  * a une classe (CLS) est un prof, pas un membre de l'équipe projet, sauf uid listé
@@ -116,7 +94,7 @@ function thematique_cioidc_est_webmestre(
 	bool $a_une_classe = false,
 	string $uid = ''
 ) {
-	$uai_liste = array_map('strval', (array) thematique_cioidc_normaliser_liste($uai_liste));
+	$uai_liste = array_map('strval', (array) ccn_cioidc_normaliser_liste($uai_liste));
 	$prof_avec_classe = $a_une_classe && !thematique_cioidc_uid_webmestre($uid);
 	$is_webmestre = thematique_cioidc_dans_rne_webmestres($uai_liste, $is_enseignant)
 		&& !$is_intervenant_ccn
@@ -146,69 +124,18 @@ function thematique_cioidc_uid_webmestre(string $uid) {
 	return $uid !== '' && in_array($uid, $uid_webmestres, true);
 }
 
-// Membre du groupe libre ENT des intervenants CCN (cf _THEMATIQUE_GROUPE_INTERVENANTS),
+// Membre du groupe libre ENT des intervenants CCN (cf ccn_cioidc_dans_groupe_intervenants()),
 // sauf uid listé dans _THEMATIQUE_UID_WEBMESTRES (admin aussi inscrit dans ce groupe).
 function thematique_cioidc_est_intervenant_ccn(array $groupes_libres, string $uid = '') {
-	if (thematique_cioidc_uid_webmestre($uid)) {
-		return false;
-	}
-	$noms_groupe = array_filter(array_map(
-		'thematique_cioidc_normaliser_nom',
-		explode('|', _THEMATIQUE_GROUPE_INTERVENANTS)
-	));
-	foreach ($groupes_libres as $groupe) {
-		if (in_array(thematique_cioidc_normaliser_nom($groupe->name ?? ''), $noms_groupe, true)) {
-			return true;
-		}
-	}
-	return false;
-}
-
-/**
- * Nom d'un établissement depuis son UAI (ex: "0440001A", cf ENTAllUai/
- * _THEMATIQUE_RNE_WEBMESTRES), via l'API publique "Annuaire de l'éducation"
- * (data.education.gouv.fr, sans clé). Passe par
- * recuperer_url_cache() (cache fichier SPIP, cf ecrire/inc/distant.php)
- * plutôt qu'un appel direct à chaque connexion SSO : un nom d'établissement
- * change quasiment jamais, un aller-retour réseau au login serait une
- * dépendance externe synchrone inutile — et recuperer_url_cache() réutilise
- * le dernier résultat en cache si l'API est temporairement indisponible,
- * plutôt que de faire échouer la résolution (et donc perdre l'info) le temps
- * d'un incident réseau.
- *
- * @param string $uai UAI de l'établissement
- * @return string Nom de l'établissement, '' si inconnu
- */
-function thematique_cioidc_nom_etablissement($uai) {
-	$uai = trim((string) $uai);
-	if (!preg_match('/^[0-9]{7}[A-Za-z]$/', $uai)) {
-		return '';
-	}
-
-	include_spip('inc/distant');
-	$url = 'https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-annuaire-education/records'
-		. '?where=' . urlencode('identifiant_de_l_etablissement="' . $uai . '"')
-		. '&select=nom_etablissement&limit=1';
-
-	// 30 jours : cf commentaire ci-dessus, inutile de retaper l'API plus souvent.
-	$reponse = recuperer_url_cache($url, ['delai_cache' => 30 * 86400]);
-	if (!$reponse || empty($reponse['page'])) {
-		spip_log("userinfo échec résolution établissement uai=$uai", 'cioidc' . _LOG_ERREUR);
-		return '';
-	}
-
-	$donnees = json_decode($reponse['page'], true);
-	$nom_etablissement = $donnees['results'][0]['nom_etablissement'] ?? '';
-	spip_log("userinfo résolution établissement uai=$uai => " . ($nom_etablissement ?: '(introuvable)'), 'cioidc');
-	return $nom_etablissement;
+	return !thematique_cioidc_uid_webmestre($uid) && ccn_cioidc_dans_groupe_intervenants($groupes_libres);
 }
 
 // Rôle ENT affiché (Enseignant/Intervenant/Tuteur/Élève), remplacé par "Admin" pour un
 // webmestre : affiché ci-dessous à la suite du nom plutôt que le rôle ENT d'origine.
 // L'ENT laclasse.com n'a pas de profil dédié "intervenant" : un intervenant est envoyé
 // avec le même profil ENS qu'un vrai prof. Il se distingue par son appartenance au
-// groupe libre _THEMATIQUE_GROUPE_INTERVENANTS, sans classe réelle (cf
-// thematique_cioidc_est_intervenant()) : un enseignant sans classe dans l'ENT mais
+// groupe libre _CCN_GROUPE_INTERVENANTS, sans classe réelle (cf
+// ccn_cioidc_est_intervenant()) : un enseignant sans classe dans l'ENT mais
 // hors de ce groupe (ex: classe absente de l'ENT) reste "Enseignant".
 function thematique_cioidc_role_affiche(string $profils, bool $is_webmestre, bool $is_intervenant) {
 	if ($is_webmestre) {
@@ -224,35 +151,6 @@ function thematique_cioidc_role_affiche(string $profils, bool $is_webmestre, boo
 		return _T('thematique:cioidc_role_eleve');
 	}
 	return null;
-}
-
-// Intervenant : profil ENS, membre du groupe des intervenants CCN (cf
-// thematique_cioidc_est_intervenant_ccn()), sans classe réelle ; un membre du groupe
-// qui a une classe CLS dans l'ENT reste enseignant.
-function thematique_cioidc_est_intervenant(
-	bool $is_enseignant,
-	bool $is_webmestre,
-	bool $is_intervenant_ccn,
-	array $classes_reelles
-) {
-	return $is_enseignant && !$is_webmestre && $is_intervenant_ccn && !$classes_reelles;
-}
-
-// Profil ENT résolu à la connexion, mémorisé dans spip_auteurs.ent_statut : seul
-// moyen pour thematique_donner_role() de distinguer, hors connexion, un enseignant
-// d'un intervenant tous deux liés à un projet sous "Consignes" (cf
-// thematique_donner_role()). Vide pour un tuteur ou un profil inconnu.
-function thematique_cioidc_profil_ent(string $profils, bool $is_webmestre, bool $is_intervenant) {
-	if ($is_webmestre) {
-		return 'admin';
-	}
-	if (strpos($profils, 'ENS') !== false) {
-		return $is_intervenant ? 'intervenant' : 'enseignant';
-	}
-	if (strpos($profils, 'ELV') !== false) {
-		return 'eleve';
-	}
-	return '';
 }
 
 // Prénom + nom réels de la personne (ex: "Intervenant CCN"), tels que fournis par
@@ -271,7 +169,7 @@ function thematique_cioidc_nom_complet(array $data) {
 // retenues, cf thematique_cioidc_classes_du_nom()) pour
 // distinguer dans la liste des auteurs un même prof intervenant sur plusieurs CCN,
 // et enfin du nom de son établissement (résolu depuis le premier
-// UAI de $uai_liste — cf thematique_cioidc_nom_etablissement()). Plus de
+// UAI de $uai_liste — cf ccn_cioidc_nom_etablissement()). Plus de
 // prénom/nom de la personne : seuls le rôle, la
 // classe et le collège identifient l'auteur. Le group_name reçu de l'ENT est
 // préfixé par "CCN - " : préfixe redondant qu'on retire.
@@ -305,7 +203,7 @@ function thematique_cioidc_nom_affiche(
 		$parties[] = implode(', ', array_unique($noms_classes));
 	}
 	if (($uai = (string) ($uai_liste[0] ?? ''))
-		&& ($nom_etablissement = thematique_cioidc_nom_etablissement($uai))) {
+		&& ($nom_etablissement = ccn_cioidc_nom_etablissement($uai))) {
 		$parties[] = $nom_etablissement;
 	}
 	return implode(' - ', $parties);
@@ -342,12 +240,6 @@ function thematique_cioidc_classes_du_nom(int $id_auteur, array $classes_reelles
 		}
 	}
 	return array_slice($classes_reelles, 0, 1);
-}
-
-// Établissements à citer dans le nom : celui de la première classe citée d'abord (un
-// prof peut enseigner dans plusieurs), ceux du compte à défaut.
-function thematique_cioidc_uai_du_nom(array $classes, array $uai_liste = []): array {
-	return array_values(array_filter(array_merge([(string) ($classes[0]->group_structure_id ?? '')], $uai_liste)));
 }
 
 // Résout le secteur de l'année scolaire en cours (ex: "2025"), et sous ce secteur les
@@ -387,7 +279,7 @@ function thematique_cioidc_rubriques_annee(string $annee_scolaire) {
 function thematique_cioidc_groupes_libres_pertinents(array $groupes_libres, string $nom_site, string $annee_scolaire) {
 	// nom_site peut être un nom de domaine (ex: "petitfablab.laclasse.com") : seul le
 	// premier segment identifie la thématique.
-	$site = thematique_cioidc_normaliser_nom(explode('.', $nom_site)[0]);
+	$site = ccn_cioidc_normaliser_nom(explode('.', $nom_site)[0]);
 	if (!$site) {
 		return [];
 	}
@@ -402,21 +294,15 @@ function thematique_cioidc_groupes_libres_pertinents(array $groupes_libres, stri
 	// "CCN - Test 2026" ne comptent pas sur ontourne). Comparaison sur les noms
 	// normalisés : nom_site vaut "ontourne" en prod quand le groupe ENT s'appelle
 	// "On tourne 2026", un motif \bontourne\b ne reconnaissait aucun groupe.
-	$prefixe = $site . thematique_cioidc_normaliser_nom($annee_scolaire);
+	$prefixe = $site . ccn_cioidc_normaliser_nom($annee_scolaire);
 
 	$pertinents = [];
 	foreach ($groupes_libres as $groupe) {
-		if (str_starts_with(thematique_cioidc_normaliser_nom($groupe->name ?? ''), $prefixe)) {
+		if (str_starts_with(ccn_cioidc_normaliser_nom($groupe->name ?? ''), $prefixe)) {
 			$pertinents[] = $groupe;
 		}
 	}
 	return $pertinents;
-}
-
-// Minuscules sans accents, espaces ni ponctuation : "On tourne 2026" => "ontourne2026".
-function thematique_cioidc_normaliser_nom(string $nom) {
-	include_spip('inc/charsets');
-	return preg_replace('/[^a-z0-9]/', '', strtolower(translitteration($nom)));
 }
 
 // Statut SPIP selon le rôle ENT. Un enseignant sans classe réelle ni groupe projet
@@ -487,7 +373,7 @@ function thematique_cioidc_nom_classe($group_name) {
  */
 function thematique_cioidc_titre_rubrique_classe($groupe, $nom_brut = false) {
 	$titre = $nom_brut ? (string) $groupe->group_name : thematique_cioidc_nom_classe($groupe->group_name);
-	if ($nom_etablissement = thematique_cioidc_nom_etablissement($groupe->group_structure_id ?? '')) {
+	if ($nom_etablissement = ccn_cioidc_nom_etablissement($groupe->group_structure_id ?? '')) {
 		$titre .= ' - ' . $nom_etablissement;
 	}
 	return str_replace('/', '-', $titre);
@@ -521,7 +407,7 @@ function thematique_cioidc_anciens_titres_classe($groupe) {
  * @return string '' si l'établissement est inconnu
  */
 function thematique_cioidc_titre_rubrique_ecole($uai) {
-	return str_replace('/', '-', thematique_cioidc_nom_etablissement($uai));
+	return str_replace('/', '-', ccn_cioidc_nom_etablissement($uai));
 }
 
 /**
@@ -676,7 +562,7 @@ function thematique_cioidc_valider_classes_ent(int $id_auteur, array $classes, s
 	// Nom du compte : classes retenues, sans attendre la prochaine connexion. La pop-up
 	// n'est proposée qu'à un enseignant non webmestre, d'où le rôle.
 	$groupes = array_map(fn ($classe) => (object) $classe, array_values($classes));
-	$nom = thematique_cioidc_nom_affiche($groupes, 'Enseignant', thematique_cioidc_uai_du_nom($groupes));
+	$nom = thematique_cioidc_nom_affiche($groupes, 'Enseignant', ccn_cioidc_uai_du_nom($groupes));
 	sql_updateq('spip_auteurs', ['classes_ent_choisies' => $annee, 'nom' => $nom], 'id_auteur=' . $id_auteur);
 	include_spip('inc/invalideur');
 	suivre_invalideur("id='auteur/$id_auteur'");

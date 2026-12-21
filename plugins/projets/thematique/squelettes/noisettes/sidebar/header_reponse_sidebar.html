@@ -15,14 +15,16 @@ Arguments :
 			<div class="image-classe-dans-reponse">
 				<INCLURE{fond=modeles/classe_icone, id_rubrique=#ID_RUBRIQUE, titre=#ENV{titre_parent}} />
 			</div>
-			<div class="#EDIT{titre} titre">
-				<BOUCLE_nom_ecole(RUBRIQUES){id_rubrique}{tout}>
-					#TITRE
-				</BOUCLE_nom_ecole>
-			</div>
-			<div class="#EDIT{date} date">
-				<span><:thematique:publie_le:></span>
-				<span>[(#DATE|affdate)]</span>
+			<div class="header-col-left-content">
+				<div class="#EDIT{titre} titre">
+					<BOUCLE_nom_ecole(RUBRIQUES){id_rubrique}{tout}>
+						#TITRE
+					</BOUCLE_nom_ecole>
+				</div>
+				<div class="#EDIT{date} date">
+					<span><:thematique:publie_le:></span>
+					<span>[(#DATE|affdate)]</span>
+				</div>
 			</div>
 		</div>
 		<div id="header-col-right">

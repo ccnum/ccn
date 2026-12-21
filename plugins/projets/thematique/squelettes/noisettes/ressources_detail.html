@@ -54,7 +54,7 @@
 					<:thematique:agora:>
 				</a>
 				]
-				<div style="clear:both" class='bloc_option_reponses_consignes_classe'>
+				<div class='bloc_option_reponses_consignes_classe nettoyeur'>
 					<div class="nettoyeur"></div>
 
 					<BOUCLE_rubrique(RUBRIQUES){id_parent=#ID_RUBRIQUE}{par num titre, titre}{tout}{0,50}>
@@ -98,7 +98,7 @@
 		<div id="bloc_article" class="edit_groupe_travail [(#GET{police})]">
 			[(#AUTORISER{modifier,rubrique,#ID_RUBRIQUE}|oui)
 				<div class="sidebar_bubble">
-					<div style="clear: both;display:none;" class="introduction"></div>
+					<div class="introduction nettoyeur" style="display:none;"></div>
 					<div class="bloc_option_doc nettoyeur #EDIT{logo}">
 						<a id="bloc_option_doc-160" class="hac lien_ajouter bloc_option_doc_edit" title="<:thematique:ajouter_document:>">
 							<:thematique:modifier_le_logo:>
@@ -107,7 +107,7 @@
 					</div>
 				</div>
 				<div class="sidebar_bubble">
-					<div style="clear: both;display:none;" class="introduction"></div>
+					<div class="introduction nettoyeur" style="display:none;"></div>
 					<div class="bloc_option_doc nettoyeur #EDIT{titre}">
 						<a id="bloc_option_doc-160" class="hac lien_ajouter bloc_option_doc_edit" title="<:thematique:ajouter_document:>">
 							<:thematique:modifier_nom_groupe_travail:></span>
@@ -115,7 +115,7 @@
 					</div>
 				</div>
 				<div class="sidebar_bubble">
-					<div style="clear: both;display:none;" class="introduction"></div>
+					<div class="introduction nettoyeur" style="display:none;"></div>
 
 					<div class="bloc_option_doc nettoyeur #EDIT{texte}">
 						<a id="bloc_option_doc-160" class="hac lien_ajouter bloc_option_doc_edit" title="<:thematique:ajouter_document:>">

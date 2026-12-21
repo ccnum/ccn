@@ -9,8 +9,8 @@
 
   La carte reprend les dernières lignes du chapitre, celles qui restent visibles
   pour le participant suivant une fois son propre chapitre publié
-  (masquage à l'affichage, cf masquerTexteChapitre()). Avatar : logo du compte qui a écrit le chapitre,
-  sinon un picto (les participants n'ont pas d'icône propre comme dans thematique).
+  (masquage à l'affichage, cf masquerTexteChapitre()). Avatar : logo du compte qui a écrit le chapitre
+  ou photo ENT de l'écrivain (cf fictions_avatar_auteur()), sinon un picto (les participants n'ont pas d'icône propre comme dans thematique).
 
 ]
 <BOUCLE_chapitre(ARTICLES){id_article}{tout}>
@@ -19,10 +19,9 @@
 #SET{avatar_valeur,#VAL{''}}
 <BOUCLE_auteur(AUTEURS){id_article}{tout}{0,1}>
 	#SET{nom_auteur,#NOM}
-	[(#LOGO_AUTEUR|oui)
-		#SET{avatar_type,logo}
-		#SET{avatar_valeur,#LOGO_AUTEUR|extraire_attribut{src}}
-	]
+	#SET{avatar,#ID_AUTEUR|fictions_avatar_auteur}
+	#SET{avatar_type,#GET{avatar}|table_valeur{type}}
+	#SET{avatar_valeur,#GET{avatar}|table_valeur{valeur}}
 </BOUCLE_auteur>
 #SET{auteur_affiche,#ID_ARTICLE|fictions_nom_participant_chapitre|sinon{#GET{nom_auteur}}|sinon{#NOM_SITE_SPIP}}
 #SET{histoire,#INFO_TITRE{rubrique,#ID_RUBRIQUE}|supprimer_numero}

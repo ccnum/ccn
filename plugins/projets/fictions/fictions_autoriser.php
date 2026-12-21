@@ -30,8 +30,10 @@ function autoriser_associermots($faire, $type, $id, $qui, $opt) {
 }
 
 /**
- * #AUTORISER{lirechapitre,article,#ID_ARTICLE} : le chapitre est-il affiché à
- * l'auteur connecté (cf fictions_lecture_droits()).
+ * #AUTORISER{lirechapitre,article,#ID_ARTICLE} : l'auteur connecté peut-il lire
+ * le chapitre (cf fictions_lecture_droits()) : affiché en clair ou en écriture.
+ * Un chapitre verrouillé (en cours d'écriture par un autre, ou plus ancien que
+ * le précédent) est affiché grisé, sans son texte.
  *
  * Auparavant dans autoriser.php, que rien ne chargeait (seul ce fichier est
  * déclaré au pipeline autoriser), et nommées autoriser_<faire>_<type> alors que
@@ -39,7 +41,8 @@ function autoriser_associermots($faire, $type, $id, $qui, $opt) {
  */
 function autoriser_article_lirechapitre_dist($faire, $type, $id, $qui, $opt) {
 	include_spip('inc/fictions_autorisation');
-	return fictions_lecture_droits(intval($id), $qui)['montre'];
+	$droits = fictions_lecture_droits(intval($id), $qui);
+	return $droits['montre'] && in_array($droits['mode'], ['visible', 'ecriture'], true);
 }
 
 /**
@@ -70,11 +73,15 @@ if (!function_exists('autoriser_article_modifier')) {
 			|| (($qui['statut'] ?? '') === '0minirezo' && empty($qui['restreint']));
 		if (!$admin_complet) {
 			include_spip('inc/fictions_autorisation');
-			// Script d'un chapitre publié : champ texte seul (crayon), cf
-			// fictions_script_droits(). Crayons passe le champ en chaîne
-			// (affichage) ou en tableau (enregistrement).
+			// Chapitre publié : son titre et son script (champ texte) restent
+			// modifiables par crayon, cf fictions_script_droits(). Crayons passe
+			// le champ en chaîne (affichage) ou en tableau (enregistrement).
 			$champs = (array) ($opt['champ'] ?? []);
-			if ($champs === ['texte'] && fictions_script_droits(intval($id), $qui)) {
+			if (
+				$champs
+				&& !array_diff($champs, ['texte', 'titre'])
+				&& fictions_script_droits(intval($id), $qui)
+			) {
 				return true;
 			}
 			if (fictions_article_est_chapitre(intval($id))) {

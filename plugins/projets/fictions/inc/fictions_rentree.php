@@ -18,7 +18,7 @@ if (!defined('_ECRIRE_INC_VERSION')) {
  * Appelée aussi dès qu'une rubrique d'année est titrée à la main (cf
  * fictions_post_edition_rubrique_annee()).
  *
- * Les histoires ("01. Histoire 01"...) ne sont pas créées ici mais depuis la liste
+ * Les histoires ("01. Nouvelle 01"...) ne sont pas créées ici mais depuis la liste
  * des participants de l'année (cf inc/fictions_histoires.php).
  **/
 
