@@ -180,9 +180,18 @@ RUN set -eux; \
 	cd /opt/spip-cli && /opt/composer.phar install --no-interaction --no-progress; \
 	rm /opt/composer.phar; \
 	\
-	# Archive SPIP (URL en https + retry, vérifiée par sha256, téléchargée dans un fichier dédié)
-	curl -fSL --retry 3 -o /tmp/spip.zip "https://files.spip.net/spip/archives/spip-v${SPIP_PACKAGE}.zip"; \
-	echo "${SPIP_PACKAGE_SHA256} */tmp/spip.zip" | sha256sum -c -; \
+	# Archive SPIP, vérifiée par sha256. files.spip.net a déjà répondu aux serveurs de
+	# GitHub par un autre fichier en 200 (que --retry ne rattrape pas) : si l'empreinte
+	# ne correspond pas, on prend la copie jointe à la release spip-<version> du dépôt.
+	for url in \
+		"https://files.spip.net/spip/archives/spip-v${SPIP_PACKAGE}.zip" \
+		"https://github.com/ccnum/ccn/releases/download/spip-${SPIP_PACKAGE}/spip-v${SPIP_PACKAGE}.zip" \
+	; do \
+		if curl -fSL --retry 3 -o /tmp/spip.zip "$url" \
+			&& echo "${SPIP_PACKAGE_SHA256} */tmp/spip.zip" | sha256sum -c -; then break; fi; \
+		rm -f /tmp/spip.zip; \
+	done; \
+	test -f /tmp/spip.zip; \
 	# Le code est installé directement dans /var/www/html, dans une couche de
 	# l'image partagée par tous les conteneurs (pas de VOLUME : chaque conteneur
 	# en recevait sinon une copie complète dans un volume anonyme, ~20 000
