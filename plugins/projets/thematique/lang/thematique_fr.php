@@ -36,7 +36,6 @@ return [
 	'ca_vous_inspire'                            => 'Ça vous inspire ? C’est maintenant à vous de remplir la mission ! Rédigez votre réponse.',
 	'cap_sur_annee'                              => 'Cap sur l’année',
 	'cartable_ligne'                             => 'Mon cartable en ligne',
-	'champ_extra_avatar'                         => 'Avatar',
 	'champ_extra_classes_ent'                    => 'Classes ENT proposées',
 	'champ_extra_classes_ent_choisies'           => 'Classes choisies pour l’année',
 	'champ_extra_ent'                            => 'Identifiant ENT',

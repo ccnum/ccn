@@ -263,6 +263,9 @@ function fictions_cioidc_userinfo($flux) {
 	ccn_cioidc_log_userinfo($flux, 'fictions');
 
 	$uid = (string) (reset($flux['args']) ?: '');
+	$avatar = trim((string) ($flux['data']['avatar'] ?? ''));
+	// Avant le tri enseignant/inscrit : l'écrivain n'est pas forcément inscrit au projet
+	fictions_cioidc_maj_avatar($uid, $avatar);
 	$profils = (string) ($flux['data']['ENTPersonProfils [ENS|TUT|ELV]'] ?? '');
 	$is_enseignant = strpos($profils, 'ENS') !== false;
 	spip_log("fictions userinfo uid=$uid ENTPersonProfils=$profils => enseignant:" . ($is_enseignant ? 'oui' : 'non'), 'cioidc');
@@ -303,6 +306,7 @@ function fictions_cioidc_userinfo($flux) {
 			'source' => 'oidc',
 		]);
 		spip_log("fictions uid=$uid compte créé en rédacteur (#$id_auteur)", 'cioidc');
+		fictions_cioidc_maj_avatar($uid, $avatar);
 		$auteur = $id_auteur ? sql_fetsel('id_auteur, nom, statut, webmestre', 'spip_auteurs', 'id_auteur=' . $id_auteur) : null;
 	} elseif (in_array($auteur['statut'], ['6forum', '5poubelle'], true)) {
 		sql_updateq('spip_auteurs', ['statut' => '1comite'], 'id_auteur=' . intval($auteur['id_auteur']));

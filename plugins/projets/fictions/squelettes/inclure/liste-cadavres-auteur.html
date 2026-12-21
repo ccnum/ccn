@@ -64,7 +64,7 @@ session) — sans ça, la grille calculée pour le premier visiteur était servi
 				[(#GET{etat}|=={en-cours}|oui)#SET{animal, #ID_ARTICLE|fictions_animal_chapitre}]
 				[(#GET{animal}|oui)<span class="liste-pion" aria-hidden="true">#GET{animal}</span>]
 				<BOUCLE_pion(AUTEURS){id_article}{tout}{0,1}{si #GET{etat}|=={en-cours}}{si #GET{animal}|non}>
-				<span class="liste-pion" aria-hidden="true">[(#LOGO_AUTEUR|image_reduire{62,62}|inserer_attribut{alt,''}|sinon{✍️})]</span>
+				<span class="liste-pion" aria-hidden="true">[(#ID_AUTEUR|fictions_photo_auteur{62}|sinon{✍️})]</span>
 				</BOUCLE_pion>
 			</div>
 			<div class="#GET{spacer}"></div>

@@ -4,7 +4,7 @@ forum_reponse.html). Commun à forum.html et forum_reponse.html.
 Paramètre : id_forum. Les réponses sont dans l'ordre chronologique. ]
 <BOUCLE_message(FORUMS){id_forum}>
 	<div class="forum-img-profil">
-		[(#LOGO_AUTEUR|image_reduire{42,42}|inserer_attribut{alt,#NOM})]
+		[(#ID_AUTEUR|fictions_photo_auteur{42,#NOM})]
 	</div>
 	<div class="forum-texte">
 		<strong>#NOM - [(#DATE|affdate)]</strong>
@@ -15,7 +15,7 @@ Paramètre : id_forum. Les réponses sont dans l'ordre chronologique. ]
 	<BOUCLE_reponse(FORUMS){id_parent}{par date}>
 	<div class="forum-reponse">
 		<div class="forum-reponse-img">
-			[(#LOGO_AUTEUR|image_reduire{42,42}|inserer_attribut{alt,#NOM})]
+			[(#ID_AUTEUR|fictions_photo_auteur{42,#NOM})]
 		</div>
 		<div class="forum-reponse-texte">
 			<strong>#NOM - [(#DATE|affdate)]</strong>

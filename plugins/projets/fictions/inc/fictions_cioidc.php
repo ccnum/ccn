@@ -33,3 +33,17 @@ function fictions_cioidc_est_inscrit(array $groupes_libres, string $nom_site, in
 	}
 	return false;
 }
+
+// Photo de profil ENT recopiée dans spip_auteurs.avatar (champ extra de ccn) à chaque
+// connexion, comme thematique : repli du logo SPIP pour l'écrivain et les intervenants
+// (cf fictions_avatar_auteur()). Sans effet si le compte n'existe pas encore.
+function fictions_cioidc_maj_avatar(string $uid, string $avatar): void {
+	if ($uid === '' || $avatar === '') {
+		return;
+	}
+	$auteur = sql_fetsel('id_auteur, avatar', 'spip_auteurs', 'login=' . sql_quote($uid));
+	if ($auteur && $auteur['avatar'] !== $avatar) {
+		sql_updateq('spip_auteurs', ['avatar' => $avatar], 'id_auteur=' . intval($auteur['id_auteur']));
+		spip_log("fictions uid=$uid auteur #{$auteur['id_auteur']} avatar => $avatar", 'cioidc');
+	}
+}

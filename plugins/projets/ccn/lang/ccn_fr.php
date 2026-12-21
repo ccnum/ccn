@@ -6,6 +6,7 @@ if (!defined('_ECRIRE_INC_VERSION')) {
 
 return [
 	// C
+	'champ_extra_avatar' => 'Avatar',
 	'champ_extra_ent_statut' => 'Statut ENT',
 
 	// E
